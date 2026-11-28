@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 namespace App\Livewire\Playground;
 
+use App\Enums\ContentStatus;
 use App\Models\Dataset;
 use App\Models\Exercise;
+use App\Models\Lesson;
+use App\Services\GamificationService;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
@@ -27,6 +31,41 @@ class SqlPlayground extends Component
         $this->starterSql = $starterSql;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
+    public function recordExercisePass(
+        string $submittedSql,
+        int $attemptsCount,
+        int $hintsUsed,
+        GamificationService $gamification
+    ): array {
+        if (! $this->exerciseId) {
+            return ['ok' => false];
+        }
+
+        if (! auth()->check()) {
+            return ['ok' => true, 'guest' => true];
+        }
+
+        $rateKey = 'exercise-pass:'.auth()->id();
+        if (RateLimiter::tooManyAttempts($rateKey, 30)) {
+            return ['ok' => false, 'rate_limited' => true];
+        }
+        RateLimiter::hit($rateKey, 60);
+
+        $exercise = Exercise::query()->findOrFail($this->exerciseId);
+        $result = $gamification->recordExerciseCompletion(
+            auth()->user(),
+            $exercise,
+            mb_substr($submittedSql, 0, 5000),
+            max(1, $attemptsCount),
+            max(0, $hintsUsed)
+        );
+
+        return array_merge(['ok' => true, 'guest' => false], $result);
+    }
+
     public function render(): View
     {
         $exercise = $this->exerciseId
@@ -40,8 +79,33 @@ class SqlPlayground extends Component
             ? $this->starterSql
             : ($exercise?->starter_sql ?? "SELECT * FROM students;\n");
 
+        $locale = app()->getLocale();
+        $hints = $exercise ? ($exercise->hints_json[$locale] ?? $exercise->hints_json['en'] ?? []) : [];
+
+        $nextLessonSlug = null;
+        if ($exercise) {
+            $orderedSlugs = Lesson::query()
+                ->where('status', ContentStatus::Published)
+                ->join('modules', 'lessons.module_id', '=', 'modules.id')
+                ->join('levels', 'modules.level_id', '=', 'levels.id')
+                ->orderBy('levels.order_index')
+                ->orderBy('modules.order_index')
+                ->orderBy('lessons.order_index')
+                ->pluck('lessons.slug')
+                ->all();
+
+            $currentLesson = Lesson::query()->find($exercise->lesson_id);
+            $idx = $currentLesson ? array_search($currentLesson->slug, $orderedSlugs, true) : false;
+            if ($idx !== false && isset($orderedSlugs[$idx + 1])) {
+                $nextLessonSlug = $orderedSlugs[$idx + 1];
+            }
+        }
+
         return view('livewire.playground.sql-playground', [
             'dataset' => $dataset,
+            'exercise' => $exercise,
+            'hints' => $hints,
+            'nextLessonSlug' => $nextLessonSlug,
             'initialSql' => $initialSql,
             'schemaTables' => $dataset?->schema_preview_json ?? [],
         ]);
