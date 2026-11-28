@@ -10,7 +10,7 @@
         </div>
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-            <a href="{{ route('roadmap') }}"
+            <a href="{{ $nextLessonSlug ? route('lessons.show', $nextLessonSlug) : route('roadmap') }}"
                class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-on-primary shadow-[0_4px_0_var(--color-primary-hover)] hover:bg-primary-hover active:translate-y-0.5 transition">
                 {{ $completedPublishedLessons > 0 ? __('learner.continue_learning') : __('learner.start_first_lesson') }}
                 <span aria-hidden="true">&rarr;</span>

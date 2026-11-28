@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\LocaleSwitchController;
+use App\Livewire\Curriculum\LessonViewer;
+use App\Livewire\Curriculum\RoadmapPage;
 use App\Livewire\Dashboard\LearnerDashboard;
 use Illuminate\Support\Facades\Route;
 
@@ -10,10 +12,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', LearnerDashboard::class)->name('dashboard');
 
     // Temporary placeholders wired up in Phases 5, 6, and 8
-    Route::redirect('/roadmap', '/dashboard')->name('roadmap');
+    Route::get('/roadmap', RoadmapPage::class)->name('roadmap');
     Route::redirect('/playground', '/dashboard')->name('playground');
     Route::redirect('/games', '/dashboard')->name('games.index');
 });
+
+Route::get('/lessons/{slug}', LessonViewer::class)->name('lessons.show');
 
 Route::post('/locale/{locale}', LocaleSwitchController::class)
     ->middleware('throttle:30,1')
