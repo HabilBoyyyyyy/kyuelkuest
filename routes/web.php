@@ -4,6 +4,7 @@ use App\Http\Controllers\LocaleSwitchController;
 use App\Livewire\Curriculum\LessonViewer;
 use App\Livewire\Curriculum\RoadmapPage;
 use App\Livewire\Dashboard\LearnerDashboard;
+use App\Livewire\Playground\StandalonePlayground;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
@@ -13,7 +14,7 @@ Route::middleware(['auth'])->group(function () {
 
     // Temporary placeholders wired up in Phases 5, 6, and 8
     Route::get('/roadmap', RoadmapPage::class)->name('roadmap');
-    Route::redirect('/playground', '/dashboard')->name('playground');
+    Route::get('/playground', StandalonePlayground::class)->name('playground');
     Route::redirect('/games', '/dashboard')->name('games.index');
 });
 

@@ -126,40 +126,12 @@
             @endif
         </article>
 
-        {{-- Right Pane: Schema Preview + SQL Playground Mount (Wired Live in Phase 6) --}}
+        {{-- Right Pane: Live Browser PostgreSQL Playground --}}
         <section class="lg:col-span-7 lg:sticky lg:top-16 space-y-4 {{ in_array($mobileTab, ['playground', 'schema'], true) ? 'block' : 'hidden lg:block' }}">
-            <div class="rounded-xl border border-border bg-surface p-5 space-y-4">
-                <div class="flex items-center justify-between">
-                    <span class="font-mono text-xs font-semibold text-text">query.sql</span>
-                    <span class="rounded-full bg-surface-elevated px-2.5 py-0.5 font-mono text-[11px] text-secondary">PostgreSQL (PGlite)</span>
-                </div>
-
-                <div class="rounded-lg border border-dashed border-border bg-surface-elevated p-6 text-center space-y-2">
-                    <p class="font-display text-sm font-bold text-text">{{ __('curriculum.playground_placeholder_title') }}</p>
-                    <p class="text-xs text-text-muted max-w-md mx-auto">{{ __('curriculum.playground_placeholder_body') }}</p>
-                </div>
-
-                @if (! empty($schemaTables))
-                    <div class="space-y-2">
-                        <p class="font-mono text-xs uppercase tracking-widest text-text-muted">{{ __('curriculum.tab_schema') }}</p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            @foreach ($schemaTables as $table)
-                                <div class="rounded-lg border border-border bg-bg p-3 space-y-1.5">
-                                    <p class="font-mono text-xs font-bold text-secondary">{{ $table['table'] }}</p>
-                                    <ul class="space-y-0.5 font-mono text-[11px] text-text-muted">
-                                        @foreach ($table['columns'] as $col)
-                                            <li class="flex justify-between gap-2">
-                                                <span class="text-text">{{ $col['name'] }} @if(!empty($col['key']))<span class="text-xp font-bold">[{{ $col['key'] }}]</span>@endif</span>
-                                                <span>{{ $col['type'] }}</span>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
-            </div>
+            <livewire:playground.sql-playground
+                :exercise-id="$exercise?->id"
+                :key="'lesson-pg-' . $lesson->id"
+            />
         </section>
     </div>
 </div>
