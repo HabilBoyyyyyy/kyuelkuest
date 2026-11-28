@@ -161,26 +161,31 @@ export function registerSqlPlayground() {
                 this.graderMessage = verdict.message;
 
                 if (verdict.passed && this.$wire) {
-                    const saved = await this.$wire.recordExercisePass(
-                        query,
-                        this.attemptsCount,
-                        this.revealedHints,
-                    );
+                    if (config.onPassWireMethod) {
+                        await this.$wire[config.onPassWireMethod]();
+                    } else {
+                        const saved = await this.$wire.recordExercisePass(
+                            query,
+                            this.attemptsCount,
+                            this.revealedHints,
+                        );
 
-                    if (saved?.guest) {
-                        this.xpNotice = config.labels?.guestPassNote || "";
-                    } else if (saved?.xp_awarded > 0) {
-                        this.xpNotice = (
-                            config.labels?.xpEarned || "+:xp XP!"
-                        ).replace(":xp", saved.xp_awarded);
-                    } else if (saved?.already_completed) {
-                        this.xpNotice = config.labels?.alreadySolved || "";
-                    }
+                        if (saved?.guest) {
+                            this.xpNotice = config.labels?.guestPassNote || "";
+                        } else if (saved?.xp_awarded > 0) {
+                            this.xpNotice = (
+                                config.labels?.xpEarned || "+:xp XP!"
+                            ).replace(":xp", saved.xp_awarded);
+                        } else if (saved?.already_completed) {
+                            this.xpNotice = config.labels?.alreadySolved || "";
+                        }
 
-                    if (saved?.new_badges?.length > 0) {
-                        this.badgeNotice = (
-                            config.labels?.badgeUnlocked || "Badges: :badges"
-                        ).replace(":badges", saved.new_badges.join(", "));
+                        if (saved?.new_badges?.length > 0) {
+                            this.badgeNotice = (
+                                config.labels?.badgeUnlocked ||
+                                "Badges: :badges"
+                            ).replace(":badges", saved.new_badges.join(", "));
+                        }
                     }
                 }
             } catch (err) {

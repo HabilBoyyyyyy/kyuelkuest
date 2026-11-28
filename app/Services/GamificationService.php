@@ -7,10 +7,12 @@ namespace App\Services;
 use App\Enums\ContentStatus;
 use App\Models\Badge;
 use App\Models\Exercise;
+use App\Models\GameCase;
 use App\Models\Lesson;
 use App\Models\Level;
 use App\Models\User;
 use App\Models\UserExerciseCompletion;
+use App\Models\UserGameProgress;
 use App\Models\UserLessonProgress;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -114,6 +116,43 @@ class GamificationService
 
             return [
                 'passed' => $passed,
+                'xp_awarded' => $xpAwarded,
+                'new_badges' => $newBadges,
+            ];
+        });
+    }
+
+    /**
+     * Record a completed SQL game case with one-time XP idempotency.
+     *
+     * @return array{xp_awarded: int, new_badges: array<int, string>}
+     */
+    public function recordGameCompletion(User $user, GameCase $gameCase): array
+    {
+        return DB::transaction(function () use ($user, $gameCase): array {
+            $progress = UserGameProgress::query()->firstOrNew([
+                'user_id' => $user->id,
+                'game_case_id' => $gameCase->id,
+            ]);
+
+            $alreadyCompleted = $progress->status === 'completed';
+            $xpAwarded = 0;
+
+            $progress->status = 'completed';
+            $progress->completed_at = $progress->completed_at ?? now();
+
+            if (! $alreadyCompleted) {
+                $xpAwarded = (int) $gameCase->xp_reward;
+                $progress->xp_awarded = $xpAwarded;
+                $user->forceFill(['xp_total' => (int) $user->xp_total + $xpAwarded])->save();
+                $this->touchDailyStreak($user);
+            }
+
+            $progress->save();
+
+            $newBadges = $this->evaluateBadges($user);
+
+            return [
                 'xp_awarded' => $xpAwarded,
                 'new_badges' => $newBadges,
             ];
