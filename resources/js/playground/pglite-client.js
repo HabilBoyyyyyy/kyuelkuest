@@ -1,3 +1,5 @@
+import workerUrl from "./pglite-worker.js?worker&url";
+
 const MAX_QUERY_MS = 5000;
 
 export class PGliteClient {
@@ -14,12 +16,22 @@ export class PGliteClient {
             this.worker.terminate();
         }
 
-        this.worker = new Worker(
-            new URL("./pglite-worker.js", import.meta.url),
-            {
+        const resolvedUrl = new URL(workerUrl, window.location.origin);
+
+        if (resolvedUrl.origin !== window.location.origin) {
+            // In local Vite dev mode (http://[::1]:5173), wrap in a same-origin Blob worker
+            const blob = new Blob(
+                [`import ${JSON.stringify(resolvedUrl.href)};`],
+                {
+                    type: "application/javascript",
+                },
+            );
+            this.worker = new Worker(URL.createObjectURL(blob), {
                 type: "module",
-            },
-        );
+            });
+        } else {
+            this.worker = new Worker(resolvedUrl, { type: "module" });
+        }
 
         this.worker.onmessage = (event) => {
             const { id, ...payload } = event.data;
