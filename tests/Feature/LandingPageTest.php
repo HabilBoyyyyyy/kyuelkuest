@@ -14,7 +14,7 @@ class LandingPageTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_landing_page_renders_unified_sky_motion_and_footer_in_en_and_id(): void
+    public function test_landing_page_renders_alternating_hero_svgs_backdrop_and_footer_in_en_and_id(): void
     {
         $this->seed([DatasetSeeder::class, CurriculumSeeder::class]);
 
@@ -25,7 +25,19 @@ class LandingPageTest extends TestCase
         $this->assertIsString($html);
 
         $this->assertStringContainsString('landing-sky-wash', $html);
+        $this->assertStringContainsString('landing-dot-veil', $html);
         $this->assertStringContainsString('data-landing-sky', $html);
+        $this->assertStringContainsString('data-hero-stage', $html);
+        $this->assertStringContainsString('data-hero-slide="query"', $html);
+        $this->assertStringContainsString('data-hero-slide="flow"', $html);
+        $this->assertStringContainsString('kyuelkuest-hero-query-loop.svg', $html);
+        $this->assertStringContainsString('kyuelkuest-hero-query-loop-light.svg', $html);
+        $this->assertStringContainsString('kyuelkuest-hero-query-loop-dark-mobile.svg', $html);
+        $this->assertStringContainsString('kyuelkuest-hero-query-loop-light-mobile.svg', $html);
+        $this->assertStringContainsString('kyuelkuest-dataflow.svg', $html);
+        $this->assertStringContainsString('kyuelkuest-dataflow-light.svg', $html);
+        $this->assertStringContainsString('kyuelkuest-dataflow-dark-mobile.svg', $html);
+        $this->assertStringContainsString('kyuelkuest-dataflow-light-mobile.svg', $html);
         $this->assertStringContainsString('data-draw-path', $html);
         $this->assertStringContainsString('data-tilt-card', $html);
         $this->assertStringContainsString('data-back-to-top', $html);
@@ -34,37 +46,66 @@ class LandingPageTest extends TestCase
         $this->assertStringContainsString('id="landing-scenarios"', $html);
         $this->assertStringContainsString('id="landing-levels"', $html);
         $this->assertStringContainsString('id="level-panel"', $html);
-        $this->assertStringContainsString('object-contain object-right', $html);
 
         $this->assertStringNotContainsString('wide:overflow-hidden', $html);
         $this->assertStringNotContainsString('border-t-primary', $html);
         $this->assertStringNotContainsString('border-t-game', $html);
         $this->assertStringNotContainsString('4 ms · <span', $html);
+        $this->assertStringNotContainsString('data-hero-tab', $html);
+        $this->assertStringContainsString('lg:px-12 lg:pb-16 xl:px-16', $html);
 
         $this->withSession(['locale' => 'id'])
             ->get(route('home'))
             ->assertOk()
+            ->assertSeeInOrder(['Belajar', 'SQL', 'langsung', 'di', 'browser.'])
             ->assertSee('Kurikulum PostgreSQL interaktif')
             ->assertSee('Kembali ke atas');
     }
 
-    public function test_hero_svgs_have_no_flag_halo_blob_or_hard_background_seam(): void
+    public function test_all_hero_dataflow_and_query_loop_svg_variants_exist_and_are_valid(): void
     {
-        $heroFiles = [
-            'kyuelkuest-hero-light.svg',
-            'kyuelkuest-hero-dark.svg',
-            'kyuelkuest-hero-light-mobile.svg',
-            'kyuelkuest-hero-dark-mobile.svg',
+        $svgFiles = [
+            'kyuelkuest-dataflow.svg',
+            'kyuelkuest-dataflow-light.svg',
+            'kyuelkuest-dataflow-dark-mobile.svg',
+            'kyuelkuest-dataflow-light-mobile.svg',
+            'kyuelkuest-hero-query-loop.svg',
+            'kyuelkuest-hero-query-loop-light.svg',
+            'kyuelkuest-hero-query-loop-dark-mobile.svg',
+            'kyuelkuest-hero-query-loop-light-mobile.svg',
         ];
 
-        foreach ($heroFiles as $file) {
+        foreach ($svgFiles as $file) {
             $path = public_path('images/hero/'.$file);
             $this->assertFileExists($path);
 
-            $svg = File::get($path);
-            $this->assertStringNotContainsString('class="halo"', $svg, "Unexpected flag halo blob in {$file}");
-            $this->assertStringNotContainsString('fill="url(#bg)"', $svg, "Unexpected solid background rect in {$file}");
-            $this->assertStringNotContainsString('fill="url(#gl)"', $svg, "Unexpected wash ellipse in {$file}");
+            $raw = File::get($path);
+            $this->assertStringStartsWith('<svg ', $raw, "Expected clean <svg> start in {$file}");
+            $this->assertStringContainsString('</svg>', $raw, "Expected closing </svg> in {$file}");
         }
+    }
+
+    public function test_platform_uses_quest_compass_icon_and_favicons(): void
+    {
+        $sourceIcon = public_path('images/icon/KyuelKuest Quest Compass Icon.svg');
+        $faviconSvg = public_path('favicon.svg');
+        $faviconIco = public_path('favicon.ico');
+        $touchIcon = public_path('apple-touch-icon.png');
+
+        $this->assertFileExists($sourceIcon);
+        $this->assertFileExists($faviconSvg);
+        $this->assertFileExists($faviconIco);
+        $this->assertFileExists($touchIcon);
+
+        $faviconMarkup = File::get($faviconSvg);
+        $this->assertStringContainsString('viewBox="0 0 512 512"', $faviconMarkup);
+        $this->assertStringContainsString('#3fd5de', $faviconMarkup);
+        $this->assertStringNotContainsString('#FF2D20', $faviconMarkup);
+
+        $html = $this->get(route('home'))->assertOk()->getContent();
+        $this->assertIsString($html);
+        $this->assertStringContainsString('viewBox="0 0 512 512"', $html);
+        $this->assertStringContainsString('#3fd5de', $html);
+        $this->assertStringNotContainsString('cx="16" cy="12"', $html);
     }
 }

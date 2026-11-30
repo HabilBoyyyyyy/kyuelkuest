@@ -147,7 +147,11 @@
         })->all();
     @endphp
 
-    {{-- Continuous full-page sky stars & particles (dense in hero, tapering downward to footer) --}}
+    {{-- Continuous full-page dot-matrix fade + tapering stars & particles --}}
+    <div
+        class="landing-dot-veil pointer-events-none absolute inset-x-0 top-0 z-0 h-[1800px]"
+        aria-hidden="true"
+    ></div>
     <canvas
         data-landing-sky
         aria-hidden="true"
@@ -200,11 +204,11 @@
         </div>
     </header>
 
-    {{-- Hero: unclipped full-frame artwork sitting transparently over the unified page sky --}}
-    <section class="relative isolate z-10 wide:min-h-svh wide:flex wide:items-center">
-        <div data-hero-copy class="relative z-10 px-6 pb-6 pt-28 sm:pt-32 lg:px-12 wide:py-24 wide:pl-[6vw]">
-            <div class="max-w-xl wide:max-w-[31vw]">
-                <h1 class="font-heading text-[length:clamp(2rem,8vw,3rem)] font-semibold leading-[1.1] tracking-tight text-balance wide:text-[length:clamp(2rem,3vw,3.75rem)]">
+    {{-- Hero: Full-width 12-col split with alternating Query Loop & Data Flow animated SVGs --}}
+    <section class="relative isolate z-10 w-full px-6 pb-14 pt-28 sm:pt-32 lg:flex lg:min-h-svh lg:items-center lg:px-12 lg:pb-16 xl:px-16">
+        <div class="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+            <div data-hero-copy class="relative z-10 lg:col-span-5">
+                <h1 class="font-heading text-[length:clamp(2.15rem,7vw,3.1rem)] font-semibold leading-[1.08] tracking-tight text-balance lg:text-[length:clamp(2.4rem,3.4vw,3.85rem)]">
                     @foreach (explode(' ', __('landing.hero_title')) as $i => $word)
                         <span class="inline-block overflow-hidden align-bottom">
                             <span class="rise inline-block" style="--i: {{ $i }}">{{ $word }}</span>
@@ -212,7 +216,7 @@
                     @endforeach
                 </h1>
 
-                <p class="rise mt-5 max-w-[38ch] text-base leading-relaxed text-text-muted wide:text-[length:clamp(1rem,1.15vw,1.25rem)]" style="--i: 6">
+                <p class="rise mt-5 max-w-[40ch] text-base leading-relaxed text-text-muted sm:text-lg" style="--i: 6">
                     {{ __('landing.hero_subtitle') }}
                 </p>
 
@@ -225,19 +229,35 @@
                     </a>
                 </div>
             </div>
-        </div>
 
-        <div data-hero-art class="wide:pointer-events-none wide:absolute wide:inset-x-0 wide:top-14 wide:bottom-2 wide:z-[1] wide:px-4">
-            <img src="{{ asset('images/hero/kyuelkuest-hero-light.svg') }}" alt="" aria-hidden="true" width="1600" height="900" class="hero-art is-light is-wide h-full w-full object-contain object-right">
-            <img src="{{ asset('images/hero/kyuelkuest-hero-dark.svg') }}" alt="" aria-hidden="true" width="1600" height="900" class="hero-art is-dark is-wide h-full w-full object-contain object-right">
-            <img src="{{ asset('images/hero/kyuelkuest-hero-light-mobile.svg') }}" alt="" aria-hidden="true" width="900" height="1500" class="hero-art is-light is-tall h-auto w-full">
-            <img src="{{ asset('images/hero/kyuelkuest-hero-dark-mobile.svg') }}" alt="" aria-hidden="true" width="900" height="1500" class="hero-art is-dark is-tall h-auto w-full">
+            <div data-hero-art class="lg:col-span-7">
+                <div
+                    data-hero-stage
+                    class="hero-stage relative w-full aspect-[480/580] sm:aspect-[800/460]"
+                >
+                    {{-- Slide 01: Live SQL Query Loop --}}
+                    <div data-hero-slide="query" data-state="active" class="hero-slide flex items-center justify-center">
+                        <img src="{{ asset('images/hero/kyuelkuest-hero-query-loop-light.svg') }}" alt="KyuelKuest PostgreSQL query loop" width="800" height="460" class="hero-art is-light is-wide h-full w-full object-contain">
+                        <img src="{{ asset('images/hero/kyuelkuest-hero-query-loop.svg') }}" alt="KyuelKuest PostgreSQL query loop" width="800" height="460" class="hero-art is-dark is-wide h-full w-full object-contain">
+                        <img src="{{ asset('images/hero/kyuelkuest-hero-query-loop-light-mobile.svg') }}" alt="KyuelKuest PostgreSQL query loop" width="480" height="520" class="hero-art is-light is-tall h-full w-full object-contain">
+                        <img src="{{ asset('images/hero/kyuelkuest-hero-query-loop-dark-mobile.svg') }}" alt="KyuelKuest PostgreSQL query loop" width="480" height="520" class="hero-art is-dark is-tall h-full w-full object-contain">
+                    </div>
+
+                    {{-- Slide 02: Relational Table Data Flow (feathered into page dot grid) --}}
+                    <div data-hero-slide="flow" data-state="hidden" class="hero-slide flex items-center justify-center">
+                        <img src="{{ asset('images/hero/kyuelkuest-dataflow-light.svg') }}" alt="KyuelKuest relational SQL data flow" width="800" height="460" class="hero-art is-light is-wide h-full w-full object-contain [mask-image:radial-gradient(ellipse_96%_94%_at_50%_50%,#000_76%,transparent_100%)]">
+                        <img src="{{ asset('images/hero/kyuelkuest-dataflow.svg') }}" alt="KyuelKuest relational SQL data flow" width="800" height="460" class="hero-art is-dark is-wide h-full w-full object-contain [mask-image:radial-gradient(ellipse_96%_94%_at_50%_50%,#000_76%,transparent_100%)]">
+                        <img src="{{ asset('images/hero/kyuelkuest-dataflow-light-mobile.svg') }}" alt="KyuelKuest relational SQL data flow" width="480" height="620" class="hero-art is-light is-tall h-full w-full object-contain [mask-image:radial-gradient(ellipse_96%_95%_at_50%_50%,#000_78%,transparent_100%)]">
+                        <img src="{{ asset('images/hero/kyuelkuest-dataflow-dark-mobile.svg') }}" alt="KyuelKuest relational SQL data flow" width="480" height="620" class="hero-art is-dark is-tall h-full w-full object-contain [mask-image:radial-gradient(ellipse_96%_95%_at_50%_50%,#000_78%,transparent_100%)]">
+                    </div>
+                </div>
+            </div>
         </div>
 
         <a
             href="#features"
             data-scroll-cue
-            class="hidden items-center gap-2 font-mono text-xs text-text-muted transition-colors hover:text-text wide:absolute wide:bottom-7 wide:left-[6vw] wide:z-20 wide:inline-flex"
+            class="hidden items-center gap-2 font-mono text-xs text-text-muted transition-colors hover:text-text lg:absolute lg:bottom-6 lg:left-12 lg:z-20 lg:inline-flex xl:left-16"
         >
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
             <span>{{ __('landing.scroll_cue') }}</span>

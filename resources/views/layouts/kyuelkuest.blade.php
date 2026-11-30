@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ?? 'KyuelKuest' }} — KyuelKuest</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
@@ -32,9 +35,7 @@
             <div class="space-y-6">
                 <a href="{{ route('dashboard') }}" class="flex items-center justify-center lg:justify-start px-1.5">
                     <x-brand-logo class="lg:flex hidden" />
-                    <svg class="h-7 w-7 lg:hidden" viewBox="0 0 32 32" fill="none" aria-label="KyuelKuest">
-                        <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="var(--color-primary)" />
-                    </svg>
+                    <x-app-logo-icon class="h-7 w-7 lg:hidden" aria-label="KyuelKuest" />
                 </a>
 
                 <nav class="space-y-1.5" aria-label="Primary">

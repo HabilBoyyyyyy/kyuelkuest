@@ -29,6 +29,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->brandName('KyuelKuest Admin')
+            ->favicon(asset('favicon.svg'))
             ->maxContentWidth(Width::Full)
             ->login()
             ->colors([

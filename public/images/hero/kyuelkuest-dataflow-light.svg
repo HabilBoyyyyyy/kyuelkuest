@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460" role="img" aria-labelledby="title desc" font-family="'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<title id="title">KyuelKuest SQL data flow (light mode)</title>
+<desc id="desc">Rows from the students, books and loans tables flow into a PostgreSQL engine, which returns three result rows and awards 50 XP.</desc>
+<defs>
+  <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.5" fill="#55555F" fill-opacity="0.16"/></pattern>
+</defs>
+<rect id="dot-grid" width="800" height="460" fill="url(#dots)"/>
+<g id="connectors" fill="none" stroke="#C4C4CC" stroke-width="2" stroke-linecap="round">
+<path id="p-students" d="M214 112 C284 112 290 213 356 213" stroke-dasharray="5 7"><animate attributeName="stroke-dashoffset" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" values="0;-120" keySplines="0 0 1 1"/></path>
+<path id="p-books" d="M214 268 C274 268 290 230 350 230" stroke-dasharray="5 7"><animate attributeName="stroke-dashoffset" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" values="0;-120" keySplines="0 0 1 1"/></path>
+<path id="p-loans" d="M214 380 C290 380 290 248 358 248" stroke-dasharray="5 7"><animate attributeName="stroke-dashoffset" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" values="0;-120" keySplines="0 0 1 1"/></path>
+<path id="p-out" d="M454 230 L586 230" stroke-dasharray="5 7"><animate attributeName="stroke-dashoffset" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" values="0;-120" keySplines="0 0 1 1"/></path>
+</g>
+<g id="table-students">
+<rect x="24" y="40" width="190" height="112" rx="10" fill="#FFFFFF"/>
+<path d="M24 72V50a10 10 0 0 1 10-10H204a10 10 0 0 1 10 10V72Z" fill="#EEEEF0"/>
+<rect x="24" y="40" width="190" height="112" rx="10" fill="none" stroke="#DEDEE3" stroke-width="1.5"/>
+<path d="M24 72H214" stroke="#DEDEE3" stroke-width="1.5"/>
+<text x="36" y="61" font-size="13" fill="#0A666E" font-weight="700" text-anchor="start">students</text>
+<rect x="180" y="48" width="24" height="16" rx="4" fill="#755700" fill-opacity="0.1" stroke="#755700" stroke-opacity="0.6"/><text x="192" y="59.5" font-size="9.5" fill="#755700" font-weight="700" text-anchor="middle">PK</text>
+<rect x="32" y="80" width="174" height="16" rx="4" fill="#F7F7F8"/>
+<rect x="42" y="86" width="14" height="4" rx="2" fill="#55555F"/><rect x="66" y="86" width="78" height="4" rx="2" fill="#C8C8D0"/><rect x="166" y="86" width="27" height="4" rx="2" fill="#C8C8D0"/>
+<rect x="32" y="102" width="174" height="16" rx="4" fill="#F7F7F8"/>
+<rect x="42" y="108" width="14" height="4" rx="2" fill="#55555F"/><rect x="66" y="108" width="60" height="4" rx="2" fill="#C8C8D0"/><rect x="166" y="108" width="37" height="4" rx="2" fill="#C8C8D0"/>
+<g class="highlight"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.0333;0.8667;0.9833;1" values="0;1;1;0;0" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/><rect x="32" y="102" width="174" height="16" rx="4" fill="#A33F06"/><rect x="42" y="108" width="14" height="4" rx="2" fill="#FFFFFF"/><rect x="66" y="108" width="60" height="4" rx="2" fill="#FFD2B8"/><rect x="166" y="108" width="37" height="4" rx="2" fill="#FFD2B8"/></g>
+<rect x="32" y="124" width="174" height="16" rx="4" fill="#F7F7F8"/>
+<rect x="42" y="130" width="14" height="4" rx="2" fill="#55555F"/><rect x="66" y="130" width="90" height="4" rx="2" fill="#C8C8D0"/><rect x="166" y="130" width="19" height="4" rx="2" fill="#C8C8D0"/>
+<circle cx="214" cy="110" r="3.5" fill="#FFFFFF" stroke="#55555F" stroke-width="1.5"/>
+</g>
+<g id="table-books">
+<rect x="24" y="174" width="190" height="112" rx="10" fill="#FFFFFF"/>
+<path d="M24 206V184a10 10 0 0 1 10-10H204a10 10 0 0 1 10 10V206Z" fill="#EEEEF0"/>
+<rect x="24" y="174" width="190" height="112" rx="10" fill="none" stroke="#DEDEE3" stroke-width="1.5"/>
+<path d="M24 206H214" stroke="#DEDEE3" stroke-width="1.5"/>
+<text x="36" y="195" font-size="13" fill="#0A666E" font-weight="700" text-anchor="start">books</text>
+<rect x="180" y="182" width="24" height="16" rx="4" fill="#755700" fill-opacity="0.1" stroke="#755700" stroke-opacity="0.6"/><text x="192" y="193.5" font-size="9.5" fill="#755700" font-weight="700" text-anchor="middle">PK</text>
+<rect x="32" y="214" width="174" height="16" rx="4" fill="#F7F7F8"/>
+<rect x="42" y="220" width="14" height="4" rx="2" fill="#55555F"/><rect x="66" y="220" width="60" height="4" rx="2" fill="#C8C8D0"/><rect x="166" y="220" width="37" height="4" rx="2" fill="#C8C8D0"/>
+<rect x="32" y="236" width="174" height="16" rx="4" fill="#F7F7F8"/>
+<rect x="42" y="242" width="14" height="4" rx="2" fill="#55555F"/><rect x="66" y="242" width="90" height="4" rx="2" fill="#C8C8D0"/><rect x="166" y="242" width="19" height="4" rx="2" fill="#C8C8D0"/>
+<rect x="32" y="258" width="174" height="16" rx="4" fill="#F7F7F8"/>
+<rect x="42" y="264" width="14" height="4" rx="2" fill="#55555F"/><rect x="66" y="264" width="78" height="4" rx="2" fill="#C8C8D0"/><rect x="166" y="264" width="27" height="4" rx="2" fill="#C8C8D0"/>
+<g class="highlight"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.0267;0.0567;0.8667;0.9833;1" values="0;0;1;1;0;0" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/><rect x="32" y="258" width="174" height="16" rx="4" fill="#A33F06"/><rect x="42" y="264" width="14" height="4" rx="2" fill="#FFFFFF"/><rect x="66" y="264" width="78" height="4" rx="2" fill="#FFD2B8"/><rect x="166" y="264" width="27" height="4" rx="2" fill="#FFD2B8"/></g>
+<circle cx="214" cy="266" r="3.5" fill="#FFFFFF" stroke="#55555F" stroke-width="1.5"/>
+</g>
+<g id="table-loans">
+<rect x="24" y="308" width="190" height="112" rx="10" fill="#FFFFFF"/>
+<path d="M24 340V318a10 10 0 0 1 10-10H204a10 10 0 0 1 10 10V340Z" fill="#EEEEF0"/>
+<rect x="24" y="308" width="190" height="112" rx="10" fill="none" stroke="#DEDEE3" stroke-width="1.5"/>
+<path d="M24 340H214" stroke="#DEDEE3" stroke-width="1.5"/>
+<text x="36" y="329" font-size="13" fill="#0A666E" font-weight="700" text-anchor="start">loans</text>
+<rect x="152" y="316" width="24" height="16" rx="4" fill="#755700" fill-opacity="0.1" stroke="#755700" stroke-opacity="0.6"/><text x="164" y="327.5" font-size="9.5" fill="#755700" font-weight="700" text-anchor="middle">PK</text>
+<rect x="180" y="316" width="24" height="16" rx="4" fill="#0A666E" fill-opacity="0.1" stroke="#0A666E" stroke-opacity="0.6"/><text x="192" y="327.5" font-size="9.5" fill="#0A666E" font-weight="700" text-anchor="middle">FK</text>
+<rect x="32" y="348" width="174" height="16" rx="4" fill="#F7F7F8"/>
+<rect x="42" y="354" width="14" height="4" rx="2" fill="#55555F"/><rect x="66" y="354" width="90" height="4" rx="2" fill="#C8C8D0"/><rect x="166" y="354" width="19" height="4" rx="2" fill="#C8C8D0"/>
+<rect x="32" y="370" width="174" height="16" rx="4" fill="#F7F7F8"/>
+<rect x="42" y="376" width="14" height="4" rx="2" fill="#55555F"/><rect x="66" y="376" width="78" height="4" rx="2" fill="#C8C8D0"/><rect x="166" y="376" width="27" height="4" rx="2" fill="#C8C8D0"/>
+<g class="highlight"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.05;0.08;0.8667;0.9833;1" values="0;0;1;1;0;0" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/><rect x="32" y="370" width="174" height="16" rx="4" fill="#A33F06"/><rect x="42" y="376" width="14" height="4" rx="2" fill="#FFFFFF"/><rect x="66" y="376" width="78" height="4" rx="2" fill="#FFD2B8"/><rect x="166" y="376" width="27" height="4" rx="2" fill="#FFD2B8"/></g>
+<rect x="32" y="392" width="174" height="16" rx="4" fill="#F7F7F8"/>
+<rect x="42" y="398" width="14" height="4" rx="2" fill="#55555F"/><rect x="66" y="398" width="60" height="4" rx="2" fill="#C8C8D0"/><rect x="166" y="398" width="37" height="4" rx="2" fill="#C8C8D0"/>
+<circle cx="214" cy="378" r="3.5" fill="#FFFFFF" stroke="#55555F" stroke-width="1.5"/>
+</g>
+<g id="query-output">
+<rect x="586" y="86" width="190" height="292" rx="12" fill="#FFFFFF"/>
+<path d="M586 134V98a12 12 0 0 1 12-12H764a12 12 0 0 1 12 12V134Z" fill="#EEEEF0"/>
+<rect x="586" y="86" width="190" height="292" rx="12" fill="none" stroke="#DEDEE3" stroke-width="1.5"/>
+<path d="M586 134H776" stroke="#DEDEE3" stroke-width="1.5"/>
+<text x="600" y="116" font-size="12" fill="#18181B" font-weight="700" text-anchor="start">QUERY OUTPUT</text>
+<rect x="724" y="102" width="40" height="19" rx="5" fill="#FFFFFF" stroke="#DEDEE3"/>
+<text x="744" y="115" font-size="10" fill="#55555F" font-weight="400" text-anchor="middle">4 ms</text>
+<rect x="598" y="148" width="166" height="62" rx="8" fill="none" stroke="#DEDEE3" stroke-dasharray="3 5"/>
+<g class="result">
+<animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4833;0.55;0.8667;0.9833;1" values="0;0;1;1;0;0" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+<animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4833;0.55;0.9833;1" values="0 12;0 12;0 0;0 0;0 12" keySplines="0.2 0.8 0.2 1;0.2 0.8 0.2 1;0.2 0.8 0.2 1;0.2 0.8 0.2 1"/>
+<rect x="598" y="148" width="166" height="62" rx="8" fill="#F7F7F8" stroke="#DEDEE3"/>
+<rect x="606" y="160" width="3" height="38" rx="1.5" fill="#1B6835"/>
+<text x="620" y="175" font-size="13" fill="#18181B" font-weight="700" text-anchor="start">Dewi</text>
+<text x="620" y="193" font-size="11" fill="#55555F" font-weight="400" text-anchor="start">Clean Code</text>
+<text x="754" y="175" font-size="10" fill="#55555F" font-weight="400" text-anchor="end">01</text>
+</g>
+<rect x="598" y="222" width="166" height="62" rx="8" fill="none" stroke="#DEDEE3" stroke-dasharray="3 5"/>
+<g class="result">
+<animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5083;0.575;0.8667;0.9833;1" values="0;0;1;1;0;0" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+<animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5083;0.575;0.9833;1" values="0 12;0 12;0 0;0 0;0 12" keySplines="0.2 0.8 0.2 1;0.2 0.8 0.2 1;0.2 0.8 0.2 1;0.2 0.8 0.2 1"/>
+<rect x="598" y="222" width="166" height="62" rx="8" fill="#F7F7F8" stroke="#DEDEE3"/>
+<rect x="606" y="234" width="3" height="38" rx="1.5" fill="#1B6835"/>
+<text x="620" y="249" font-size="13" fill="#18181B" font-weight="700" text-anchor="start">Bima</text>
+<text x="620" y="267" font-size="11" fill="#55555F" font-weight="400" text-anchor="start">Refactoring</text>
+<text x="754" y="249" font-size="10" fill="#55555F" font-weight="400" text-anchor="end">02</text>
+</g>
+<rect x="598" y="296" width="166" height="62" rx="8" fill="none" stroke="#DEDEE3" stroke-dasharray="3 5"/>
+<g class="result">
+<animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5333;0.6;0.8667;0.9833;1" values="0;0;1;1;0;0" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+<animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5333;0.6;0.9833;1" values="0 12;0 12;0 0;0 0;0 12" keySplines="0.2 0.8 0.2 1;0.2 0.8 0.2 1;0.2 0.8 0.2 1;0.2 0.8 0.2 1"/>
+<rect x="598" y="296" width="166" height="62" rx="8" fill="#F7F7F8" stroke="#DEDEE3"/>
+<rect x="606" y="308" width="3" height="38" rx="1.5" fill="#1B6835"/>
+<text x="620" y="323" font-size="13" fill="#18181B" font-weight="700" text-anchor="start">Sari</text>
+<text x="620" y="341" font-size="11" fill="#55555F" font-weight="400" text-anchor="start">SQL Basics</text>
+<text x="754" y="323" font-size="10" fill="#55555F" font-weight="400" text-anchor="end">03</text>
+</g>
+<circle cx="586" cy="230" r="3.5" fill="#FFFFFF" stroke="#55555F" stroke-width="1.5"/>
+</g>
+<g id="xp-pill" transform="translate(746 81)"><g>
+<animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5667;0.5917;0.8667;0.9833;1" values="0;0;1;1;0;0" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
+<animateTransform attributeName="transform" type="scale" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5667;0.6033;0.6267;0.65;0.9833;1" values="0.6;0.6;1.14;0.95;1;1;0.6" keySplines="0.3 0 0.3 1;0.3 0 0.3 1;0.3 0 0.3 1;0.3 0 0.3 1;0.3 0 0.3 1;0.3 0 0.3 1"/>
+<rect x="-42" y="-15" width="84" height="30" rx="15" fill="#1B6835" stroke="#1B6835" stroke-width="1.5"/>
+<text x="0" y="4.5" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle">+50 XP</text>
+</g></g>
+<g id="rings" transform="translate(400 230)" fill="none" stroke="#A33F06" stroke-linejoin="round">
+<path d="M-76 0L-38.0 -65.8H38.0L76 0L38.0 65.8H-38.0Z" stroke-width="1.25" stroke-opacity="0.35"/>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.2667;0.2833;0.4;1" values="0;0;0.85;0;0" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><g><animateTransform attributeName="transform" type="scale" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.2667;0.4;1" values="1;1;1.45;1" keySplines="0.1 0.6 0.3 1;0.1 0.6 0.3 1;0.1 0.6 0.3 1"/><path d="M-76 0L-38.0 -65.8H38.0L76 0L38.0 65.8H-38.0Z" stroke-width="1.5" vector-effect="non-scaling-stroke"/></g></g>
+</g>
+<g id="packets">
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.0667;0.0867;0.2467;0.2667;1" values="0;0;1.0;1.0;0;0" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><animateMotion dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.0667;0.2667;1" keyPoints="0;0;1;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1"><mpath href="#p-students"/></animateMotion><g transform="scale(1.0)"><circle r="11" fill="#A33F06" fill-opacity="0.14"/><circle r="7" fill="#A33F06" fill-opacity="0.28"/><circle r="4" fill="#A33F06"/></g></g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.0833;0.1033;0.2633;0.2833;1" values="0;0;1.0;1.0;0;0" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><animateMotion dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.0833;0.2833;1" keyPoints="0;0;1;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1"><mpath href="#p-books"/></animateMotion><g transform="scale(1.0)"><circle r="11" fill="#0A666E" fill-opacity="0.14"/><circle r="7" fill="#0A666E" fill-opacity="0.28"/><circle r="4" fill="#0A666E"/></g></g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.1;0.12;0.28;0.3;1" values="0;0;1.0;1.0;0;0" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><animateMotion dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.1000;0.3000;1" keyPoints="0;0;1;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1"><mpath href="#p-loans"/></animateMotion><g transform="scale(1.0)"><circle r="11" fill="#755700" fill-opacity="0.14"/><circle r="7" fill="#755700" fill-opacity="0.28"/><circle r="4" fill="#755700"/></g></g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.3533;0.3733;0.48;0.5;1" values="0;0;0.35;0.35;0;0" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><animateMotion dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.3533;0.5000;1" keyPoints="0;0;1;1" keySplines="0 0 1 1;0.4 0 0.3 1;0 0 1 1"><mpath href="#p-out"/></animateMotion><g transform="scale(0.55)"><circle r="11" fill="#1B6835" fill-opacity="0.14"/><circle r="7" fill="#1B6835" fill-opacity="0.28"/><circle r="4" fill="#1B6835"/></g></g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.3433;0.3633;0.4783;0.4983;1" values="0;0;0.6;0.6;0;0" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><animateMotion dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.3433;0.4983;1" keyPoints="0;0;1;1" keySplines="0 0 1 1;0.4 0 0.3 1;0 0 1 1"><mpath href="#p-out"/></animateMotion><g transform="scale(0.75)"><circle r="11" fill="#1B6835" fill-opacity="0.14"/><circle r="7" fill="#1B6835" fill-opacity="0.28"/><circle r="4" fill="#1B6835"/></g></g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.3333;0.3533;0.4767;0.4967;1" values="0;0;1.0;1.0;0;0" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1"/><animateMotion dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.3333;0.4967;1" keyPoints="0;0;1;1" keySplines="0 0 1 1;0.4 0 0.3 1;0 0 1 1"><mpath href="#p-out"/></animateMotion><g transform="scale(1.1)"><circle r="11" fill="#1B6835" fill-opacity="0.14"/><circle r="7" fill="#1B6835" fill-opacity="0.28"/><circle r="4" fill="#1B6835"/></g></g>
+</g>
+<g id="engine" transform="translate(400 230)"><g>
+<animateTransform attributeName="transform" type="scale" dur="6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.2667;0.3333;0.4;1" values="1;1;1.08;1;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"/>
+<path d="M-56 -4L-28 -52.5H28L56 -4V4L28 52.5H-28L-56 4Z" fill="#843204" stroke="#843204" stroke-width="6" stroke-linejoin="round"/>
+<path d="M-56 -4L-28 -52.5H28L56 -4L28 44.5H-28L-56 -4Z" fill="#A33F06" stroke="#A33F06" stroke-width="6" stroke-linejoin="round"/>
+<g transform="translate(0 -4)"><path d="M-19 -17C-19 -21.4 -10.5 -25 0 -25S19 -21.4 19 -17V17C19 21.4 10.5 25 0 25S-19 21.4 -19 17Z" fill="#FFFFFF"/><g fill="none" stroke="#A33F06" stroke-width="2.25"><path d="M-19 -17C-19 -12.6 -10.5 -9 0 -9S19 -12.6 19 -17"/><path d="M-19 -5.5C-19 -1.1 -10.5 2.5 0 2.5S19 -1.1 19 -5.5"/><path d="M-19 6C-19 10.4 -10.5 14 0 14S19 10.4 19 6"/></g></g>
+</g></g>
+<g id="engine-label"><rect x="341" y="314" width="118" height="28" rx="12" fill="#FFFFFF" stroke="#DEDEE3" stroke-width="1.5"/><text x="400" y="332" font-size="11" fill="#18181B" font-weight="700" text-anchor="middle">WHERE / JOIN</text></g>
+</svg>

@@ -669,6 +669,371 @@ function mountLocaleScrollSave(root) {
     return () => cleanups.forEach((fn) => fn());
 }
 
+function toSinglePlaySvg(rawSvg) {
+    let out = rawSvg.replace(/6s linear infinite/g, "6s linear 1 forwards");
+
+    out = out.replace(
+        /<(animate|animateTransform|animateMotion)\b([^>]*)>/g,
+        (full, tag, attrs) => {
+            if (attrs.includes('attributeName="stroke-dashoffset"')) {
+                return full;
+            }
+
+            const nextAttrs = attrs.replace(
+                /repeatCount="indefinite"/g,
+                'repeatCount="1" fill="freeze"',
+            );
+
+            return `<${tag}${nextAttrs}>`;
+        },
+    );
+
+    return out;
+}
+
+function mountHeroAlternator(root) {
+    const stage = root.querySelector("[data-hero-stage]");
+    const slides = Array.from(root.querySelectorAll("[data-hero-slide]"));
+    if (!stage || slides.length < 2) return () => {};
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+    ).matches;
+    // Query Loop completes build at 3.40s (+0.85s hold -> 4.25s); Data Flow at 3.90s (+0.78s hold -> 4.68s).
+    // Both exit transitions (0.45s) finish before each SVG's internal 5.20s loop reset fade.
+    const SLIDE_HOLD_MS = [4250, 4680];
+    const LEAVE_CLEANUP_MS = 480;
+
+    const originalSrcMap = new WeakMap();
+    const svgTextCache = new Map();
+    const slideBlobUrls = new WeakMap();
+
+    slides.forEach((slide) => {
+        slide.querySelectorAll("img").forEach((img) => {
+            const rawSrc = img.getAttribute("src") || img.src;
+            if (rawSrc) {
+                originalSrcMap.set(img, rawSrc);
+            }
+        });
+    });
+
+    let activeIndex = 0;
+    let rafId = 0;
+    let leaveTimer = null;
+    let turnStart = performance.now();
+    let switching = false;
+    let epoch = 0;
+    let destroyed = false;
+
+    const getVisibleImg = (slide) => {
+        const imgs = Array.from(slide.querySelectorAll("img"));
+        return (
+            imgs.find((img) => window.getComputedStyle(img).display !== "none") ||
+            imgs[0] ||
+            null
+        );
+    };
+
+    const getOrigSrc = (img) => {
+        if (!img) return null;
+        return originalSrcMap.get(img) || img.getAttribute("src") || img.src;
+    };
+
+    const fetchSvgText = (url) => {
+        if (!url) return Promise.resolve(null);
+        if (!svgTextCache.has(url)) {
+            svgTextCache.set(
+                url,
+                fetch(url, { credentials: "same-origin" })
+                    .then((res) => (res.ok ? res.text() : null))
+                    .catch(() => null),
+            );
+        }
+        return svgTextCache.get(url);
+    };
+
+    const revokeSlideBlob = (slide, specificUrl = null) => {
+        const current = slideBlobUrls.get(slide);
+        if (specificUrl) {
+            URL.revokeObjectURL(specificUrl);
+            if (current === specificUrl) {
+                slideBlobUrls.delete(slide);
+            }
+            return;
+        }
+        if (current) {
+            URL.revokeObjectURL(current);
+            slideBlobUrls.delete(slide);
+        }
+    };
+
+    const createFreshSlideUrl = async (slide) => {
+        const img = getVisibleImg(slide);
+        const origSrc = getOrigSrc(img);
+        if (!img || !origSrc) return null;
+
+        const rawSvg = await fetchSvgText(origSrc);
+        if (!rawSvg || destroyed) return null;
+
+        const blob = new Blob([toSinglePlaySvg(rawSvg)], {
+            type: "image/svg+xml",
+        });
+        return { img, origSrc, blobUrl: URL.createObjectURL(blob) };
+    };
+
+    const preloadVisibleVariants = () => {
+        slides.forEach((slide) => {
+            const url = getOrigSrc(getVisibleImg(slide));
+            if (url) void fetchSvgText(url);
+        });
+    };
+
+    const switchToSlide = async (nextIndex, myEpoch) => {
+        if (
+            switching ||
+            destroyed ||
+            myEpoch !== epoch ||
+            nextIndex === activeIndex
+        ) {
+            return;
+        }
+        switching = true;
+
+        const prevSlide = slides[activeIndex];
+        const nextSlide = slides[nextIndex];
+        if (!prevSlide || !nextSlide) {
+            switching = false;
+            return;
+        }
+
+        const stalePrevBlob = slideBlobUrls.get(prevSlide) || null;
+        let freshPayload = null;
+
+        try {
+            freshPayload = await createFreshSlideUrl(nextSlide);
+            if (destroyed || myEpoch !== epoch) {
+                if (freshPayload?.blobUrl) {
+                    URL.revokeObjectURL(freshPayload.blobUrl);
+                }
+                return;
+            }
+
+            if (freshPayload) {
+                const { img, origSrc, blobUrl } = freshPayload;
+                originalSrcMap.set(img, origSrc);
+                img.src = blobUrl;
+                slideBlobUrls.set(nextSlide, blobUrl);
+
+                try {
+                    await img.decode();
+                } catch {
+                    // Proceed smoothly with freshly assigned SVG even if decode throws
+                }
+            }
+
+            if (destroyed || myEpoch !== epoch || !stage.isConnected) {
+                if (freshPayload?.blobUrl) {
+                    revokeSlideBlob(nextSlide, freshPayload.blobUrl);
+                }
+                return;
+            }
+
+            if (leaveTimer) {
+                window.clearTimeout(leaveTimer);
+                leaveTimer = null;
+            }
+
+            // Force deterministic left-to-right clip reveal from initial hidden state
+            nextSlide.dataset.state = "hidden";
+            void nextSlide.offsetWidth;
+
+            prevSlide.dataset.state = "leaving";
+            nextSlide.dataset.state = "active";
+
+            activeIndex = nextIndex;
+            turnStart = performance.now();
+            preloadVisibleVariants();
+
+            leaveTimer = window.setTimeout(() => {
+                if (prevSlide.dataset.state === "leaving") {
+                    prevSlide.dataset.state = "hidden";
+                }
+                if (stalePrevBlob) {
+                    revokeSlideBlob(prevSlide, stalePrevBlob);
+                }
+            }, LEAVE_CLEANUP_MS);
+        } catch {
+            // Leave current state intact on unexpected failure
+        } finally {
+            if (myEpoch === epoch) {
+                switching = false;
+            }
+        }
+    };
+
+    const restartCurrentSlideFromBeginning = async () => {
+        const myEpoch = ++epoch;
+        switching = true;
+        turnStart = performance.now();
+
+        try {
+            const activeSlide = slides[activeIndex];
+            if (!activeSlide || destroyed) return;
+
+            const oldBlob = slideBlobUrls.get(activeSlide) || null;
+            const payload = await createFreshSlideUrl(activeSlide);
+            if (!payload || destroyed || myEpoch !== epoch) {
+                if (payload?.blobUrl) URL.revokeObjectURL(payload.blobUrl);
+                return;
+            }
+
+            const { img, origSrc, blobUrl } = payload;
+            originalSrcMap.set(img, origSrc);
+            img.src = blobUrl;
+            slideBlobUrls.set(activeSlide, blobUrl);
+
+            try {
+                await img.decode();
+            } catch {
+                // Continue smoothly
+            }
+
+            if (destroyed || myEpoch !== epoch) {
+                revokeSlideBlob(activeSlide, blobUrl);
+                return;
+            }
+
+            if (oldBlob && oldBlob !== blobUrl) {
+                URL.revokeObjectURL(oldBlob);
+            }
+
+            turnStart = performance.now();
+        } finally {
+            if (myEpoch === epoch) {
+                switching = false;
+            }
+        }
+    };
+
+    const step = (now) => {
+        if (destroyed || !stage.isConnected) return;
+
+        if (!switching && document.visibilityState === "visible") {
+            const elapsed = now - turnStart;
+            const targetHold = SLIDE_HOLD_MS[activeIndex] ?? SLIDE_HOLD_MS[0];
+            if (elapsed >= targetHold) {
+                void switchToSlide((activeIndex + 1) % slides.length, epoch);
+            }
+        }
+
+        rafId = requestAnimationFrame(step);
+    };
+
+    const resolveInitialStartTime = (firstImg) => {
+        if (!firstImg) return performance.now();
+        const url = firstImg.currentSrc || firstImg.src;
+        if (url && typeof performance.getEntriesByName === "function") {
+            const entries = performance.getEntriesByName(url);
+            const last = entries[entries.length - 1];
+            if (last && typeof last.responseEnd === "number" && last.responseEnd > 0) {
+                return last.responseEnd;
+            }
+        }
+        return performance.now();
+    };
+
+    let initialImgListener = null;
+
+    const boot = () => {
+        if (destroyed || reducedMotion) return;
+
+        const firstSlide = slides[0];
+        const firstImg = getVisibleImg(firstSlide);
+        preloadVisibleVariants();
+
+        const beginLoop = (initialStart) => {
+            if (destroyed) return;
+            const age = performance.now() - initialStart;
+
+            if (age > 1200) {
+                void restartCurrentSlideFromBeginning();
+            } else {
+                turnStart = initialStart;
+            }
+
+            if (!rafId) {
+                rafId = requestAnimationFrame(step);
+            }
+        };
+
+        if (firstImg && !firstImg.complete) {
+            initialImgListener = {
+                el: firstImg,
+                fn: () => {
+                    initialImgListener = null;
+                    beginLoop(performance.now());
+                },
+            };
+            firstImg.addEventListener("load", initialImgListener.fn, {
+                once: true,
+            });
+        } else {
+            beginLoop(resolveInitialStartTime(firstImg));
+        }
+    };
+
+    const onVisibilityChange = () => {
+        if (destroyed || reducedMotion) return;
+        if (document.visibilityState === "visible") {
+            void restartCurrentSlideFromBeginning();
+        }
+    };
+
+    const themeObserver = new MutationObserver(() => {
+        if (destroyed || reducedMotion) return;
+        preloadVisibleVariants();
+        void restartCurrentSlideFromBeginning();
+    });
+
+    const breakpointQuery = window.matchMedia("(min-width: 40rem)");
+    const onBreakpointChange = () => {
+        if (destroyed || reducedMotion) return;
+        preloadVisibleVariants();
+        void restartCurrentSlideFromBeginning();
+    };
+
+    if (!reducedMotion) {
+        document.addEventListener("visibilitychange", onVisibilityChange);
+        themeObserver.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ["data-theme"],
+        });
+        if (typeof breakpointQuery.addEventListener === "function") {
+            breakpointQuery.addEventListener("change", onBreakpointChange);
+        }
+        boot();
+    }
+
+    return () => {
+        destroyed = true;
+        epoch += 1;
+        if (rafId) cancelAnimationFrame(rafId);
+        if (leaveTimer) window.clearTimeout(leaveTimer);
+        if (initialImgListener) {
+            initialImgListener.el.removeEventListener(
+                "load",
+                initialImgListener.fn,
+            );
+        }
+        slides.forEach((slide) => revokeSlideBlob(slide));
+        document.removeEventListener("visibilitychange", onVisibilityChange);
+        themeObserver.disconnect();
+        if (typeof breakpointQuery.removeEventListener === "function") {
+            breakpointQuery.removeEventListener("change", onBreakpointChange);
+        }
+    };
+}
+
 let activeLandingCleanup = null;
 
 function initLandingMotion() {
@@ -686,6 +1051,7 @@ function initLandingMotion() {
         cleanups.push(mountLandingSky(sky));
     }
 
+    cleanups.push(mountHeroAlternator(root));
     cleanups.push(mountScrollChoreography(root));
     cleanups.push(mountTiltCards(root));
     cleanups.push(mountWorkbenchDemo(root));
