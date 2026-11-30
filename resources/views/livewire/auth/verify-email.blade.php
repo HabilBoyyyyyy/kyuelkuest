@@ -1,28 +1,37 @@
-<x-layouts::auth :title="__('Email verification')">
-    <div class="mt-4 flex flex-col gap-6">
-        <flux:text class="text-center">
-            {{ __('Please verify your email address by clicking on the link we just emailed to you.') }}
-        </flux:text>
+<x-layouts::auth :title="__('auth.verify_title')" stage="security">
+    <div class="flex flex-col gap-8">
+        <x-auth.heading
+            :title="__('auth.verify_title')"
+            :description="__('auth.verify_description')"
+        />
 
-        @if (session('status') == 'verification-link-sent')
-            <flux:text class="text-center font-medium !dark:text-green-400 !text-green-600">
-                {{ __('A new verification link has been sent to the email address you provided during registration.') }}
-            </flux:text>
+        @if (auth()->user())
+            <p class="rounded-md border border-border bg-surface px-4 py-3 font-mono text-sm break-all text-text">
+                {{ auth()->user()->email }}
+            </p>
         @endif
 
-        <div class="flex flex-col items-center justify-between space-y-3">
+        @if (session('status') == 'verification-link-sent')
+            <x-auth-session-status :status="__('auth.verify_resent')" />
+        @endif
+
+        <div class="flex flex-col gap-3">
             <form method="POST" action="{{ route('verification.send') }}">
                 @csrf
-                <flux:button type="submit" variant="primary" class="w-full">
-                    {{ __('Resend verification email') }}
-                </flux:button>
+                <x-auth.submit>
+                    {{ __('auth.verify_resend') }}
+                </x-auth.submit>
             </form>
 
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <flux:button variant="ghost" type="submit" class="text-sm cursor-pointer" data-test="logout-button">
-                    {{ __('Log out') }}
-                </flux:button>
+                <button
+                    type="submit"
+                    data-test="logout-button"
+                    class="inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-md border border-border bg-bg px-4 text-[15px] font-semibold text-text transition-colors duration-100 hover:bg-surface-elevated active:translate-y-px"
+                >
+                    {{ __('auth.logout_button') }}
+                </button>
             </form>
         </div>
     </div>

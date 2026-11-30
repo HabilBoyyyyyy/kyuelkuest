@@ -1,3 +1,8 @@
-<x-layouts::auth.simple :title="$title ?? null">
+@props([
+    'title' => null,
+    'stage' => 'login',
+])
+
+<x-layouts::auth.split :title="$title" :stage="$stage">
     {{ $slot }}
-</x-layouts::auth.simple>
+</x-layouts::auth.split>

@@ -118,8 +118,18 @@ select:focus[data-flux-control] {
     --font-body: "Hanken Grotesk", system-ui, sans-serif;
 }
 
-.landing {
+.landing,
+.auth-shell {
     font-family: var(--font-body);
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+.auth-shell .font-display,
+.landing .font-display {
+    font-family: var(--font-heading);
 }
 
 @custom-variant wide (@media (min-width: 64rem) and (min-aspect-ratio: 3/2));
@@ -142,6 +152,11 @@ select:focus[data-flux-control] {
     }
 }
 
+:root:not([data-theme="dark"]) .auth-art.is-dark,
+:root[data-theme="dark"] .auth-art.is-light {
+    display: none;
+}
+
 @keyframes rise-in {
     from {
         opacity: 0;
@@ -158,17 +173,210 @@ select:focus[data-flux-control] {
     animation-delay: calc(var(--i, 0) * 45ms + 60ms);
 }
 
+.auth-rise {
+    animation: rise-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 40ms + 20ms);
+}
+
 .demo-reveal {
     transition:
-        opacity 0.14s ease-out,
-        transform 0.14s ease-out;
-    transition-delay: calc(var(--i, 0) * 90ms);
+        opacity 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+        transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1),
+        clip-path 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 85ms);
+    clip-path: inset(0 0 0 0);
 }
 
 #sql-demo[data-state="idle"] .demo-reveal {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
+    clip-path: inset(0 0 100% 0);
     transition: none;
+}
+
+#sql-demo .demo-check-path {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) 0.24s;
+}
+
+#sql-demo[data-state="idle"] .demo-check-path {
+    stroke-dashoffset: 24;
+    transition: none;
+}
+
+[data-sql-line] {
+    transition: background-color 0.14s ease-out;
+}
+
+[data-sql-line].is-scanning {
+    background-color: color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+/* Unified Landing Sky Wash: blends seamlessly from hero banner down into --color-bg */
+.landing-sky-wash {
+    background:
+        radial-gradient(
+            ellipse 76% 420px at 56% 430px,
+            rgba(255, 138, 61, 0.14),
+            transparent 72%
+        ),
+        linear-gradient(
+            180deg,
+            #ffffff 0px,
+            #eeeef0 680px,
+            #f6f6f8 1450px,
+            #ffffff 2300px
+        );
+}
+
+:root[data-theme="dark"] .landing-sky-wash {
+    background:
+        radial-gradient(
+            ellipse 76% 420px at 56% 430px,
+            rgba(255, 138, 61, 0.22),
+            transparent 72%
+        ),
+        linear-gradient(
+            180deg,
+            #0e0e10 0px,
+            #17171a 680px,
+            #121215 1450px,
+            #0e0e10 2300px
+        );
+}
+
+/* Bidirectional Scroll Choreography (Down & Up) */
+[data-reveal] {
+    transition:
+        opacity 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+        transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+        clip-path 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 65ms);
+    will-change: transform, opacity, clip-path;
+}
+
+[data-reveal="mask"][data-in="false"][data-from="bottom"] {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    clip-path: inset(0 0 100% 0);
+}
+
+[data-reveal="mask"][data-in="false"][data-from="top"] {
+    opacity: 0;
+    transform: translate3d(0, -26px, 0);
+    clip-path: inset(100% 0 0 0);
+}
+
+[data-reveal="mask"][data-in="true"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0 0);
+}
+
+[data-reveal="fold"][data-in="false"][data-from="bottom"] {
+    opacity: 0;
+    transform: perspective(1000px) translate3d(0, 32px, 0) rotateX(6deg) scale(0.97);
+}
+
+[data-reveal="fold"][data-in="false"][data-from="top"] {
+    opacity: 0;
+    transform: perspective(1000px) translate3d(0, -32px, 0) rotateX(-6deg) scale(0.97);
+}
+
+[data-reveal="fold"][data-in="true"] {
+    opacity: 1;
+    transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+}
+
+[data-reveal="slide-left"][data-in="false"] {
+    opacity: 0;
+    transform: translate3d(-32px, 12px, 0);
+}
+
+[data-reveal="slide-left"][data-in="false"][data-from="top"] {
+    transform: translate3d(-32px, -12px, 0);
+}
+
+[data-reveal="slide-left"][data-in="true"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+[data-reveal="slide-right"][data-in="false"] {
+    opacity: 0;
+    transform: translate3d(32px, 12px, 0);
+}
+
+[data-reveal="slide-right"][data-in="false"][data-from="top"] {
+    transform: translate3d(32px, -12px, 0);
+}
+
+[data-reveal="slide-right"][data-in="true"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+[data-reveal="stair"][data-in="false"][data-from="bottom"] {
+    opacity: 0;
+    transform: translate3d(0, calc(28px + var(--i, 0) * 10px), 0) scale(0.96);
+}
+
+[data-reveal="stair"][data-in="false"][data-from="top"] {
+    opacity: 0;
+    transform: translate3d(0, calc(-28px - var(--i, 0) * 10px), 0) scale(0.96);
+}
+
+[data-reveal="stair"][data-in="true"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+[data-tilt-card] {
+    transform: perspective(950px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition:
+        transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color 0.18s ease,
+        background-color 0.18s ease;
+}
+
+.feature-trigger.is-active,
+.level-tab-btn.is-active {
+    border-color: var(--color-text);
+    background-color: var(--color-surface);
+}
+
+.demo-tab-btn.is-active {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    border-color: var(--color-border);
+}
+
+#level-panel[data-state="switching"] {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: none;
+}
+
+#level-panel {
+    transition:
+        opacity 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+        transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html.is-restoring-scroll {
+    visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal],
+    [data-tilt-card],
+    #sql-demo .demo-check-path {
+        transition: none !important;
+        transform: none !important;
+        clip-path: none !important;
+        opacity: 1 !important;
+    }
 }
 
 .landing a:focus-visible,
@@ -177,8 +385,42 @@ select:focus[data-flux-control] {
     outline-offset: 3px;
 }
 
+.auth-shell a:focus-visible,
+.auth-shell button:focus-visible,
+.auth-shell input:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Auth form column. Everything here is scoped, so the graphic stage is unaffected. */
+[data-theme="dark"] .auth-panel {
+    color-scheme: dark;
+}
+
+/* Removes small uppercase text that shared components may add (e.g. the "or" separator). */
+.auth-panel .uppercase {
+    font-size: 0.875rem;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+/* Keeps browser autofill from painting its own background over the theme. */
+.auth-panel input:autofill {
+    -webkit-text-fill-color: var(--color-text);
+    caret-color: var(--color-text);
+    box-shadow: inset 0 0 0 100px var(--color-bg);
+}
+
+/* iOS Safari zooms the page when a focused input is under 16px. */
+@media (max-width: 39.99rem) {
+    .auth-panel input:not([type="checkbox"], [name="code"]) {
+        font-size: 1rem;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .rise {
+    .rise,
+    .auth-rise {
         animation: none;
     }
 
