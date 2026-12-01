@@ -241,7 +241,7 @@ select:focus[data-flux-control] {
     background:
         radial-gradient(
             ellipse 64% 440px at 72% 380px,
-            rgba(63, 213, 222, 0.10),
+            rgba(63, 213, 222, 0.1),
             transparent 72%
         ),
         radial-gradient(
@@ -304,7 +304,8 @@ select:focus[data-flux-control] {
     opacity: 0;
     pointer-events: none;
     clip-path: inset(0 100% 0 0);
-    transform: perspective(1400px) rotateY(-6deg) translate3d(-20px, 0, 0) scale(0.97);
+    transform: perspective(1400px) rotateY(-6deg) translate3d(-20px, 0, 0)
+        scale(0.97);
     transition: none;
 }
 
@@ -312,7 +313,8 @@ select:focus[data-flux-control] {
     opacity: 0;
     pointer-events: none;
     clip-path: inset(0 0 0 100%);
-    transform: perspective(1400px) rotateY(6deg) translate3d(24px, 0, 0) scale(0.96);
+    transform: perspective(1400px) rotateY(6deg) translate3d(24px, 0, 0)
+        scale(0.96);
 }
 
 /* Bidirectional Scroll Choreography (Down & Up) */
@@ -345,12 +347,14 @@ select:focus[data-flux-control] {
 
 [data-reveal="fold"][data-in="false"][data-from="bottom"] {
     opacity: 0;
-    transform: perspective(1000px) translate3d(0, 32px, 0) rotateX(6deg) scale(0.97);
+    transform: perspective(1000px) translate3d(0, 32px, 0) rotateX(6deg)
+        scale(0.97);
 }
 
 [data-reveal="fold"][data-in="false"][data-from="top"] {
     opacity: 0;
-    transform: perspective(1000px) translate3d(0, -32px, 0) rotateX(-6deg) scale(0.97);
+    transform: perspective(1000px) translate3d(0, -32px, 0) rotateX(-6deg)
+        scale(0.97);
 }
 
 [data-reveal="fold"][data-in="true"] {
@@ -402,7 +406,8 @@ select:focus[data-flux-control] {
 }
 
 [data-tilt-card] {
-    transform: perspective(950px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform: perspective(950px) rotateX(var(--rx, 0deg))
+        rotateY(var(--ry, 0deg));
     transition:
         transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
         border-color 0.18s ease,
@@ -515,7 +520,11 @@ html.is-restoring-scroll {
 
 /* App Workspace Ergonomics, Focus Rings & Reduced Motion */
 html {
-    -webkit-tap-highlight-color: color-mix(in srgb, var(--color-primary) 18%, transparent);
+    -webkit-tap-highlight-color: color-mix(
+        in srgb,
+        var(--color-primary) 18%,
+        transparent
+    );
 }
 
 @media (pointer: fine) {
@@ -629,7 +638,7 @@ html.theme-switching *::after {
 /* Unified section label (replaces inconsistent font-mono text-[11px] patterns) */
 .section-label {
     font-family: var(--font-mono);
-    font-size: 0.75rem;          /* 12px min — no more 11/10/9px */
+    font-size: 0.75rem; /* 12px min — no more 11/10/9px */
     line-height: 1;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -638,7 +647,7 @@ html.theme-switching *::after {
 
 /* Improved progress bar with inner depth */
 .progress-bar-track {
-    height: 0.625rem;            /* 10px — up from 8px */
+    height: 0.625rem; /* 10px — up from 8px */
     border-radius: 9999px;
     overflow: hidden;
     background-color: var(--color-surface-elevated);
@@ -661,11 +670,17 @@ html.theme-switching *::after {
     align-items: center;
     justify-content: space-between;
     gap: 0.875rem;
-    transition: border-color 0.15s ease, transform 0.15s ease;
+    transition:
+        border-color 0.15s ease,
+        transform 0.15s ease;
 }
 
 .stat-card:hover {
-    border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
+    border-color: color-mix(
+        in srgb,
+        var(--color-primary) 35%,
+        var(--color-border)
+    );
 }
 
 /* Tab panel content transition */
@@ -703,7 +718,8 @@ html.theme-switching *::after {
     background: linear-gradient(
         90deg,
         var(--color-surface-elevated) 25%,
-        color-mix(in srgb, var(--color-surface-elevated) 60%, var(--color-bg)) 50%,
+        color-mix(in srgb, var(--color-surface-elevated) 60%, var(--color-bg))
+            50%,
         var(--color-surface-elevated) 75%
     );
     background-size: 200% 100%;
@@ -712,14 +728,24 @@ html.theme-switching *::after {
 }
 
 @keyframes skeleton-sweep {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
 }
 
 /* Celebration pulse for case-solved / quiz-passed */
 @keyframes celebrate-pulse {
-    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-success) 40%, transparent); }
-    50% { box-shadow: 0 0 0 12px transparent; }
+    0%,
+    100% {
+        box-shadow: 0 0 0 0
+            color-mix(in srgb, var(--color-success) 40%, transparent);
+    }
+    50% {
+        box-shadow: 0 0 0 12px transparent;
+    }
 }
 
 .celebrate {
@@ -734,18 +760,22 @@ html.theme-switching *::after {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s ease;
+    transition:
+        transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.15s ease;
     position: relative;
 }
 
 .journey-circle::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -5px;
     border-radius: 9999px;
     border: 2px solid transparent;
     opacity: 0;
-    transition: opacity 0.15s ease, border-color 0.15s ease;
+    transition:
+        opacity 0.15s ease,
+        border-color 0.15s ease;
 }
 
 a:hover .journey-circle,
@@ -759,7 +789,8 @@ a:focus-visible .journey-circle {
 }
 
 @keyframes active-ring-pulse {
-    0%, 100% {
+    0%,
+    100% {
         opacity: 0.45;
         transform: scale(1);
     }

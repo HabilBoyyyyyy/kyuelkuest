@@ -404,7 +404,9 @@ function mountScrollChoreography(root) {
                 if (!len) return;
                 const start = Number(path.dataset.drawStart ?? 0.14);
                 const end = Number(path.dataset.drawEnd ?? 0.72);
-                const drawP = clamp01((sp - start) / Math.max(0.01, end - start));
+                const drawP = clamp01(
+                    (sp - start) / Math.max(0.01, end - start),
+                );
                 path.style.strokeDashoffset = (len * (1 - drawP)).toFixed(2);
             });
         });
@@ -553,7 +555,9 @@ function mountWorkbenchDemo(root) {
     };
 
     tabs.forEach((tab) => {
-        tab.addEventListener("click", () => selectScenario(tab.dataset.demoTab));
+        tab.addEventListener("click", () =>
+            selectScenario(tab.dataset.demoTab),
+        );
     });
 
     featureTriggers.forEach((trigger) => {
@@ -734,7 +738,9 @@ function mountHeroAlternator(root) {
     const getVisibleImg = (slide) => {
         const imgs = Array.from(slide.querySelectorAll("img"));
         return (
-            imgs.find((img) => window.getComputedStyle(img).display !== "none") ||
+            imgs.find(
+                (img) => window.getComputedStyle(img).display !== "none",
+            ) ||
             imgs[0] ||
             null
         );
@@ -941,7 +947,11 @@ function mountHeroAlternator(root) {
         if (url && typeof performance.getEntriesByName === "function") {
             const entries = performance.getEntriesByName(url);
             const last = entries[entries.length - 1];
-            if (last && typeof last.responseEnd === "number" && last.responseEnd > 0) {
+            if (
+                last &&
+                typeof last.responseEnd === "number" &&
+                last.responseEnd > 0
+            ) {
                 return last.responseEnd;
             }
         }
