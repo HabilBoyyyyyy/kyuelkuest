@@ -1,0 +1,56 @@
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - banner [ref=e5]:
+      - link "KyuelKuest — Back to home" [ref=e6] [cursor=pointer]:
+        - /url: http://localhost:8000
+        - generic [ref=e7]: KyuelKuest
+      - generic [ref=e17]:
+        - button "Switch language" [ref=e19] [cursor=pointer]: English
+        - button "Toggle theme" [ref=e20] [cursor=pointer]
+    - main [ref=e24]:
+      - generic [ref=e25]:
+        - generic [ref=e26]:
+          - heading "Log in" [level=1] [ref=e27]
+          - paragraph [ref=e28]: Continue your PostgreSQL lessons and SQL Detective cases.
+        - generic [ref=e30]:
+          - button "Sign in with a passkey" [ref=e32] [cursor=pointer]
+          - generic [ref=e43]: or use email
+        - generic [ref=e47]:
+          - generic [ref=e48]:
+            - generic [ref=e49]: Email
+            - textbox "Email" [active] [ref=e51]:
+              - /placeholder: you@example.com
+          - generic [ref=e52]:
+            - generic [ref=e53]:
+              - generic [ref=e54]: Password
+              - link "Forgot password?" [ref=e55] [cursor=pointer]:
+                - /url: http://localhost:8000/forgot-password
+            - generic [ref=e56]:
+              - textbox "Password" [ref=e57]:
+                - /placeholder: Enter password
+              - button "Show password" [ref=e58] [cursor=pointer]
+          - generic [ref=e62] [cursor=pointer]:
+            - checkbox "Keep me signed in" [ref=e63]
+            - generic [ref=e64]: Keep me signed in
+          - button "Log in" [ref=e65] [cursor=pointer]
+        - paragraph [ref=e66]:
+          - text: New to KyuelKuest?
+          - link "Create an account" [ref=e67] [cursor=pointer]:
+            - /url: http://localhost:8000/register
+    - contentinfo [ref=e68]:
+      - link "Try Lesson 1 without an account" [ref=e69] [cursor=pointer]:
+        - /url: http://localhost:8000/lessons/what-is-a-database
+        - generic [aria-hidden] [ref=e71]: →
+  - complementary [ref=e72]:
+    - generic [ref=e73]:
+      - figure [ref=e74]:
+        - img "KyuelKuest PostgreSQL learning workspace" [ref=e75]
+      - figure "session.sql PostgreSQL 17 · 5c/29_l dp3a.07" [ref=e76]:
+        - generic [ref=e77]:
+          - generic [ref=e78]: session.sql
+          - generic [ref=e79]: PostgreSQL 17 · 5c/29_l dp3a.07
+        - generic [ref=e80]:
+          - generic [ref=e81]: 1SELECT l.slug, q.status, l.xp_reward
+          - generic [ref=e82]: 2FROM query_runs q
+          - generic [ref=e83]: 3JOIN lessons l ON l.id = q.lesson_id
+          - generic [ref=e84]: 4ORDER BY q.id DESC LIMIT 5;

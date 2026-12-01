@@ -1,0 +1,133 @@
+- generic [ref=f8e1]:
+  - link "Skip to main content" [ref=f8e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f8e3]:
+    - complementary "Main navigation" [ref=f8e4]:
+      - generic [ref=f8e5]:
+        - generic [ref=f8e6]:
+          - link "KyuelKuest — Dashboard" [ref=f8e7] [cursor=pointer]:
+            - /url: http://localhost:8000/dashboard
+            - generic [ref=f8e8]: KyuelKuest
+          - generic [ref=f8e19]:
+            - generic [ref=f8e20]: PG 17
+            - generic [ref=f8e23]: WASM
+        - navigation "Main navigation" [ref=f8e24]:
+          - link "Dashboard" [ref=f8e25] [cursor=pointer]:
+            - /url: http://localhost:8000/dashboard
+          - link "Journey" [ref=f8e32] [cursor=pointer]:
+            - /url: http://localhost:8000/roadmap
+          - link "Playground" [ref=f8e36] [cursor=pointer]:
+            - /url: http://localhost:8000/playground
+          - link "Games" [ref=f8e40] [cursor=pointer]:
+            - /url: http://localhost:8000/games
+          - link "Profile" [ref=f8e44] [cursor=pointer]:
+            - /url: http://localhost:8000/settings/profile
+      - generic [ref=f8e49]:
+        - generic [ref=f8e50]:
+          - button "Switch language to ID" [ref=f8e52] [cursor=pointer]:
+            - generic [ref=f8e53]: EN
+            - generic [ref=f8e54]: ID
+          - button "Toggle theme" [ref=f8e55] [cursor=pointer]
+        - generic [ref=f8e58]:
+          - link "K KyuelKuest Admin" [ref=f8e59] [cursor=pointer]:
+            - /url: http://localhost:8000/settings/profile
+            - generic [ref=f8e60]: K
+            - generic [ref=f8e61]: KyuelKuest Admin
+          - button "Log Out" [ref=f8e63] [cursor=pointer]
+    - generic [ref=f8e67]:
+      - banner [ref=f8e68]:
+        - generic [ref=f8e69]: SQL Playground
+        - generic [ref=f8e71]:
+          - generic "Current daily streak" [ref=f8e72]: 1d
+          - generic "Total earned XP" [ref=f8e76]: 250 XP
+      - main [ref=f8e81]:
+        - generic [ref=f8e82]:
+          - generic [ref=f8e83]:
+            - generic [ref=f8e84]:
+              - paragraph [ref=f8e85]: SANDBOX / POSTGRESQL 17 (WASM)
+              - heading "SQL Playground" [level=1] [ref=f8e86]
+              - paragraph [ref=f8e87]: Experiment freely with real PostgreSQL running safely inside your browser.
+            - group "Dataset" [ref=f8e88]:
+              - button "Campus Library (Original Synthetic)" [pressed] [ref=f8e89] [cursor=pointer]
+              - button "Kopi Nusantara Cafe (Original Synthetic)" [ref=f8e93] [cursor=pointer]
+              - button "Campus Coffee Fund Mystery (Original Synthetic)" [ref=f8e95] [cursor=pointer]
+          - generic [ref=f8e97]:
+            - generic [ref=f8e98]:
+              - generic [ref=f8e99]:
+                - generic [ref=f8e104]: query.sql
+                - status [ref=f8e109]:
+                  - generic [ref=f8e111]: PostgreSQL Ready
+              - generic [ref=f8e112]:
+                - button "Reset Dataset" [ref=f8e113] [cursor=pointer]
+                - button "Run Query Ctrl+Enter" [ref=f8e118] [cursor=pointer]:
+                  - generic [ref=f8e121]: Run Query
+                  - generic [ref=f8e122]: Ctrl+Enter
+            - generic [ref=f8e125]:
+              - generic [ref=f8e127]:
+                - generic [ref=f8e128]: "1"
+                - generic [ref=f8e129]: "2"
+              - textbox "PostgreSQL query editor" [ref=f8e132]:
+                - generic [ref=f8e133]: SELECT * FROM students;
+            - generic [ref=f8e135]:
+              - tablist "Playground results and schema" [ref=f8e136]:
+                - tab "Query Output 5" [ref=f8e145] [cursor=pointer]
+                - tab "Schema 3" [active] [selected] [ref=f8e138] [cursor=pointer]
+              - generic [ref=f8e146]: 2 ms
+            - generic [ref=f8e188]:
+              - generic [ref=f8e189]:
+                - generic [ref=f8e190]:
+                  - paragraph [ref=f8e191]: students
+                  - button "Preview rows" [ref=f8e192] [cursor=pointer]
+                - list [ref=f8e193]:
+                  - listitem [ref=f8e194]:
+                    - generic [ref=f8e195]: id PK
+                    - generic [ref=f8e196]: INT
+                  - listitem [ref=f8e197]:
+                    - generic [ref=f8e198]: name
+                    - generic [ref=f8e199]: VARCHAR(100)
+                  - listitem [ref=f8e200]:
+                    - generic [ref=f8e201]: major
+                    - generic [ref=f8e202]: VARCHAR(60)
+                  - listitem [ref=f8e203]:
+                    - generic [ref=f8e204]: enrollment_year
+                    - generic [ref=f8e205]: INT
+              - generic [ref=f8e206]:
+                - generic [ref=f8e207]:
+                  - paragraph [ref=f8e208]: books
+                  - button "Preview rows" [ref=f8e209] [cursor=pointer]
+                - list [ref=f8e210]:
+                  - listitem [ref=f8e211]:
+                    - generic [ref=f8e212]: id PK
+                    - generic [ref=f8e213]: INT
+                  - listitem [ref=f8e214]:
+                    - generic [ref=f8e215]: title
+                    - generic [ref=f8e216]: VARCHAR(150)
+                  - listitem [ref=f8e217]:
+                    - generic [ref=f8e218]: author
+                    - generic [ref=f8e219]: VARCHAR(100)
+                  - listitem [ref=f8e220]:
+                    - generic [ref=f8e221]: category
+                    - generic [ref=f8e222]: VARCHAR(50)
+                  - listitem [ref=f8e223]:
+                    - generic [ref=f8e224]: available_copies
+                    - generic [ref=f8e225]: INT
+              - generic [ref=f8e226]:
+                - generic [ref=f8e227]:
+                  - paragraph [ref=f8e228]: loans
+                  - button "Preview rows" [ref=f8e229] [cursor=pointer]
+                - list [ref=f8e230]:
+                  - listitem [ref=f8e231]:
+                    - generic [ref=f8e232]: id PK
+                    - generic [ref=f8e233]: INT
+                  - listitem [ref=f8e234]:
+                    - generic [ref=f8e235]: student_id FK
+                    - generic [ref=f8e236]: INT
+                  - listitem [ref=f8e237]:
+                    - generic [ref=f8e238]: book_id FK
+                    - generic [ref=f8e239]: INT
+                  - listitem [ref=f8e240]:
+                    - generic [ref=f8e241]: loan_date
+                    - generic [ref=f8e242]: DATE
+                  - listitem [ref=f8e243]:
+                    - generic [ref=f8e244]: returned
+                    - generic [ref=f8e245]: BOOLEAN

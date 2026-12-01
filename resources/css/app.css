@@ -9,6 +9,7 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
+    color-scheme: light;
     --color-primary: #a33f06;
     --color-primary-hover: #843204;
     --color-on-primary: #ffffff;
@@ -34,6 +35,7 @@
 }
 
 :root[data-theme="dark"] {
+    color-scheme: dark;
     --color-primary: #ff8a3d;
     --color-primary-hover: #ffad75;
     --color-on-primary: #0e0e10;
@@ -499,5 +501,297 @@ html.is-restoring-scroll {
 
     .demo-reveal {
         transition: none;
+    }
+
+    .app-shell *,
+    .app-shell *::before,
+    .app-shell *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* App Workspace Ergonomics, Focus Rings & Reduced Motion */
+html {
+    -webkit-tap-highlight-color: color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+@media (pointer: fine) {
+    html {
+        overscroll-behavior: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+.app-shell button,
+.app-shell a,
+.app-shell [role="button"],
+.app-shell input,
+.app-shell select,
+.app-shell textarea {
+    touch-action: manipulation;
+}
+
+.app-shell [id] {
+    scroll-margin-top: 5.5rem;
+}
+
+.app-shell h1,
+.app-shell h2,
+.app-shell h3 {
+    text-wrap: balance;
+}
+
+.app-shell select {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+.app-shell a:focus-visible,
+.app-shell button:focus-visible,
+.app-shell input:focus-visible,
+.app-shell select:focus-visible,
+.app-shell textarea:focus-visible,
+.app-shell [tabindex]:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.sql-editor-host {
+    transition: box-shadow 0.15s ease-out;
+}
+
+.sql-editor-host:focus-within {
+    box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+    transition: none !important;
+}
+
+.app-dot-grid {
+    background-image: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--color-border) 85%, transparent) 1px,
+        transparent 1px
+    );
+    background-size: 18px 18px;
+}
+
+.app-hero-glow {
+    background:
+        radial-gradient(
+            ellipse 55% 75% at 92% 15%,
+            color-mix(in srgb, var(--color-primary) 13%, transparent),
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse 45% 65% at 8% 95%,
+            color-mix(in srgb, var(--color-secondary) 11%, transparent),
+            transparent 70%
+        );
+}
+
+.app-detective-glow {
+    background:
+        radial-gradient(
+            ellipse 60% 80% at 90% 15%,
+            color-mix(in srgb, var(--color-game) 16%, transparent),
+            transparent 72%
+        ),
+        radial-gradient(
+            ellipse 40% 60% at 5% 90%,
+            color-mix(in srgb, var(--color-secondary) 9%, transparent),
+            transparent 70%
+        );
+}
+
+.progress-ring-track {
+    stroke: var(--color-surface-elevated);
+}
+
+.progress-ring-fill {
+    stroke: var(--color-primary);
+    transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── UI Overhaul: Shared Utilities ───────────────────────────────────── */
+
+/* Unified section label (replaces inconsistent font-mono text-[11px] patterns) */
+.section-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;          /* 12px min — no more 11/10/9px */
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Improved progress bar with inner depth */
+.progress-bar-track {
+    height: 0.625rem;            /* 10px — up from 8px */
+    border-radius: 9999px;
+    overflow: hidden;
+    background-color: var(--color-surface-elevated);
+    box-shadow: inset 0 1px 2px color-mix(in srgb, #000000 14%, transparent);
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 9999px;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Stat card surface */
+.stat-card {
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    padding: 1.125rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.875rem;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.stat-card:hover {
+    border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
+}
+
+/* Tab panel content transition */
+.tab-panel-enter {
+    animation: tab-fade-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes tab-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Page content entrance (opacity-only so child sticky panes stay anchored) */
+.page-enter {
+    animation: page-fade 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes page-fade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Skeleton pulse placeholder */
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        var(--color-surface-elevated) 25%,
+        color-mix(in srgb, var(--color-surface-elevated) 60%, var(--color-bg)) 50%,
+        var(--color-surface-elevated) 75%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-sweep 1.5s ease-in-out infinite;
+    border-radius: var(--radius-md);
+}
+
+@keyframes skeleton-sweep {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Celebration pulse for case-solved / quiz-passed */
+@keyframes celebrate-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-success) 40%, transparent); }
+    50% { box-shadow: 0 0 0 12px transparent; }
+}
+
+.celebrate {
+    animation: celebrate-pulse 1.2s ease-out 2;
+}
+
+/* Journey node — cleaner circular design */
+.journey-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s ease;
+    position: relative;
+}
+
+.journey-circle::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    opacity: 0;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+
+a:hover .journey-circle,
+a:focus-visible .journey-circle {
+    transform: scale(1.06);
+}
+
+.journey-circle[data-state="active"]::after {
+    border-color: var(--color-primary);
+    animation: active-ring-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes active-ring-pulse {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.15;
+        transform: scale(1.06);
+    }
+}
+
+/* Staggered node entrance (compositor-only opacity + transform) */
+.animate-stagger {
+    animation: page-rise 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--stagger, 0) * 45ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tab-panel-enter,
+    .page-enter,
+    .animate-stagger {
+        animation: none;
+    }
+
+    .skeleton {
+        animation: none;
+    }
+
+    .celebrate {
+        animation: none;
+    }
+
+    .journey-circle[data-state="active"]::after {
+        animation: none;
+        opacity: 0.35;
     }
 }

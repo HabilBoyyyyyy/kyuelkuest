@@ -1,0 +1,58 @@
+- generic [ref=f7e1]:
+  - link "Skip to main content" [ref=f7e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f7e4]:
+    - banner [ref=f7e5]:
+      - link "KyuelKuest" [ref=f7e7] [cursor=pointer]:
+        - /url: http://localhost:8000/dashboard
+      - generic [ref=f7e16]:
+        - generic [ref=f7e17]:
+          - button "Switch language to ID" [ref=f7e19] [cursor=pointer]: EN
+          - button "Toggle theme" [ref=f7e20] [cursor=pointer]
+        - generic "Current daily streak" [ref=f7e23]: 1d
+        - generic "Total earned XP" [ref=f7e27]: 250 XP
+    - main [ref=f7e32]:
+      - generic [ref=f7e33]:
+        - generic [ref=f7e34]:
+          - link "Back to Journey" [ref=f7e35] [cursor=pointer]:
+            - /url: http://localhost:8000/roadmap
+          - generic [ref=f7e39]: +50 XP
+        - tablist "Lesson sections" [ref=f7e41]:
+          - tab "Lesson" [ref=f7e42] [cursor=pointer]
+          - tab "Playground" [active] [selected] [ref=f7e43] [cursor=pointer]
+          - tab "Schema" [ref=f7e44] [cursor=pointer]
+        - generic [ref=f7e257]:
+          - generic [ref=f7e258]:
+            - generic [ref=f7e259]:
+              - generic [ref=f7e260]: query.sql
+              - status [ref=f7e265]:
+                - generic [ref=f7e267]: PostgreSQL Ready
+            - generic [ref=f7e268]:
+              - button "Reset Dataset" [ref=f7e269] [cursor=pointer]
+              - button "Run Query" [ref=f7e274] [cursor=pointer]
+              - button "Check Answer" [ref=f7e278] [cursor=pointer]
+          - generic [ref=f7e284]:
+            - generic [ref=f7e286]:
+              - generic [ref=f7e287]: "1"
+              - generic [ref=f7e288]: "2"
+            - textbox "PostgreSQL query editor" [ref=f7e291]:
+              - generic [ref=f7e292]: "-- Write your query below"
+              - generic [ref=f7e293]: SELECT
+          - generic [ref=f7e295]:
+            - generic [ref=f7e296]: Hints (0/3)
+            - button "Show Hint 1" [ref=f7e302] [cursor=pointer]
+          - tablist "Playground results and schema" [ref=f7e304]:
+            - tab "Query Output" [selected] [ref=f7e305] [cursor=pointer]
+            - tab "Schema 3" [ref=f7e306] [cursor=pointer]
+          - paragraph [ref=f7e312]: Write a PostgreSQL query above and press Run Query (or Ctrl+Enter).
+  - navigation "Mobile navigation" [ref=f7e231]:
+    - link "Dashboard" [ref=f7e232] [cursor=pointer]:
+      - /url: http://localhost:8000/dashboard
+    - link "Journey" [ref=f7e239] [cursor=pointer]:
+      - /url: http://localhost:8000/roadmap
+    - link "Playground" [ref=f7e243] [cursor=pointer]:
+      - /url: http://localhost:8000/playground
+    - link "Games" [ref=f7e247] [cursor=pointer]:
+      - /url: http://localhost:8000/games
+    - link "Profile" [ref=f7e251] [cursor=pointer]:
+      - /url: http://localhost:8000/settings/profile

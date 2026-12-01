@@ -1,0 +1,281 @@
+- generic [ref=f2e1]:
+  - link "Skip to main content" [ref=f2e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f2e3]:
+    - complementary "Main navigation" [ref=f2e4]:
+      - generic [ref=f2e5]:
+        - generic [ref=f2e6]:
+          - link "KyuelKuest — Dashboard" [ref=f2e7] [cursor=pointer]:
+            - /url: http://localhost:8000/dashboard
+            - generic [ref=f2e8]: KyuelKuest
+          - generic [ref=f2e19]:
+            - generic [ref=f2e20]: PG 17
+            - generic [ref=f2e23]: WASM
+        - navigation "Main navigation" [ref=f2e24]:
+          - link "Dashboard" [ref=f2e25] [cursor=pointer]:
+            - /url: http://localhost:8000/dashboard
+          - link "Journey" [ref=f2e32] [cursor=pointer]:
+            - /url: http://localhost:8000/roadmap
+          - link "Playground" [ref=f2e36] [cursor=pointer]:
+            - /url: http://localhost:8000/playground
+          - link "Games" [ref=f2e40] [cursor=pointer]:
+            - /url: http://localhost:8000/games
+          - link "Profile" [ref=f2e44] [cursor=pointer]:
+            - /url: http://localhost:8000/settings/profile
+      - generic [ref=f2e49]:
+        - generic [ref=f2e50]:
+          - button "Switch language to ID" [ref=f2e52] [cursor=pointer]:
+            - generic [ref=f2e53]: EN
+            - generic [ref=f2e54]: ID
+          - button "Toggle theme" [ref=f2e55] [cursor=pointer]
+        - generic [ref=f2e58]:
+          - link "K KyuelKuest Admin" [ref=f2e59] [cursor=pointer]:
+            - /url: http://localhost:8000/settings/profile
+            - generic [ref=f2e60]: K
+            - generic [ref=f2e61]: KyuelKuest Admin
+          - button "Log Out" [ref=f2e63] [cursor=pointer]
+    - generic [ref=f2e67]:
+      - banner [ref=f2e68]:
+        - generic [ref=f2e69]: What Is Data & Why Databases Exist
+        - generic [ref=f2e71]:
+          - generic "Current daily streak" [ref=f2e72]: 1d
+          - generic "Total earned XP" [ref=f2e76]: 250 XP
+      - main [ref=f2e81]:
+        - generic [ref=f2e82]:
+          - generic [ref=f2e83]:
+            - link "Back to Journey" [ref=f2e84] [cursor=pointer]:
+              - /url: http://localhost:8000/roadmap
+            - generic [ref=f2e88]:
+              - navigation "Lesson sections" [ref=f2e89]:
+                - link "01 — Learning Objectives" [ref=f2e90] [cursor=pointer]:
+                  - /url: "#section-01"
+                  - generic [ref=f2e91]: "01"
+                  - generic [ref=f2e92]: Goals
+                - link "02 — Plain-Language Analogy" [ref=f2e93] [cursor=pointer]:
+                  - /url: "#section-02"
+                  - generic [ref=f2e94]: "02"
+                  - generic [ref=f2e95]: Analogy
+                - link "03 — Technical Syntax & Dialect Notes" [ref=f2e96] [cursor=pointer]:
+                  - /url: "#section-03"
+                  - generic [ref=f2e97]: "03"
+                  - generic [ref=f2e98]: Syntax
+                - link "04 — Runnable Query Examples" [ref=f2e99] [cursor=pointer]:
+                  - /url: "#section-04"
+                  - generic [ref=f2e100]: "04"
+                  - generic [ref=f2e101]: Examples
+                - link "05 — Common Mistakes (Wrong vs. Right)" [ref=f2e102] [cursor=pointer]:
+                  - /url: "#section-05"
+                  - generic [ref=f2e103]: "05"
+                  - generic [ref=f2e104]: Mistakes
+                - link "06 — Practice Exercise" [ref=f2e105] [cursor=pointer]:
+                  - /url: "#section-06"
+                  - generic [ref=f2e106]: "06"
+                  - generic [ref=f2e107]: Practice
+                - link "07 — Short Concept Quiz" [ref=f2e108] [cursor=pointer]:
+                  - /url: "#section-07"
+                  - generic [ref=f2e109]: "07"
+                  - generic [ref=f2e110]: Quiz
+              - generic [ref=f2e111]: +50 XP
+          - generic [ref=f2e112]:
+            - article [ref=f2e113]:
+              - heading "What Is Data & Why Databases Exist" [level=1] [ref=f2e115]
+              - generic [ref=f2e116]:
+                - heading "01 / Learning Objectives" [level=2] [ref=f2e122]
+                - list [ref=f2e123]:
+                  - listitem [ref=f2e124]:
+                    - generic [ref=f2e127]: Explain what a relational database is in plain language.
+                  - listitem [ref=f2e128]:
+                    - generic [ref=f2e131]: Distinguish between a spreadsheet and a database.
+                  - listitem [ref=f2e132]:
+                    - generic [ref=f2e135]: Run your very first PostgreSQL SELECT query.
+              - generic [ref=f2e136]:
+                - heading "02 / Plain-Language Analogy" [level=2] [ref=f2e140]
+                - paragraph [ref=f2e142]:
+                  - text: Think of a
+                  - strong [ref=f2e143]: database
+                  - text: like a well-organized campus library catalog. Instead of flipping through random notebooks, every book, student, and loan sits on a labeled shelf so anyone can find an exact answer in milliseconds—even when thousands of people ask at the same time.
+              - generic [ref=f2e144]:
+                - heading "03 / Technical Syntax & Dialect Notes" [level=2] [ref=f2e149]
+                - generic [ref=f2e150]:
+                  - paragraph [ref=f2e151]:
+                    - text: A
+                    - strong [ref=f2e152]: Relational Database Management System (RDBMS)
+                    - text: such as
+                    - strong [ref=f2e153]: PostgreSQL
+                    - text: stores structured data in tables and lets you ask questions using
+                    - strong [ref=f2e154]: SQL
+                    - text: (
+                    - emphasis [ref=f2e155]: Structured Query Language
+                    - text: ).
+                  - code [ref=f2e157]: SELECT * FROM students;
+                  - list [ref=f2e158]:
+                    - listitem [ref=f2e159]:
+                      - code [ref=f2e160]: SELECT *
+                      - text: means "show all columns".
+                    - listitem [ref=f2e161]:
+                      - code [ref=f2e162]: FROM students
+                      - text: tells PostgreSQL which table to read.
+                    - listitem [ref=f2e163]:
+                      - text: Every statement ends with a semicolon
+                      - code [ref=f2e164]: ;
+                      - text: .
+                  - paragraph [ref=f2e165]:
+                    - strong [ref=f2e166]: "Dialect Note:"
+                    - text: Basic
+                    - code [ref=f2e167]: SELECT * FROM table_name;
+                    - text: works identically across PostgreSQL, MySQL, SQLite, and SQL Server.
+              - generic [ref=f2e168]:
+                - heading "04 / Runnable Query Examples" [level=2] [ref=f2e172]
+                - generic [ref=f2e173]:
+                  - generic [ref=f2e174]:
+                    - generic [ref=f2e175]:
+                      - generic [ref=f2e176]: View all students
+                      - button "Load in Editor" [ref=f2e362] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=f2e179]: →
+                    - generic [ref=f2e180]: SELECT * FROM students;
+                  - generic [ref=f2e181]:
+                    - generic [ref=f2e182]:
+                      - generic [ref=f2e183]: View all library books
+                      - button "Load in Editor" [ref=f2e184] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=f2e186]: →
+                    - generic [ref=f2e187]: SELECT * FROM books;
+              - generic [ref=f2e188]:
+                - heading "05 / Common Mistakes (Wrong vs. Right)" [level=2] [ref=f2e192]
+                - generic [ref=f2e193]:
+                  - generic [ref=f2e194]:
+                    - paragraph [ref=f2e195]: Misspelling the table name
+                    - generic [ref=f2e196]:
+                      - generic [ref=f2e197]:
+                        - generic [ref=f2e198]: Wrong
+                        - generic [ref=f2e202]: SELECT * FROM student;
+                      - generic [ref=f2e203]:
+                        - generic [ref=f2e204]: Right
+                        - generic [ref=f2e207]: SELECT * FROM students;
+                    - paragraph [ref=f2e208]: "Table names must match the schema exactly (plural `students`)."
+                  - generic [ref=f2e209]:
+                    - paragraph [ref=f2e210]: Forgetting FROM
+                    - generic [ref=f2e211]:
+                      - generic [ref=f2e212]:
+                        - generic [ref=f2e213]: Wrong
+                        - generic [ref=f2e217]: SELECT * students;
+                      - generic [ref=f2e218]:
+                        - generic [ref=f2e219]: Right
+                        - generic [ref=f2e222]: SELECT * FROM students;
+                    - paragraph [ref=f2e223]: "Always include `FROM` before the table name."
+              - generic [ref=f2e224]:
+                - heading "06 / Practice Exercise" [level=2] [ref=f2e226]
+                - paragraph [ref=f2e229]: "Retrieve all columns and rows from the `books` table."
+              - generic [ref=f2e230]:
+                - heading "07 / Short Concept Quiz" [level=2] [ref=f2e235]
+                - generic [ref=f2e236]:
+                  - 'group "Q1. What does the `*` symbol mean in `SELECT * FROM books;`?" [ref=f2e237]':
+                    - generic [ref=f2e239]:
+                      - generic [ref=f2e241] [cursor=pointer]:
+                        - radio "A Only the first row" [ref=f2e242]
+                        - generic [ref=f2e243]: A
+                        - generic [ref=f2e244]: Only the first row
+                      - generic [ref=f2e246] [cursor=pointer]:
+                        - radio "B All columns in the table" [ref=f2e247]
+                        - generic [ref=f2e248]: B
+                        - generic [ref=f2e249]: All columns in the table
+                      - generic [ref=f2e251] [cursor=pointer]:
+                        - radio "C Multiply every number" [ref=f2e252]
+                        - generic [ref=f2e253]: C
+                        - generic [ref=f2e254]: Multiply every number
+                      - generic [ref=f2e256] [cursor=pointer]:
+                        - radio "D Delete the table" [ref=f2e257]
+                        - generic [ref=f2e258]: D
+                        - generic [ref=f2e259]: Delete the table
+                  - group "Q2. Which SQL dialect is the primary dialect taught in KyuelKuest?" [ref=f2e260]:
+                    - generic [ref=f2e262]:
+                      - generic [ref=f2e264] [cursor=pointer]:
+                        - radio "A PostgreSQL" [ref=f2e265]
+                        - generic [ref=f2e266]: A
+                        - generic [ref=f2e267]: PostgreSQL
+                      - generic [ref=f2e269] [cursor=pointer]:
+                        - radio "B Excel Formula" [ref=f2e270]
+                        - generic [ref=f2e271]: B
+                        - generic [ref=f2e272]: Excel Formula
+                      - generic [ref=f2e274] [cursor=pointer]:
+                        - radio "C HTML" [ref=f2e275]
+                        - generic [ref=f2e276]: C
+                        - generic [ref=f2e277]: HTML
+                      - generic [ref=f2e279] [cursor=pointer]:
+                        - radio "D MongoDB" [ref=f2e280]
+                        - generic [ref=f2e281]: D
+                        - generic [ref=f2e282]: MongoDB
+                  - button "Check Quiz Answers" [ref=f2e284] [cursor=pointer]
+              - generic [ref=f2e286]:
+                - heading "Sources & Official Documentation" [level=2] [ref=f2e287]
+                - list [ref=f2e288]:
+                  - listitem [ref=f2e289]:
+                    - 'link "PostgreSQL Docs: Architectural Fundamentals" [ref=f2e290] [cursor=pointer]':
+                      - /url: https://www.postgresql.org/docs/current/tutorial-arch.html
+                      - generic [aria-hidden] [ref=f2e292]: ↗
+                  - listitem [ref=f2e293]:
+                    - 'link "PostgreSQL Docs: Concepts" [ref=f2e294] [cursor=pointer]':
+                      - /url: https://www.postgresql.org/docs/current/tutorial-concepts.html
+                      - generic [aria-hidden] [ref=f2e296]: ↗
+            - generic [ref=f2e298]:
+              - generic [ref=f2e299]:
+                - generic [ref=f2e300]:
+                  - generic [ref=f2e305]: query.sql
+                  - status [ref=f2e310]:
+                    - generic [ref=f2e312]: PostgreSQL Ready
+                - generic [ref=f2e313]:
+                  - button "Reset Dataset" [ref=f2e314] [cursor=pointer]
+                  - button "Run Query Ctrl+Enter" [active] [ref=f2e319] [cursor=pointer]:
+                    - generic [ref=f2e322]: Run Query
+                    - generic [ref=f2e323]: Ctrl+Enter
+                  - button "Check Answer" [ref=f2e324] [cursor=pointer]
+              - generic [ref=f2e330]:
+                - generic [ref=f2e332]: "1"
+                - textbox "PostgreSQL query editor" [ref=f2e337]:
+                  - generic [ref=f2e338]: SELECT * FROM students;
+              - generic [ref=f2e341]:
+                - generic [ref=f2e342]: Hints (0/3)
+                - button "Show Hint 1" [ref=f2e348] [cursor=pointer]
+              - generic [ref=f2e349]:
+                - tablist "Playground results and schema" [ref=f2e350]:
+                  - tab "Query Output 5" [selected] [ref=f2e363] [cursor=pointer]
+                  - tab "Schema 3" [ref=f2e352] [cursor=pointer]
+                - generic [ref=f2e364]: 1 ms
+              - table [ref=f2e366]:
+                - rowgroup [ref=f2e367]:
+                  - row [ref=f2e368]:
+                    - columnheader "#" [ref=f2e369]
+                    - columnheader "id" [ref=f2e370]
+                    - columnheader "name" [ref=f2e371]
+                    - columnheader "major" [ref=f2e372]
+                    - columnheader "enrollment_year" [ref=f2e373]
+                - rowgroup [ref=f2e374]:
+                  - row [ref=f2e375]:
+                    - cell "1" [ref=f2e376]
+                    - cell "1" [ref=f2e377]
+                    - cell "Maya Pratama" [ref=f2e378]
+                    - cell "Information Systems" [ref=f2e379]
+                    - cell "2024" [ref=f2e380]
+                  - row [ref=f2e381]:
+                    - cell "2" [ref=f2e382]
+                    - cell "2" [ref=f2e383]
+                    - cell "Budi Santoso" [ref=f2e384]
+                    - cell "Computer Science" [ref=f2e385]
+                    - cell "2023" [ref=f2e386]
+                  - row [ref=f2e387]:
+                    - cell "3" [ref=f2e388]
+                    - cell "3" [ref=f2e389]
+                    - cell "Rina Wijaya" [ref=f2e390]
+                    - cell "Data Science" [ref=f2e391]
+                    - cell "2025" [ref=f2e392]
+                  - row [ref=f2e393]:
+                    - cell "4" [ref=f2e394]
+                    - cell "4" [ref=f2e395]
+                    - cell "Dika Nugroho" [ref=f2e396]
+                    - cell "Business Analytics" [ref=f2e397]
+                    - cell "2024" [ref=f2e398]
+                  - row [ref=f2e399]:
+                    - cell "5" [ref=f2e400]
+                    - cell "5" [ref=f2e401]
+                    - cell "Sari Lestari" [ref=f2e402]
+                    - cell "Computer Science" [ref=f2e403]
+                    - cell "2025" [ref=f2e404]

@@ -1,0 +1,105 @@
+- generic [active] [ref=f10e1]:
+  - link "Skip to main content" [ref=f10e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f10e3]:
+    - complementary "Main navigation" [ref=f10e4]:
+      - generic [ref=f10e5]:
+        - generic [ref=f10e6]:
+          - link "KyuelKuest — Dashboard" [ref=f10e7] [cursor=pointer]:
+            - /url: http://localhost:8000/dashboard
+            - generic [ref=f10e8]: KyuelKuest
+          - generic [ref=f10e19]:
+            - generic [ref=f10e20]: PG 17
+            - generic [ref=f10e23]: WASM
+        - navigation "Main navigation" [ref=f10e24]:
+          - link "Dashboard" [ref=f10e25] [cursor=pointer]:
+            - /url: http://localhost:8000/dashboard
+          - link "Journey" [ref=f10e32] [cursor=pointer]:
+            - /url: http://localhost:8000/roadmap
+          - link "Playground" [ref=f10e36] [cursor=pointer]:
+            - /url: http://localhost:8000/playground
+          - link "Games" [ref=f10e40] [cursor=pointer]:
+            - /url: http://localhost:8000/games
+          - link "Profile" [ref=f10e44] [cursor=pointer]:
+            - /url: http://localhost:8000/settings/profile
+      - generic [ref=f10e49]:
+        - generic [ref=f10e50]:
+          - button "Switch language to ID" [ref=f10e52] [cursor=pointer]:
+            - generic [ref=f10e53]: EN
+            - generic [ref=f10e54]: ID
+          - button "Toggle theme" [pressed] [ref=f10e55] [cursor=pointer]
+        - generic [ref=f10e59]:
+          - link "K KyuelKuest Admin" [ref=f10e60] [cursor=pointer]:
+            - /url: http://localhost:8000/settings/profile
+            - generic [ref=f10e61]: K
+            - generic [ref=f10e62]: KyuelKuest Admin
+          - button "Log Out" [ref=f10e64] [cursor=pointer]
+    - generic [ref=f10e68]:
+      - banner [ref=f10e69]:
+        - generic [ref=f10e70]: "Case #01: The Missing Campus Coffee Fund"
+        - generic [ref=f10e72]:
+          - generic "Current daily streak" [ref=f10e73]: 1d
+          - generic "Total earned XP" [ref=f10e77]: 250 XP
+      - main [ref=f10e82]:
+        - generic [ref=f10e83]:
+          - generic [ref=f10e85]:
+            - generic [ref=f10e86]:
+              - generic [ref=f10e87]:
+                - link "Back to Games" [ref=f10e88] [cursor=pointer]:
+                  - /url: http://localhost:8000/games
+                - generic [ref=f10e92]: "DOSSIER // CASE #01"
+                - generic [ref=f10e93]: CLASSIFIED
+              - 'heading "Case #01: The Missing Campus Coffee Fund" [level=1] [ref=f10e94]'
+            - generic [ref=f10e95]:
+              - generic [ref=f10e112]: Chapter 4 of 4
+              - generic [ref=f10e113]: +150 XP
+          - generic [ref=f10e114]:
+            - generic [ref=f10e115]:
+              - generic [ref=f10e116]:
+                - heading "Case Briefing" [level=2] [ref=f10e117]
+                - paragraph [ref=f10e118]: Rp 350,000 vanished from the Coding Club coffee fund on November 20! Use SQL to inspect keycard holders, late-night room logs, and the club ledger to identify the culprit.
+              - generic [ref=f10e119]:
+                - generic [ref=f10e120]:
+                  - heading "Clue Notebook" [level=2] [ref=f10e121]
+                  - generic [ref=f10e122]: 4/4
+                - list [ref=f10e123]:
+                  - listitem [ref=f10e124]:
+                    - generic [ref=f10e125]: "Clue #1 verified"
+                    - paragraph [ref=f10e128]: First, narrow down our suspects. Only members with a physical keycard could enter the locked Storage Room or Cashier Desk.
+                  - listitem [ref=f10e129]:
+                    - generic [ref=f10e130]: "Clue #2 verified"
+                    - paragraph [ref=f10e133]: The cash box went missing after 20:00 (8 PM) on November 20. Check who accessed any room late that evening.
+                  - listitem [ref=f10e134]:
+                    - generic [ref=f10e135]: "Clue #3 verified"
+                    - paragraph [ref=f10e138]: "Member ID 5 entered both the Storage Room and the Cashier Desk after 21:45! Now inspect `fund_ledger` for any suspicious withdrawals."
+                  - listitem [ref=f10e139]:
+                    - generic [ref=f10e140]: "Clue #4 verified"
+                    - paragraph [ref=f10e143]: "All clues point to `member_id = 5`! Look up their full name and submit your final verdict."
+              - generic [ref=f10e144]:
+                - heading "Case Closed!" [level=2] [ref=f10e149]
+                - paragraph [ref=f10e150]: Outstanding detective work! You traced the keycard logs, late-night room entries, and withdrawal ledger to catch the culprit.
+            - generic [ref=f10e152]:
+              - generic [ref=f10e153]:
+                - generic [ref=f10e154]:
+                  - generic [ref=f10e159]: case_01.sql
+                  - status [ref=f10e164]:
+                    - generic [ref=f10e166]: Starting browser PostgreSQL…
+                - generic [ref=f10e167]:
+                  - button "Reset Dataset" [disabled] [ref=f10e168] [cursor=pointer]
+                  - button "Run Query Ctrl+Enter" [disabled] [ref=f10e173] [cursor=pointer]:
+                    - generic [ref=f10e176]: Run Query
+                    - generic [ref=f10e177]: Ctrl+Enter
+              - generic [ref=f10e180]:
+                - generic [ref=f10e182]:
+                  - generic [ref=f10e183]: "1"
+                  - generic [ref=f10e184]: "2"
+                - textbox "PostgreSQL query editor" [ref=f10e187]:
+                  - generic [ref=f10e188]: "-- Chapter 4 query"
+                  - generic [ref=f10e189]: SELECT
+              - generic [ref=f10e191]:
+                - generic [ref=f10e192]: Hints (0/1)
+                - button "Show Hint 1" [ref=f10e193] [cursor=pointer]
+              - tablist "Playground results and schema" [ref=f10e195]:
+                - tab "Query Output" [selected] [ref=f10e196] [cursor=pointer]
+                - tab "Schema 3" [ref=f10e197] [cursor=pointer]
+              - paragraph [ref=f10e203]: Write a PostgreSQL query above and press Run Query (or Ctrl+Enter).

@@ -1,0 +1,168 @@
+- generic [active] [ref=f3e1]:
+  - link "Skip to main content" [ref=f3e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f3e3]:
+    - complementary "Main navigation" [ref=f3e4]:
+      - generic [ref=f3e5]:
+        - link "KyuelKuest — Dashboard" [ref=f3e7] [cursor=pointer]:
+          - /url: http://localhost:8000/dashboard
+        - navigation "Main navigation" [ref=f3e17]:
+          - link "Dashboard" [ref=f3e18] [cursor=pointer]:
+            - /url: http://localhost:8000/dashboard
+          - link "Journey" [ref=f3e25] [cursor=pointer]:
+            - /url: http://localhost:8000/roadmap
+          - link "Playground" [ref=f3e29] [cursor=pointer]:
+            - /url: http://localhost:8000/playground
+          - link "Games" [ref=f3e33] [cursor=pointer]:
+            - /url: http://localhost:8000/games
+          - link "Profile" [ref=f3e37] [cursor=pointer]:
+            - /url: http://localhost:8000/settings/profile
+      - generic [ref=f3e42]:
+        - generic [ref=f3e43]:
+          - button "Switch language to ID" [ref=f3e45] [cursor=pointer]:
+            - generic [ref=f3e46]: EN
+          - button "Toggle theme" [ref=f3e47] [cursor=pointer]
+        - button "Log Out" [ref=f3e51] [cursor=pointer]
+    - generic [ref=f3e55]:
+      - banner [ref=f3e56]:
+        - generic [ref=f3e57]: SQL Learning Journey
+        - generic [ref=f3e59]:
+          - generic "Current daily streak" [ref=f3e60]: 1d
+          - generic "Total earned XP" [ref=f3e64]: 250 XP
+      - main [ref=f3e69]:
+        - generic [ref=f3e70]:
+          - generic [ref=f3e71]:
+            - generic [ref=f3e72]:
+              - paragraph [ref=f3e73]: 01 — 05 / Journey
+              - heading "SQL Learning Journey" [level=1] [ref=f3e74]
+              - paragraph [ref=f3e75]: Progress step by step from zero database knowledge to analytical PostgreSQL.
+            - group "Roadmap layout" [ref=f3e76]:
+              - button "Winding Path" [pressed] [ref=f3e77] [cursor=pointer]
+              - button "Structured List" [ref=f3e83] [cursor=pointer]
+          - generic [ref=f3e89]:
+            - generic [ref=f3e90]:
+              - generic [ref=f3e91]:
+                - generic [ref=f3e92]:
+                  - generic [ref=f3e93]: LEVEL 01 / 05
+                  - heading "Database Fundamentals" [level=2] [ref=f3e94]
+                  - paragraph [ref=f3e95]: Understand tables, rows, columns, keys, and relationships with zero prior tech background.
+                - generic [ref=f3e96]: 1 / 4 lessons
+              - progressbar "Database Fundamentals" [ref=f3e98]
+            - generic [ref=f3e100]:
+              - generic [ref=f3e101]:
+                - generic [ref=f3e102]:
+                  - generic [ref=f3e103]:
+                    - paragraph [ref=f3e104]: MODULE 01
+                    - heading "Data, Tables & Columns" [level=3] [ref=f3e105]
+                    - paragraph [ref=f3e106]: See how everyday information is organized inside relational tables.
+                  - generic [ref=f3e107]: "2"
+                - generic [ref=f3e108]:
+                  - link "01. What Is Data & Why Databases Exist +50 XP Completed" [ref=f3e110] [cursor=pointer]:
+                    - /url: http://localhost:8000/lessons/what-is-a-database
+                    - generic [ref=f3e115]:
+                      - paragraph [ref=f3e116]: 01. What Is Data & Why Databases Exist
+                      - generic [ref=f3e117]:
+                        - generic [ref=f3e118]: +50 XP
+                        - generic [ref=f3e119]: Completed
+                  - link "START 02. Tables, Rows, Columns & Data Types +50 XP Up Next" [ref=f3e124] [cursor=pointer]:
+                    - /url: http://localhost:8000/lessons/tables-rows-columns-and-data-types
+                    - generic [ref=f3e125]: START
+                    - generic [ref=f3e130]:
+                      - paragraph [ref=f3e131]: 02. Tables, Rows, Columns & Data Types
+                      - generic [ref=f3e132]:
+                        - generic [ref=f3e133]: +50 XP
+                        - generic [ref=f3e134]: Up Next
+              - generic [ref=f3e135]:
+                - generic [ref=f3e136]:
+                  - generic [ref=f3e137]:
+                    - paragraph [ref=f3e138]: MODULE 02
+                    - heading "Keys & Relationships" [level=3] [ref=f3e139]
+                    - paragraph [ref=f3e140]: Learn how Primary Keys and Foreign Keys connect tables cleanly.
+                  - generic [ref=f3e141]: "2"
+                - generic [ref=f3e142]:
+                  - link "01. Primary Keys & Foreign Keys +50 XP Available" [ref=f3e144] [cursor=pointer]:
+                    - /url: http://localhost:8000/lessons/primary-and-foreign-keys
+                    - generic [ref=f3e149]:
+                      - paragraph [ref=f3e150]: 01. Primary Keys & Foreign Keys
+                      - generic [ref=f3e151]:
+                        - generic [ref=f3e152]: +50 XP
+                        - generic [ref=f3e153]: Available
+                  - 'link "02. Relationships: 1:1, 1:N, and N:M +50 XP Available" [ref=f3e158] [cursor=pointer]':
+                    - /url: http://localhost:8000/lessons/table-relationships
+                    - generic [ref=f3e163]:
+                      - paragraph [ref=f3e164]: "02. Relationships: 1:1, 1:N, and N:M"
+                      - generic [ref=f3e165]:
+                        - generic [ref=f3e166]: +50 XP
+                        - generic [ref=f3e167]: Available
+          - generic [ref=f3e168]:
+            - generic [ref=f3e169]:
+              - generic [ref=f3e170]:
+                - generic [ref=f3e171]:
+                  - generic [ref=f3e172]: LEVEL 02 / 05
+                  - heading "Basic SQL" [level=2] [ref=f3e173]
+                  - paragraph [ref=f3e174]: Retrieve, filter, sort, and safely modify real data with core PostgreSQL statements.
+                - generic [ref=f3e175]: 0 / 4 lessons
+              - progressbar "Basic SQL" [ref=f3e177]
+            - generic [ref=f3e178]:
+              - generic [ref=f3e179]:
+                - generic [ref=f3e180]:
+                  - generic [ref=f3e181]:
+                    - paragraph [ref=f3e182]: MODULE 01
+                    - heading "Selecting & Filtering Data" [level=3] [ref=f3e183]
+                    - paragraph [ref=f3e184]: Pick exact columns, rename outputs with aliases, and filter rows with WHERE.
+                  - generic [ref=f3e185]: "2"
+                - generic [ref=f3e186]:
+                  - link "01. SELECT & Column Aliases (AS) +60 XP Available" [ref=f3e188] [cursor=pointer]:
+                    - /url: http://localhost:8000/lessons/select-and-column-aliases
+                    - generic [ref=f3e193]:
+                      - paragraph [ref=f3e194]: 01. SELECT & Column Aliases (AS)
+                      - generic [ref=f3e195]:
+                        - generic [ref=f3e196]: +60 XP
+                        - generic [ref=f3e197]: Available
+                  - link "02. Filtering Rows with WHERE, IN, LIKE & IS NULL +60 XP Available" [ref=f3e202] [cursor=pointer]:
+                    - /url: http://localhost:8000/lessons/filtering-with-where
+                    - generic [ref=f3e207]:
+                      - paragraph [ref=f3e208]: 02. Filtering Rows with WHERE, IN, LIKE & IS NULL
+                      - generic [ref=f3e209]:
+                        - generic [ref=f3e210]: +60 XP
+                        - generic [ref=f3e211]: Available
+              - generic [ref=f3e212]:
+                - generic [ref=f3e213]:
+                  - generic [ref=f3e214]:
+                    - paragraph [ref=f3e215]: MODULE 02
+                    - heading "Sorting, Limiting & Modifying Rows" [level=3] [ref=f3e216]
+                    - paragraph [ref=f3e217]: Rank results with ORDER BY & LIMIT and safely run INSERT, UPDATE, and DELETE.
+                  - generic [ref=f3e218]: "2"
+                - generic [ref=f3e219]:
+                  - link "01. Sorting with ORDER BY & LIMIT +60 XP Available" [ref=f3e221] [cursor=pointer]:
+                    - /url: http://localhost:8000/lessons/sorting-and-limiting-results
+                    - generic [ref=f3e226]:
+                      - paragraph [ref=f3e227]: 01. Sorting with ORDER BY & LIMIT
+                      - generic [ref=f3e228]:
+                        - generic [ref=f3e229]: +60 XP
+                        - generic [ref=f3e230]: Available
+                  - link "02. Modifying Data Safely (INSERT, UPDATE, DELETE) +70 XP Available" [ref=f3e235] [cursor=pointer]:
+                    - /url: http://localhost:8000/lessons/modifying-data-safely
+                    - generic [ref=f3e240]:
+                      - paragraph [ref=f3e241]: 02. Modifying Data Safely (INSERT, UPDATE, DELETE)
+                      - generic [ref=f3e242]:
+                        - generic [ref=f3e243]: +70 XP
+                        - generic [ref=f3e244]: Available
+          - generic [ref=f3e247]:
+            - generic [ref=f3e248]:
+              - generic [ref=f3e249]: LEVEL 03 / 05
+              - heading "Intermediate SQL" [level=2] [ref=f3e250]
+              - paragraph [ref=f3e251]: Aggregations, GROUP BY, JOINs, subqueries, and clean database normalization.
+            - generic [ref=f3e252]: Coming Soon
+          - generic [ref=f3e258]:
+            - generic [ref=f3e259]:
+              - generic [ref=f3e260]: LEVEL 04 / 05
+              - heading "Advanced SQL" [level=2] [ref=f3e261]
+              - paragraph [ref=f3e262]: CTEs, window functions, B-Tree indexes, ACID transactions, EXPLAIN, and views.
+            - generic [ref=f3e263]: Coming Soon
+          - generic [ref=f3e269]:
+            - generic [ref=f3e270]:
+              - generic [ref=f3e271]: LEVEL 05 / 05
+              - heading "Data Analyst & Data Science Track" [level=2] [ref=f3e272]
+              - paragraph [ref=f3e273]: Data cleaning, date/text functions, cohort & funnel analysis, and real business case studies.
+            - generic [ref=f3e274]: Coming Soon

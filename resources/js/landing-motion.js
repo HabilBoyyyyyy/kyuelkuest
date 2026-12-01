@@ -670,7 +670,12 @@ function mountLocaleScrollSave(root) {
 }
 
 function toSinglePlaySvg(rawSvg) {
-    let out = rawSvg.replace(/6s linear infinite/g, "6s linear 1 forwards");
+    let out = rawSvg
+        .replace(/6s linear infinite/g, "6s linear 1 forwards")
+        .replace(
+            /animation-iteration-count:\s*infinite/g,
+            "animation-iteration-count:1;animation-fill-mode:forwards",
+        );
 
     out = out.replace(
         /<(animate|animateTransform|animateMotion)\b([^>]*)>/g,
@@ -699,9 +704,10 @@ function mountHeroAlternator(root) {
     const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
     ).matches;
-    // Query Loop completes build at 3.40s (+0.85s hold -> 4.25s); Data Flow at 3.90s (+0.78s hold -> 4.68s).
-    // Both exit transitions (0.45s) finish before each SVG's internal 5.20s loop reset fade.
-    const SLIDE_HOLD_MS = [4250, 4680];
+    // Query Loop completes at 3.40s (+0.85s -> 4.25s); Data Flow at 3.90s (+0.78s -> 4.68s);
+    // Error-to-Mastery at 4.40s (+0.80s -> 5.20s); Clue Scanner at 3.50s (+0.85s -> 4.35s).
+    // All exit glides (0.45s) finish cleanly before each SVG's internal loop-reset fade.
+    const SLIDE_HOLD_MS = [4250, 4680, 5200, 4350];
     const LEAVE_CLEANUP_MS = 480;
 
     const originalSrcMap = new WeakMap();

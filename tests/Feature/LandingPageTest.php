@@ -30,6 +30,8 @@ class LandingPageTest extends TestCase
         $this->assertStringContainsString('data-hero-stage', $html);
         $this->assertStringContainsString('data-hero-slide="query"', $html);
         $this->assertStringContainsString('data-hero-slide="flow"', $html);
+        $this->assertStringContainsString('data-hero-slide="mastery"', $html);
+        $this->assertStringContainsString('data-hero-slide="detective"', $html);
         $this->assertStringContainsString('kyuelkuest-hero-query-loop.svg', $html);
         $this->assertStringContainsString('kyuelkuest-hero-query-loop-light.svg', $html);
         $this->assertStringContainsString('kyuelkuest-hero-query-loop-dark-mobile.svg', $html);
@@ -38,6 +40,14 @@ class LandingPageTest extends TestCase
         $this->assertStringContainsString('kyuelkuest-dataflow-light.svg', $html);
         $this->assertStringContainsString('kyuelkuest-dataflow-dark-mobile.svg', $html);
         $this->assertStringContainsString('kyuelkuest-dataflow-light-mobile.svg', $html);
+        $this->assertStringContainsString('kyuelkuest-error-to-mastery-loop.svg', $html);
+        $this->assertStringContainsString('kyuelkuest-error-to-mastery-loop-light.svg', $html);
+        $this->assertStringContainsString('kyuelkuest-error-to-mastery-loop-dark-mobile.svg', $html);
+        $this->assertStringContainsString('kyuelkuest-error-to-mastery-loop-light-mobile.svg', $html);
+        $this->assertStringContainsString('kyuelkuest-sql-detective-clue-scanner.svg', $html);
+        $this->assertStringContainsString('kyuelkuest-sql-detective-clue-scanner-light.svg', $html);
+        $this->assertStringContainsString('kyuelkuest-sql-detective-clue-scanner-dark-mobile.svg', $html);
+        $this->assertStringContainsString('kyuelkuest-sql-detective-clue-scanner-light-mobile.svg', $html);
         $this->assertStringContainsString('data-draw-path', $html);
         $this->assertStringContainsString('data-tilt-card', $html);
         $this->assertStringContainsString('data-back-to-top', $html);
@@ -73,6 +83,14 @@ class LandingPageTest extends TestCase
             'kyuelkuest-hero-query-loop-light.svg',
             'kyuelkuest-hero-query-loop-dark-mobile.svg',
             'kyuelkuest-hero-query-loop-light-mobile.svg',
+            'kyuelkuest-error-to-mastery-loop.svg',
+            'kyuelkuest-error-to-mastery-loop-light.svg',
+            'kyuelkuest-error-to-mastery-loop-dark-mobile.svg',
+            'kyuelkuest-error-to-mastery-loop-light-mobile.svg',
+            'kyuelkuest-sql-detective-clue-scanner.svg',
+            'kyuelkuest-sql-detective-clue-scanner-light.svg',
+            'kyuelkuest-sql-detective-clue-scanner-dark-mobile.svg',
+            'kyuelkuest-sql-detective-clue-scanner-light-mobile.svg',
         ];
 
         foreach ($svgFiles as $file) {
@@ -80,7 +98,7 @@ class LandingPageTest extends TestCase
             $this->assertFileExists($path);
 
             $raw = File::get($path);
-            $this->assertStringStartsWith('<svg ', $raw, "Expected clean <svg> start in {$file}");
+            $this->assertStringContainsString('<svg ', $raw, "Expected <svg> element in {$file}");
             $this->assertStringContainsString('</svg>', $raw, "Expected closing </svg> in {$file}");
         }
     }

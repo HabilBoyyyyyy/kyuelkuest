@@ -1,0 +1,74 @@
+- generic [active] [ref=f8e1]:
+  - link "Skip to main content" [ref=f8e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f8e3]:
+    - complementary "Main navigation" [ref=f8e4]:
+      - generic [ref=f8e5]:
+        - generic [ref=f8e6]:
+          - link "KyuelKuest — Dashboard" [ref=f8e7] [cursor=pointer]:
+            - /url: http://localhost:8000/dashboard
+            - generic [ref=f8e8]: KyuelKuest
+          - generic [ref=f8e19]:
+            - generic [ref=f8e20]: PG 17
+            - generic [ref=f8e23]: WASM
+        - navigation "Main navigation" [ref=f8e24]:
+          - link "Dashboard" [ref=f8e25] [cursor=pointer]:
+            - /url: http://localhost:8000/dashboard
+          - link "Journey" [ref=f8e32] [cursor=pointer]:
+            - /url: http://localhost:8000/roadmap
+          - link "Playground" [ref=f8e36] [cursor=pointer]:
+            - /url: http://localhost:8000/playground
+          - link "Games" [ref=f8e40] [cursor=pointer]:
+            - /url: http://localhost:8000/games
+          - link "Profile" [ref=f8e44] [cursor=pointer]:
+            - /url: http://localhost:8000/settings/profile
+      - generic [ref=f8e49]:
+        - generic [ref=f8e50]:
+          - button "Switch language to ID" [ref=f8e52] [cursor=pointer]:
+            - generic [ref=f8e53]: EN
+            - generic [ref=f8e54]: ID
+          - button "Toggle theme" [pressed] [ref=f8e55] [cursor=pointer]
+        - generic [ref=f8e59]:
+          - link "K KyuelKuest Admin" [ref=f8e60] [cursor=pointer]:
+            - /url: http://localhost:8000/settings/profile
+            - generic [ref=f8e61]: K
+            - generic [ref=f8e62]: KyuelKuest Admin
+          - button "Log Out" [ref=f8e64] [cursor=pointer]
+    - generic [ref=f8e68]:
+      - banner [ref=f8e69]:
+        - generic [ref=f8e70]: SQL Playground
+        - generic [ref=f8e72]:
+          - generic "Current daily streak" [ref=f8e73]: 1d
+          - generic "Total earned XP" [ref=f8e77]: 250 XP
+      - main [ref=f8e82]:
+        - generic [ref=f8e83]:
+          - generic [ref=f8e84]:
+            - generic [ref=f8e85]:
+              - paragraph [ref=f8e86]: SANDBOX / POSTGRESQL 17 (WASM)
+              - heading "SQL Playground" [level=1] [ref=f8e87]
+              - paragraph [ref=f8e88]: Experiment freely with real PostgreSQL running safely inside your browser.
+            - group "Dataset" [ref=f8e89]:
+              - button "Campus Library (Original Synthetic)" [pressed] [ref=f8e90] [cursor=pointer]
+              - button "Kopi Nusantara Cafe (Original Synthetic)" [ref=f8e94] [cursor=pointer]
+              - button "Campus Coffee Fund Mystery (Original Synthetic)" [ref=f8e96] [cursor=pointer]
+          - generic [ref=f8e98]:
+            - generic [ref=f8e99]:
+              - generic [ref=f8e100]:
+                - generic [ref=f8e105]: query.sql
+                - status [ref=f8e110]:
+                  - generic [ref=f8e112]: Starting browser PostgreSQL…
+              - generic [ref=f8e113]:
+                - button "Reset Dataset" [disabled] [ref=f8e114] [cursor=pointer]
+                - button "Run Query Ctrl+Enter" [disabled] [ref=f8e119] [cursor=pointer]:
+                  - generic [ref=f8e122]: Run Query
+                  - generic [ref=f8e123]: Ctrl+Enter
+            - generic [ref=f8e126]:
+              - generic [ref=f8e128]:
+                - generic [ref=f8e129]: "1"
+                - generic [ref=f8e130]: "2"
+              - textbox "PostgreSQL query editor" [ref=f8e133]:
+                - generic [ref=f8e134]: SELECT * FROM students;
+            - tablist "Playground results and schema" [ref=f8e137]:
+              - tab "Query Output" [selected] [ref=f8e138] [cursor=pointer]
+              - tab "Schema 3" [ref=f8e139] [cursor=pointer]
+            - paragraph [ref=f8e145]: Write a PostgreSQL query above and press Run Query (or Ctrl+Enter).

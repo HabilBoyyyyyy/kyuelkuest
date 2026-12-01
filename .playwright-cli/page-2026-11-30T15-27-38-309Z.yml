@@ -1,0 +1,174 @@
+- generic [active] [ref=f5e1]:
+  - link "Lewati ke konten utama" [ref=f5e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f5e4]:
+    - banner [ref=f5e5]:
+      - link "KyuelKuest" [ref=f5e7] [cursor=pointer]:
+        - /url: http://localhost:8000/dashboard
+      - generic [ref=f5e16]:
+        - generic [ref=f5e17]:
+          - button "Ubah bahasa ke EN" [ref=f5e19] [cursor=pointer]: ID
+          - button "Ubah tema" [ref=f5e20] [cursor=pointer]
+        - generic "Streak harian saat ini" [ref=f5e23]: 1d
+        - generic "Total XP terkumpul" [ref=f5e27]: 250 XP
+    - generic [ref=f5e31]:
+      - main [ref=f5e32]:
+        - generic [ref=f5e33]:
+          - generic [ref=f5e36]:
+            - generic [ref=f5e37]: PostgreSQL · Progres Keseluruhan
+            - generic [ref=f5e40]:
+              - heading "Selamat datang kembali, KyuelKuest Admin" [level=1] [ref=f5e41]
+              - paragraph [ref=f5e42]: Lanjutkan perjalanan PostgreSQL-mu tepat dari tempat terakhir.
+            - generic [ref=f5e43]:
+              - link "Lanjutkan Belajar" [ref=f5e44] [cursor=pointer]:
+                - /url: http://localhost:8000/lessons/tables-rows-columns-and-data-types
+              - link "Buka Playground SQL" [ref=f5e48] [cursor=pointer]:
+                - /url: http://localhost:8000/playground
+          - region "Progres Keseluruhan" [ref=f5e52]:
+            - generic [ref=f5e53]:
+              - generic [ref=f5e54]:
+                - paragraph [ref=f5e55]: Penguasaan
+                - paragraph [ref=f5e56]: 1 / 8
+                - paragraph [ref=f5e57]: Progres Keseluruhan
+              - generic [ref=f5e58]: 13%
+            - generic [ref=f5e64]:
+              - paragraph [ref=f5e65]: Total XP
+              - paragraph [ref=f5e66]: 250 XP
+            - generic [ref=f5e71]:
+              - paragraph [ref=f5e72]: Streak Harian
+              - paragraph [ref=f5e73]: 1d
+              - paragraph [ref=f5e74]: "Terbaik: 1 hari"
+            - generic [ref=f5e78]:
+              - generic [ref=f5e79]:
+                - paragraph [ref=f5e80]: Misi Hari Ini
+                - generic [ref=f5e81]: 0 / 2
+              - progressbar "Misi Hari Ini" [ref=f5e82]
+              - paragraph [ref=f5e83]: Selesaikan 2 latihan SQL hari ini
+          - generic [ref=f5e84]:
+            - generic [ref=f5e85]:
+              - generic [ref=f5e86]:
+                - paragraph [ref=f5e87]: 01 — 05
+                - heading "Jalur 5 Level SQL-mu" [level=2] [ref=f5e88]
+              - link "Perjalanan →" [ref=f5e89] [cursor=pointer]:
+                - /url: http://localhost:8000/roadmap
+            - generic [ref=f5e90]:
+              - generic [ref=f5e91]:
+                - generic [ref=f5e92]:
+                  - generic [ref=f5e93]:
+                    - generic [ref=f5e94]:
+                      - generic [ref=f5e95]: LEVEL 01
+                      - generic [ref=f5e96]: 1/4 · 25%
+                    - heading "Dasar-Dasar Basis Data" [level=3] [ref=f5e97]
+                    - paragraph [ref=f5e98]: Pahami tabel, baris, kolom, kunci, dan relasi tanpa perlu latar belakang teknis sebelumnya.
+                  - link "Buka Dasar-Dasar Basis Data" [ref=f5e99] [cursor=pointer]:
+                    - /url: http://localhost:8000/roadmap
+                    - generic [ref=f5e100]: Jelajahi Level
+                    - generic [aria-hidden] [ref=f5e101]: →
+                - generic [ref=f5e102]:
+                  - progressbar "Dasar-Dasar Basis Data" [ref=f5e103]
+                  - generic [ref=f5e105]: Jalur Aktif
+              - generic [ref=f5e106]:
+                - generic [ref=f5e107]:
+                  - generic [ref=f5e108]:
+                    - generic [ref=f5e109]:
+                      - generic [ref=f5e110]: LEVEL 02
+                      - generic [ref=f5e111]: 0/4 · 0%
+                    - heading "Dasar SQL" [level=3] [ref=f5e112]
+                    - paragraph [ref=f5e113]: Ambil, saring, urutkan, dan ubah data secara aman dengan perintah inti PostgreSQL.
+                  - link "Buka Dasar SQL" [ref=f5e114] [cursor=pointer]:
+                    - /url: http://localhost:8000/roadmap
+                    - generic [ref=f5e115]: Jelajahi Level
+                    - generic [aria-hidden] [ref=f5e116]: →
+                - generic [ref=f5e117]:
+                  - progressbar "Dasar SQL" [ref=f5e118]
+                  - generic [ref=f5e119]: Jalur Aktif
+            - generic [ref=f5e120]:
+              - heading "Kurikulum Mendatang" [level=3] [ref=f5e121]
+              - generic [ref=f5e122]:
+                - generic [ref=f5e123]:
+                  - generic [ref=f5e124]:
+                    - generic [ref=f5e125]: LEVEL 03
+                    - generic [ref=f5e126]: Segera Hadir
+                  - paragraph [ref=f5e131]: SQL Menengah
+                  - paragraph [ref=f5e132]: Agregasi, GROUP BY, JOIN, subquery, dan normalisasi basis data yang rapi.
+                - generic [ref=f5e133]:
+                  - generic [ref=f5e134]:
+                    - generic [ref=f5e135]: LEVEL 04
+                    - generic [ref=f5e136]: Segera Hadir
+                  - paragraph [ref=f5e141]: SQL Lanjutan
+                  - paragraph [ref=f5e142]: CTE, window function, indeks B-Tree, transaksi ACID, EXPLAIN, dan view.
+                - generic [ref=f5e143]:
+                  - generic [ref=f5e144]:
+                    - generic [ref=f5e145]: LEVEL 05
+                    - generic [ref=f5e146]: Segera Hadir
+                  - paragraph [ref=f5e151]: Jalur Data Analyst & Data Science
+                  - paragraph [ref=f5e152]: Pembersihan data, fungsi tanggal/teks, analisis kohort & funnel, dan studi kasus bisnis nyata.
+      - complementary [ref=f5e153]:
+        - generic [ref=f5e154]:
+          - generic [ref=f5e155]:
+            - heading "Streak 28 Hari" [level=2] [ref=f5e156]
+            - generic [ref=f5e157]: Streak 1 hari
+          - generic [ref=f5e158]:
+            - time [ref=f5e159]: "3"
+            - time [ref=f5e160]: "4"
+            - time [ref=f5e161]: "5"
+            - time [ref=f5e162]: "6"
+            - time [ref=f5e163]: "7"
+            - time [ref=f5e164]: "8"
+            - time [ref=f5e165]: "9"
+            - time [ref=f5e166]: "10"
+            - time [ref=f5e167]: "11"
+            - time [ref=f5e168]: "12"
+            - time [ref=f5e169]: "13"
+            - time [ref=f5e170]: "14"
+            - time [ref=f5e171]: "15"
+            - time [ref=f5e172]: "16"
+            - time [ref=f5e173]: "17"
+            - time [ref=f5e174]: "18"
+            - time [ref=f5e175]: "19"
+            - time [ref=f5e176]: "20"
+            - time [ref=f5e177]: "21"
+            - time [ref=f5e178]: "22"
+            - time [ref=f5e179]: "23"
+            - time [ref=f5e180]: "24"
+            - time [ref=f5e181]: "25"
+            - time [ref=f5e182]: "26"
+            - time [ref=f5e183]: "27"
+            - time [ref=f5e184]: "28"
+            - time [ref=f5e185]: "29"
+            - time [ref=f5e186]: "30"
+          - generic [ref=f5e187]:
+            - generic [ref=f5e188]: "Terbaik: 1 hari"
+            - generic [ref=f5e189]:
+              - generic [ref=f5e190]: Berlatih
+              - generic [ref=f5e192]: Hari ini
+        - generic [ref=f5e194]:
+          - generic [ref=f5e195]:
+            - heading "Misi Hari Ini" [level=2] [ref=f5e196]
+            - generic [ref=f5e197]: 0 / 2
+          - paragraph [ref=f5e198]: Selesaikan 2 latihan SQL hari ini
+          - progressbar "Misi Hari Ini" [ref=f5e199]
+        - generic [ref=f5e200]:
+          - generic [ref=f5e201]:
+            - heading "Lencana" [level=2] [ref=f5e202]
+            - generic [ref=f5e203]: 3/8
+          - generic [ref=f5e204]:
+            - button "Kueri Pertama" [ref=f5e206] [cursor=pointer]
+            - button "Penjelajah Tabel" [ref=f5e213] [cursor=pointer]
+            - button "Master Penyaringan" [ref=f5e220] [cursor=pointer]
+            - button "Penakluk Error" [ref=f5e227] [cursor=pointer]
+            - button "Streak 3 Hari" [ref=f5e234] [cursor=pointer]
+            - button "Detektif Junior" [ref=f5e241] [cursor=pointer]
+            - button "Lulusan Level 1" [ref=f5e248] [cursor=pointer]
+            - button "Lulusan Level 2" [ref=f5e255] [cursor=pointer]
+  - navigation "Navigasi seluler" [ref=f5e261]:
+    - link "Dasbor" [ref=f5e262] [cursor=pointer]:
+      - /url: http://localhost:8000/dashboard
+    - link "Perjalanan" [ref=f5e269] [cursor=pointer]:
+      - /url: http://localhost:8000/roadmap
+    - link "Playground" [ref=f5e273] [cursor=pointer]:
+      - /url: http://localhost:8000/playground
+    - link "Permainan" [ref=f5e277] [cursor=pointer]:
+      - /url: http://localhost:8000/games
+    - link "Profil" [ref=f5e281] [cursor=pointer]:
+      - /url: http://localhost:8000/settings/profile

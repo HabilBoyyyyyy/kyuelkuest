@@ -1,0 +1,80 @@
+- generic [active] [ref=f9e1]:
+  - link "Skip to main content" [ref=f9e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f9e3]:
+    - complementary "Main navigation" [ref=f9e4]:
+      - generic [ref=f9e5]:
+        - generic [ref=f9e6]:
+          - link "KyuelKuest — Dashboard" [ref=f9e7] [cursor=pointer]:
+            - /url: http://localhost:8000/dashboard
+            - generic [ref=f9e8]: KyuelKuest
+          - generic [ref=f9e19]:
+            - generic [ref=f9e20]: PG 17
+            - generic [ref=f9e23]: WASM
+        - navigation "Main navigation" [ref=f9e24]:
+          - link "Dashboard" [ref=f9e25] [cursor=pointer]:
+            - /url: http://localhost:8000/dashboard
+          - link "Journey" [ref=f9e32] [cursor=pointer]:
+            - /url: http://localhost:8000/roadmap
+          - link "Playground" [ref=f9e36] [cursor=pointer]:
+            - /url: http://localhost:8000/playground
+          - link "Games" [ref=f9e40] [cursor=pointer]:
+            - /url: http://localhost:8000/games
+          - link "Profile" [ref=f9e44] [cursor=pointer]:
+            - /url: http://localhost:8000/settings/profile
+      - generic [ref=f9e49]:
+        - generic [ref=f9e50]:
+          - button "Switch language to ID" [ref=f9e52] [cursor=pointer]:
+            - generic [ref=f9e53]: EN
+            - generic [ref=f9e54]: ID
+          - button "Toggle theme" [pressed] [ref=f9e55] [cursor=pointer]
+        - generic [ref=f9e59]:
+          - link "K KyuelKuest Admin" [ref=f9e60] [cursor=pointer]:
+            - /url: http://localhost:8000/settings/profile
+            - generic [ref=f9e61]: K
+            - generic [ref=f9e62]: KyuelKuest Admin
+          - button "Log Out" [ref=f9e64] [cursor=pointer]
+    - generic [ref=f9e68]:
+      - banner [ref=f9e69]:
+        - generic [ref=f9e70]: SQL Games & Mysteries
+        - generic [ref=f9e72]:
+          - generic "Current daily streak" [ref=f9e73]: 1d
+          - generic "Total earned XP" [ref=f9e77]: 250 XP
+      - main [ref=f9e82]:
+        - generic [ref=f9e83]:
+          - generic [ref=f9e84]:
+            - paragraph [ref=f9e85]: GAME MODE / SQL DETECTIVE
+            - heading "SQL Games & Mysteries" [level=1] [ref=f9e86]
+            - paragraph [ref=f9e87]: Put your PostgreSQL skills to work in story-driven investigations and challenges.
+          - generic [ref=f9e89]:
+            - generic [ref=f9e90]:
+              - generic [ref=f9e91]: SQL DETECTIVE
+              - generic [ref=f9e96]:
+                - generic [ref=f9e97]: +150 XP
+                - generic [ref=f9e98]: Case Solved
+            - generic [ref=f9e101]:
+              - generic [ref=f9e102]:
+                - 'heading "Case #01: The Missing Campus Coffee Fund" [level=2] [ref=f9e103]'
+                - paragraph [ref=f9e104]: Rp 350,000 vanished from the Coding Club coffee fund on November 20! Use SQL to inspect keycard holders, late-night room logs, and the club ledger to identify the culprit.
+              - generic [ref=f9e105]:
+                - generic [ref=f9e107]:
+                  - generic [ref=f9e108]: Chapter 4 of 4
+                  - generic [ref=f9e109]: 4/4
+                - link "Replay Case" [ref=f9e115] [cursor=pointer]:
+                  - /url: http://localhost:8000/games/detective/missing-campus-coffee-fund
+                  - generic [aria-hidden] [ref=f9e117]: →
+          - generic [ref=f9e118]:
+            - heading "Upcoming Game Modes" [level=2] [ref=f9e119]
+            - generic [ref=f9e120]:
+              - generic [ref=f9e121]:
+                - generic [ref=f9e122]:
+                  - generic [ref=f9e123]: PHASE 2
+                  - generic [ref=f9e124]: Coming Soon
+                - heading "Timed Query Challenges" [level=3] [ref=f9e128]
+                - paragraph [ref=f9e129]: Rapid-fire SQL sprints against the clock with speed bonuses.
+              - generic [ref=f9e130]:
+                - generic [ref=f9e131]:
+                  - generic [ref=f9e132]: PHASE 3
+                  - generic [ref=f9e133]: Coming Soon
+                - heading "Level Capstone Bosses" [level=3] [ref=f9e137]
+                - paragraph [ref=f9e138]: Multi-stage analytical boss battles combining every skill in a level.

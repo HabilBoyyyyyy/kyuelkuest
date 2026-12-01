@@ -1,0 +1,218 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=e3]:
+    - complementary "Main navigation" [ref=e4]:
+      - generic [ref=e5]:
+        - link "KyuelKuest — Dashboard" [ref=e6] [cursor=pointer]:
+          - /url: http://localhost:8000/dashboard
+          - generic [ref=e7]: KyuelKuest
+        - navigation "Main navigation" [ref=e17]:
+          - link "Dashboard" [ref=e18] [cursor=pointer]:
+            - /url: http://localhost:8000/dashboard
+          - link "Journey" [ref=e25] [cursor=pointer]:
+            - /url: http://localhost:8000/roadmap
+          - link "Playground" [ref=e29] [cursor=pointer]:
+            - /url: http://localhost:8000/playground
+          - link "Games" [ref=e33] [cursor=pointer]:
+            - /url: http://localhost:8000/games
+          - link "Profile" [ref=e38] [cursor=pointer]:
+            - /url: http://localhost:8000/settings/profile
+      - generic [ref=e44]:
+        - button "Switch language to ID" [ref=e46] [cursor=pointer]:
+          - generic [ref=e50]: EN
+        - button "Toggle theme" [ref=e51] [cursor=pointer]
+    - generic [ref=e54]:
+      - banner [ref=e55]:
+        - generic [ref=e56]: What Is Data & Why Databases Exist
+        - generic [ref=e59]:
+          - link "Log In" [ref=e60] [cursor=pointer]:
+            - /url: http://localhost:8000/login
+          - link "Start Learning Free" [ref=e61] [cursor=pointer]:
+            - /url: http://localhost:8000/register
+      - main [ref=e63]:
+        - generic [ref=e64]:
+          - generic [ref=e65]:
+            - link "Back to Journey" [ref=e66] [cursor=pointer]:
+              - /url: http://localhost:8000
+            - generic [ref=e70]:
+              - navigation "Lesson sections" [ref=e71]:
+                - link "01" [ref=e72] [cursor=pointer]:
+                  - /url: "#section-01"
+                - link "02" [ref=e73] [cursor=pointer]:
+                  - /url: "#section-02"
+                - link "03" [ref=e74] [cursor=pointer]:
+                  - /url: "#section-03"
+                - link "04" [ref=e75] [cursor=pointer]:
+                  - /url: "#section-04"
+                - link "05" [ref=e76] [cursor=pointer]:
+                  - /url: "#section-05"
+                - link "06" [ref=e77] [cursor=pointer]:
+                  - /url: "#section-06"
+                - link "07" [ref=e78] [cursor=pointer]:
+                  - /url: "#section-07"
+              - generic [ref=e79]: +50 XP
+          - generic [ref=e80]:
+            - article [ref=e81]:
+              - heading "What Is Data & Why Databases Exist" [level=1] [ref=e83]
+              - generic [ref=e84]:
+                - paragraph [ref=e85]: 01 / Learning Objectives
+                - list [ref=e86]:
+                  - listitem [ref=e87]:
+                    - generic [ref=e90]: Explain what a relational database is in plain language.
+                  - listitem [ref=e91]:
+                    - generic [ref=e94]: Distinguish between a spreadsheet and a database.
+                  - listitem [ref=e95]:
+                    - generic [ref=e98]: Run your very first PostgreSQL SELECT query.
+              - generic [ref=e99]:
+                - paragraph [ref=e100]: 02 / Plain-Language Analogy
+                - paragraph [ref=e102]:
+                  - text: Think of a
+                  - strong [ref=e103]: database
+                  - text: like a well-organized campus library catalog. Instead of flipping through random notebooks, every book, student, and loan sits on a labeled shelf so anyone can find an exact answer in milliseconds—even when thousands of people ask at the same time.
+              - generic [ref=e104]:
+                - paragraph [ref=e105]: 03 / Technical Syntax & Dialect Notes
+                - generic [ref=e106]:
+                  - paragraph [ref=e107]:
+                    - text: A
+                    - strong [ref=e108]: Relational Database Management System (RDBMS)
+                    - text: such as
+                    - strong [ref=e109]: PostgreSQL
+                    - text: stores structured data in tables and lets you ask questions using
+                    - strong [ref=e110]: SQL
+                    - text: (
+                    - emphasis [ref=e111]: Structured Query Language
+                    - text: ).
+                  - code [ref=e113]: SELECT * FROM students;
+                  - list [ref=e114]:
+                    - listitem [ref=e115]:
+                      - code [ref=e116]: SELECT *
+                      - text: means "show all columns".
+                    - listitem [ref=e117]:
+                      - code [ref=e118]: FROM students
+                      - text: tells PostgreSQL which table to read.
+                    - listitem [ref=e119]:
+                      - text: Every statement ends with a semicolon
+                      - code [ref=e120]: ;
+                      - text: .
+                  - paragraph [ref=e121]:
+                    - strong [ref=e122]: "Dialect Note:"
+                    - text: Basic
+                    - code [ref=e123]: SELECT * FROM table_name;
+                    - text: works identically across PostgreSQL, MySQL, SQLite, and SQL Server.
+              - generic [ref=e124]:
+                - paragraph [ref=e125]: 04 / Runnable Query Examples
+                - generic [ref=e126]:
+                  - generic [ref=e127]:
+                    - generic [ref=e128]: View all students
+                    - button "Load in Editor" [ref=e129] [cursor=pointer]:
+                      - generic [aria-hidden] [ref=e131]: →
+                  - generic [ref=e132]: SELECT * FROM students;
+                - generic [ref=e133]:
+                  - generic [ref=e134]:
+                    - generic [ref=e135]: View all library books
+                    - button "Load in Editor" [ref=e136] [cursor=pointer]:
+                      - generic [aria-hidden] [ref=e138]: →
+                  - generic [ref=e139]: SELECT * FROM books;
+              - generic [ref=e140]:
+                - paragraph [ref=e141]: 05 / Common Mistakes (Wrong vs. Right)
+                - generic [ref=e142]:
+                  - paragraph [ref=e143]: Misspelling the table name
+                  - generic [ref=e144]:
+                    - generic [ref=e145]:
+                      - generic [ref=e146]: Wrong
+                      - generic [ref=e150]: SELECT * FROM student;
+                    - generic [ref=e151]:
+                      - generic [ref=e152]: Right
+                      - generic [ref=e155]: SELECT * FROM students;
+                  - paragraph [ref=e156]: "Table names must match the schema exactly (plural `students`)."
+                - generic [ref=e157]:
+                  - paragraph [ref=e158]: Forgetting FROM
+                  - generic [ref=e159]:
+                    - generic [ref=e160]:
+                      - generic [ref=e161]: Wrong
+                      - generic [ref=e165]: SELECT * students;
+                    - generic [ref=e166]:
+                      - generic [ref=e167]: Right
+                      - generic [ref=e170]: SELECT * FROM students;
+                  - paragraph [ref=e171]: "Always include `FROM` before the table name."
+              - generic [ref=e172]:
+                - paragraph [ref=e174]: 06 / Practice Exercise
+                - paragraph [ref=e175]: "Retrieve all columns and rows from the `books` table."
+              - generic [ref=e176]:
+                - paragraph [ref=e177]: 07 / Short Concept Quiz
+                - generic [ref=e178]:
+                  - 'group "Q1. What does the `*` symbol mean in `SELECT * FROM books;`?" [ref=e179]':
+                    - generic [ref=e181]:
+                      - generic [ref=e183] [cursor=pointer]:
+                        - radio "A. Only the first row" [ref=e184]
+                        - generic [ref=e185]: A.
+                        - generic [ref=e186]: Only the first row
+                      - generic [ref=e188] [cursor=pointer]:
+                        - radio "B. All columns in the table" [ref=e189]
+                        - generic [ref=e190]: B.
+                        - generic [ref=e191]: All columns in the table
+                      - generic [ref=e193] [cursor=pointer]:
+                        - radio "C. Multiply every number" [ref=e194]
+                        - generic [ref=e195]: C.
+                        - generic [ref=e196]: Multiply every number
+                      - generic [ref=e198] [cursor=pointer]:
+                        - radio "D. Delete the table" [ref=e199]
+                        - generic [ref=e200]: D.
+                        - generic [ref=e201]: Delete the table
+                  - group "Q2. Which SQL dialect is the primary dialect taught in KyuelKuest?" [ref=e202]:
+                    - generic [ref=e204]:
+                      - generic [ref=e206] [cursor=pointer]:
+                        - radio "A. PostgreSQL" [ref=e207]
+                        - generic [ref=e208]: A.
+                        - generic [ref=e209]: PostgreSQL
+                      - generic [ref=e211] [cursor=pointer]:
+                        - radio "B. Excel Formula" [ref=e212]
+                        - generic [ref=e213]: B.
+                        - generic [ref=e214]: Excel Formula
+                      - generic [ref=e216] [cursor=pointer]:
+                        - radio "C. HTML" [ref=e217]
+                        - generic [ref=e218]: C.
+                        - generic [ref=e219]: HTML
+                      - generic [ref=e221] [cursor=pointer]:
+                        - radio "D. MongoDB" [ref=e222]
+                        - generic [ref=e223]: D.
+                        - generic [ref=e224]: MongoDB
+                  - button "Check Quiz Answers" [ref=e226] [cursor=pointer]
+              - generic [ref=e228]:
+                - paragraph [ref=e229]: Sources & Official Documentation
+                - list [ref=e230]:
+                  - listitem [ref=e231]:
+                    - 'link "PostgreSQL Docs: Architectural Fundamentals" [ref=e232] [cursor=pointer]':
+                      - /url: https://www.postgresql.org/docs/current/tutorial-arch.html
+                      - generic [aria-hidden] [ref=e234]: ↗
+                  - listitem [ref=e235]:
+                    - 'link "PostgreSQL Docs: Concepts" [ref=e236] [cursor=pointer]':
+                      - /url: https://www.postgresql.org/docs/current/tutorial-concepts.html
+                      - generic [aria-hidden] [ref=e238]: ↗
+            - generic [ref=e240]:
+              - generic [ref=e241]:
+                - generic [ref=e242]:
+                  - generic [ref=e243]: query.sql
+                  - status [ref=e248]:
+                    - generic [ref=e250]: Starting browser PostgreSQL…
+                - generic [ref=e251]:
+                  - button "Reset Dataset" [disabled] [ref=e252] [cursor=pointer]
+                  - button "Run Query Ctrl+Enter" [disabled] [ref=e257] [cursor=pointer]:
+                    - generic [ref=e260]: Run Query
+                    - generic [ref=e261]: Ctrl+Enter
+                  - button "Check Answer" [disabled] [ref=e262] [cursor=pointer]
+              - generic [ref=e268]:
+                - generic [ref=e270]:
+                  - generic [ref=e271]: "1"
+                  - generic [ref=e272]: "2"
+                - textbox "PostgreSQL query editor" [ref=e275]:
+                  - generic [ref=e276]: "-- Write your query below"
+                  - generic [ref=e277]: SELECT
+              - generic [ref=e279]:
+                - generic [ref=e280]: Hints (0/3)
+                - button "Show Hint 1" [ref=e286] [cursor=pointer]
+              - tablist "Playground results and schema" [ref=e288]:
+                - tab "Query Output" [selected] [ref=e289] [cursor=pointer]
+                - tab "Schema (3)" [ref=e290] [cursor=pointer]
+              - generic [ref=e291]: Write a PostgreSQL query above and press Run Query (or Ctrl+Enter).

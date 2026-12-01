@@ -1,0 +1,192 @@
+- generic [active] [ref=f3e1]:
+  - link "Skip to main content" [ref=f3e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f3e3]:
+    - complementary "Main navigation" [ref=f3e4]:
+      - generic [ref=f3e5]:
+        - generic [ref=f3e6]:
+          - link "KyuelKuest — Dashboard" [ref=f3e7] [cursor=pointer]:
+            - /url: http://localhost:8000/dashboard
+            - generic [ref=f3e8]: KyuelKuest
+          - generic [ref=f3e19]:
+            - generic [ref=f3e20]: PG 17
+            - generic [ref=f3e23]: WASM
+        - navigation "Main navigation" [ref=f3e24]:
+          - link "Dashboard" [ref=f3e25] [cursor=pointer]:
+            - /url: http://localhost:8000/dashboard
+          - link "Journey" [ref=f3e32] [cursor=pointer]:
+            - /url: http://localhost:8000/roadmap
+          - link "Playground" [ref=f3e36] [cursor=pointer]:
+            - /url: http://localhost:8000/playground
+          - link "Games" [ref=f3e40] [cursor=pointer]:
+            - /url: http://localhost:8000/games
+          - link "Profile" [ref=f3e44] [cursor=pointer]:
+            - /url: http://localhost:8000/settings/profile
+      - generic [ref=f3e49]:
+        - generic [ref=f3e50]:
+          - button "Switch language to ID" [ref=f3e52] [cursor=pointer]:
+            - generic [ref=f3e53]: EN
+            - generic [ref=f3e54]: ID
+          - button "Toggle theme" [pressed] [ref=f3e55] [cursor=pointer]
+        - generic [ref=f3e59]:
+          - link "K KyuelKuest Admin" [ref=f3e60] [cursor=pointer]:
+            - /url: http://localhost:8000/settings/profile
+            - generic [ref=f3e61]: K
+            - generic [ref=f3e62]: KyuelKuest Admin
+          - button "Log Out" [ref=f3e64] [cursor=pointer]
+    - generic [ref=f3e68]:
+      - banner [ref=f3e69]:
+        - generic [ref=f3e70]: Learner Dashboard
+        - generic [ref=f3e72]:
+          - generic "Current daily streak" [ref=f3e73]: 1d
+          - generic "Total earned XP" [ref=f3e77]: 250 XP
+      - generic [ref=f3e81]:
+        - main [ref=f3e82]:
+          - generic [ref=f3e83]:
+            - generic [ref=f3e86]:
+              - generic [ref=f3e87]: PostgreSQL · Overall Progress
+              - generic [ref=f3e90]:
+                - heading "Welcome back, KyuelKuest Admin" [level=1] [ref=f3e91]
+                - paragraph [ref=f3e92]: Pick up right where you left off on your PostgreSQL journey.
+              - generic [ref=f3e93]:
+                - link "Continue Learning" [ref=f3e94] [cursor=pointer]:
+                  - /url: http://localhost:8000/lessons/tables-rows-columns-and-data-types
+                - link "Open SQL Playground" [ref=f3e98] [cursor=pointer]:
+                  - /url: http://localhost:8000/playground
+            - region "Overall Progress" [ref=f3e102]:
+              - generic [ref=f3e103]:
+                - generic [ref=f3e104]:
+                  - paragraph [ref=f3e105]: Mastery
+                  - paragraph [ref=f3e106]: 1 / 8
+                  - paragraph [ref=f3e107]: 1 of 8 lessons completed
+                - generic [ref=f3e108]: 13%
+              - generic [ref=f3e114]:
+                - paragraph [ref=f3e115]: Total XP
+                - paragraph [ref=f3e116]: 250 XP
+              - generic [ref=f3e121]:
+                - paragraph [ref=f3e122]: Daily Streak
+                - paragraph [ref=f3e123]: 1d
+                - paragraph [ref=f3e124]: "Best: 1 days"
+              - generic [ref=f3e128]:
+                - generic [ref=f3e129]:
+                  - paragraph [ref=f3e130]: Today's Quest
+                  - generic [ref=f3e131]: 0 / 2
+                - progressbar "Today's Quest" [ref=f3e132]
+                - paragraph [ref=f3e133]: Solve 2 SQL exercises today
+            - generic [ref=f3e134]:
+              - generic [ref=f3e135]:
+                - generic [ref=f3e136]:
+                  - paragraph [ref=f3e137]: 01 — 05
+                  - heading "Your 5-Level SQL Path" [level=2] [ref=f3e138]
+                - link "Journey →" [ref=f3e139] [cursor=pointer]:
+                  - /url: http://localhost:8000/roadmap
+              - generic [ref=f3e140]:
+                - generic [ref=f3e141]:
+                  - generic [ref=f3e142]:
+                    - generic [ref=f3e143]:
+                      - generic [ref=f3e144]:
+                        - generic [ref=f3e145]: LEVEL 01
+                        - generic [ref=f3e146]: 1/4 · 25%
+                      - heading "Database Fundamentals" [level=3] [ref=f3e147]
+                      - paragraph [ref=f3e148]: Understand tables, rows, columns, keys, and relationships with zero prior tech background.
+                    - link "Open Database Fundamentals" [ref=f3e149] [cursor=pointer]:
+                      - /url: http://localhost:8000/roadmap
+                      - generic [ref=f3e150]: Explore Level
+                      - generic [aria-hidden] [ref=f3e151]: →
+                  - generic [ref=f3e152]:
+                    - progressbar "Database Fundamentals" [ref=f3e153]
+                    - generic [ref=f3e155]: Active Track
+                - generic [ref=f3e156]:
+                  - generic [ref=f3e157]:
+                    - generic [ref=f3e158]:
+                      - generic [ref=f3e159]:
+                        - generic [ref=f3e160]: LEVEL 02
+                        - generic [ref=f3e161]: 0/4 · 0%
+                      - heading "Basic SQL" [level=3] [ref=f3e162]
+                      - paragraph [ref=f3e163]: Retrieve, filter, sort, and safely modify real data with core PostgreSQL statements.
+                    - link "Open Basic SQL" [ref=f3e164] [cursor=pointer]:
+                      - /url: http://localhost:8000/roadmap
+                      - generic [ref=f3e165]: Explore Level
+                      - generic [aria-hidden] [ref=f3e166]: →
+                  - generic [ref=f3e167]:
+                    - progressbar "Basic SQL" [ref=f3e168]
+                    - generic [ref=f3e169]: Active Track
+              - generic [ref=f3e170]:
+                - heading "Upcoming Curriculum" [level=3] [ref=f3e171]
+                - generic [ref=f3e172]:
+                  - generic [ref=f3e173]:
+                    - generic [ref=f3e174]:
+                      - generic [ref=f3e175]: LEVEL 03
+                      - generic [ref=f3e176]: Coming Soon
+                    - paragraph [ref=f3e181]: Intermediate SQL
+                    - paragraph [ref=f3e182]: Aggregations, GROUP BY, JOINs, subqueries, and clean database normalization.
+                  - generic [ref=f3e183]:
+                    - generic [ref=f3e184]:
+                      - generic [ref=f3e185]: LEVEL 04
+                      - generic [ref=f3e186]: Coming Soon
+                    - paragraph [ref=f3e191]: Advanced SQL
+                    - paragraph [ref=f3e192]: CTEs, window functions, B-Tree indexes, ACID transactions, EXPLAIN, and views.
+                  - generic [ref=f3e193]:
+                    - generic [ref=f3e194]:
+                      - generic [ref=f3e195]: LEVEL 05
+                      - generic [ref=f3e196]: Coming Soon
+                    - paragraph [ref=f3e201]: Data Analyst & Data Science Track
+                    - paragraph [ref=f3e202]: Data cleaning, date/text functions, cohort & funnel analysis, and real business case studies.
+        - complementary [ref=f3e203]:
+          - generic [ref=f3e204]:
+            - generic [ref=f3e205]:
+              - heading "28-Day Streak" [level=2] [ref=f3e206]
+              - generic [ref=f3e207]: 1-day streak
+            - generic [ref=f3e208]:
+              - time [ref=f3e209]: "3"
+              - time [ref=f3e210]: "4"
+              - time [ref=f3e211]: "5"
+              - time [ref=f3e212]: "6"
+              - time [ref=f3e213]: "7"
+              - time [ref=f3e214]: "8"
+              - time [ref=f3e215]: "9"
+              - time [ref=f3e216]: "10"
+              - time [ref=f3e217]: "11"
+              - time [ref=f3e218]: "12"
+              - time [ref=f3e219]: "13"
+              - time [ref=f3e220]: "14"
+              - time [ref=f3e221]: "15"
+              - time [ref=f3e222]: "16"
+              - time [ref=f3e223]: "17"
+              - time [ref=f3e224]: "18"
+              - time [ref=f3e225]: "19"
+              - time [ref=f3e226]: "20"
+              - time [ref=f3e227]: "21"
+              - time [ref=f3e228]: "22"
+              - time [ref=f3e229]: "23"
+              - time [ref=f3e230]: "24"
+              - time [ref=f3e231]: "25"
+              - time [ref=f3e232]: "26"
+              - time [ref=f3e233]: "27"
+              - time [ref=f3e234]: "28"
+              - time [ref=f3e235]: "29"
+              - time [ref=f3e236]: "30"
+            - generic [ref=f3e237]:
+              - generic [ref=f3e238]: "Best: 1 days"
+              - generic [ref=f3e239]:
+                - generic [ref=f3e240]: Practiced
+                - generic [ref=f3e242]: Today
+          - generic [ref=f3e244]:
+            - generic [ref=f3e245]:
+              - heading "Today's Quest" [level=2] [ref=f3e246]
+              - generic [ref=f3e247]: 0 / 2
+            - paragraph [ref=f3e248]: Solve 2 SQL exercises today
+            - progressbar "Today's Quest" [ref=f3e249]
+          - generic [ref=f3e250]:
+            - generic [ref=f3e251]:
+              - heading "Badges" [level=2] [ref=f3e252]
+              - generic [ref=f3e253]: 3/8
+            - generic [ref=f3e254]:
+              - button "First Query" [ref=f3e256] [cursor=pointer]
+              - button "Table Explorer" [ref=f3e263] [cursor=pointer]
+              - button "Filter Master" [ref=f3e270] [cursor=pointer]
+              - button "Bug Squasher" [ref=f3e277] [cursor=pointer]
+              - button "3-Day Streak" [ref=f3e284] [cursor=pointer]
+              - button "Junior Detective" [ref=f3e291] [cursor=pointer]
+              - button "Level 1 Graduate" [ref=f3e298] [cursor=pointer]
+              - button "Level 2 Graduate" [ref=f3e305] [cursor=pointer]

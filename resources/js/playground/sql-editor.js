@@ -30,26 +30,37 @@ const kyuelkuestTheme = EditorView.theme({
         backgroundColor: "var(--color-bg)",
         color: "var(--color-text)",
         fontFamily: "var(--font-mono)",
-        fontSize: "14px",
-        lineHeight: "1.6",
-        minHeight: "180px",
+        fontSize: "13.5px",
+        lineHeight: "1.65",
+        minHeight: "184px",
+    },
+    ".cm-scroller": {
+        overflow: "auto",
+        maxHeight: "340px",
     },
     ".cm-content": {
-        padding: "12px 0",
+        padding: "12px 6px",
         caretColor: "var(--color-primary)",
     },
     ".cm-gutters": {
-        backgroundColor: "var(--color-surface-elevated)",
+        backgroundColor: "var(--color-surface)",
         color: "var(--color-text-muted)",
         borderRight: "1px solid var(--color-border)",
+        minWidth: "40px",
+        fontVariantNumeric: "tabular-nums",
     },
     ".cm-activeLine": {
         backgroundColor:
-            "color-mix(in srgb, var(--color-primary) 8%, transparent)",
+            "color-mix(in srgb, var(--color-primary) 7%, transparent)",
     },
     ".cm-activeLineGutter": {
         backgroundColor: "var(--color-surface-elevated)",
         color: "var(--color-text)",
+        fontWeight: "600",
+    },
+    ".cm-selectionBackground, ::selection": {
+        backgroundColor:
+            "color-mix(in srgb, var(--color-primary) 20%, transparent) !important",
     },
     "&.cm-focused": {
         outline: "none",
@@ -76,6 +87,12 @@ export function createSqlEditor({ parent, initialDoc = "", onRun, onChange }) {
             sql({ dialect: PostgreSQL }),
             syntaxHighlighting(kyuelkuestHighlight),
             kyuelkuestTheme,
+            EditorView.contentAttributes.of({
+                "aria-label": "PostgreSQL query editor",
+                spellcheck: "false",
+                autocapitalize: "off",
+                autocomplete: "off",
+            }),
             runShortcut,
             EditorView.updateListener.of((update) => {
                 if (update.docChanged && onChange) {

@@ -250,6 +250,22 @@
                         <img src="{{ asset('images/hero/kyuelkuest-dataflow-light-mobile.svg') }}" alt="KyuelKuest relational SQL data flow" width="480" height="620" class="hero-art is-light is-tall h-full w-full object-contain [mask-image:radial-gradient(ellipse_96%_95%_at_50%_50%,#000_78%,transparent_100%)]">
                         <img src="{{ asset('images/hero/kyuelkuest-dataflow-dark-mobile.svg') }}" alt="KyuelKuest relational SQL data flow" width="480" height="620" class="hero-art is-dark is-tall h-full w-full object-contain [mask-image:radial-gradient(ellipse_96%_95%_at_50%_50%,#000_78%,transparent_100%)]">
                     </div>
+
+                    {{-- Slide 03: Error-to-Mastery Hint Loop --}}
+                    <div data-hero-slide="mastery" data-state="hidden" class="hero-slide flex items-center justify-center">
+                        <img src="{{ asset('images/hero/kyuelkuest-error-to-mastery-loop-light.svg') }}" alt="KyuelKuest error to mastery SQL hint loop" width="800" height="460" class="hero-art is-light is-wide h-full w-full object-contain">
+                        <img src="{{ asset('images/hero/kyuelkuest-error-to-mastery-loop.svg') }}" alt="KyuelKuest error to mastery SQL hint loop" width="800" height="460" class="hero-art is-dark is-wide h-full w-full object-contain">
+                        <img src="{{ asset('images/hero/kyuelkuest-error-to-mastery-loop-light-mobile.svg') }}" alt="KyuelKuest error to mastery SQL hint loop" width="480" height="560" class="hero-art is-light is-tall h-full w-full object-contain">
+                        <img src="{{ asset('images/hero/kyuelkuest-error-to-mastery-loop-dark-mobile.svg') }}" alt="KyuelKuest error to mastery SQL hint loop" width="480" height="560" class="hero-art is-dark is-tall h-full w-full object-contain">
+                    </div>
+
+                    {{-- Slide 04: SQL Detective Clue Scanner --}}
+                    <div data-hero-slide="detective" data-state="hidden" class="hero-slide flex items-center justify-center">
+                        <img src="{{ asset('images/hero/kyuelkuest-sql-detective-clue-scanner-light.svg') }}" alt="KyuelKuest SQL Detective clue scanner" width="800" height="460" class="hero-art is-light is-wide h-full w-full object-contain">
+                        <img src="{{ asset('images/hero/kyuelkuest-sql-detective-clue-scanner.svg') }}" alt="KyuelKuest SQL Detective clue scanner" width="800" height="460" class="hero-art is-dark is-wide h-full w-full object-contain">
+                        <img src="{{ asset('images/hero/kyuelkuest-sql-detective-clue-scanner-light-mobile.svg') }}" alt="KyuelKuest SQL Detective clue scanner" width="480" height="580" class="hero-art is-light is-tall h-full w-full object-contain">
+                        <img src="{{ asset('images/hero/kyuelkuest-sql-detective-clue-scanner-dark-mobile.svg') }}" alt="KyuelKuest SQL Detective clue scanner" width="480" height="580" class="hero-art is-dark is-tall h-full w-full object-contain">
+                    </div>
                 </div>
             </div>
         </div>

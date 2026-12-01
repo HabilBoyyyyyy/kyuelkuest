@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+<title id="t">KyuelKuest Error to Mastery Loop</title>
+<desc id="d">A beginner SQL mistake, WHERE membership_tier = NULL, triggers a friendly hint, auto-corrects to IS NULL, returns two rows, and unlocks the Bug Squasher plus 50 XP reward. 6.5 second seamless loop.</desc>
+<defs>
+  <filter id="shCard" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#000" flood-opacity=".5"/></filter>
+  <filter id="shPill" x="-15%" y="-40%" width="130%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".5"/></filter>
+  <filter id="gGrn" x="-20%" y="-60%" width="140%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="#58D68D" flood-opacity=".4"/></filter>
+</defs>
+
+<style>
+  .m{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .s{font-family:'Poppins','Montserrat','Avenir Next','Segoe UI',system-ui,sans-serif;font-weight:700}
+  .b{font-weight:700}
+  .fb{transform-box:fill-box;transform-origin:center}
+  .a{animation-duration:6.5s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.25,.46,.45,.94)}
+
+  /* static first-frame state (also used when reduced motion is requested) */
+  .mk,.vb,.al,.hn,.bn,.tb,.r1,.r2,.rw{opacity:0}
+
+  .mk{animation-name:mk}
+  .va{animation-name:va}
+  .vb{animation-name:vb}
+  .al{animation-name:al}
+  .hn{animation-name:hn}
+  .bl{animation-name:bl}
+  .bt{animation-name:bt}
+  .bn{animation-name:bn}
+  .tb{animation-name:tb}
+  .r1{animation-name:r1}
+  .r2{animation-name:r2}
+  .rw{animation-name:rw}
+
+  /* 0.4s-0.8s red underline + highlight appear; 2.4s-2.7s fade out */
+  @keyframes mk{0%,6.154%{opacity:0}12.308%{opacity:1}36.923%{opacity:1;animation-timing-function:cubic-bezier(.455,.03,.515,.955)}41.538%,100%{opacity:0}}
+  /* Version A ending: out 2.4-2.7s, back in 5.8-6.4s */
+  @keyframes va{0%,36.923%{opacity:1;animation-timing-function:cubic-bezier(.455,.03,.515,.955)}41.538%,89.231%{opacity:0}98.462%,100%{opacity:1}}
+  /* Version B ending: in 2.6-3.0s, out 5.8-6.4s */
+  @keyframes vb{0%,40%{opacity:0}46.154%,89.231%{opacity:1}98.462%,100%{opacity:0}}
+  /* error alert: 0.4-0.8s, Y +6px to 0; leaves with state A */
+  @keyframes al{
+    0%,6.154%{opacity:0;transform:translateY(6px)}
+    12.308%{opacity:1;transform:translateY(0)}
+    36.923%{opacity:1;transform:translateY(0);animation-timing-function:cubic-bezier(.55,.085,.68,.53)}
+    46.154%{opacity:0;transform:translateY(0)}
+    100%{opacity:0;transform:translateY(6px)}}
+  /* beginner hint: 0.8-1.4s, Y +10px to 0 */
+  @keyframes hn{
+    0%,12.308%{opacity:0;transform:translateY(10px)}
+    21.538%{opacity:1;transform:translateY(0)}
+    36.923%{opacity:1;transform:translateY(0);animation-timing-function:cubic-bezier(.55,.085,.68,.53)}
+    46.154%{opacity:0;transform:translateY(0)}
+    100%{opacity:0;transform:translateY(10px)}}
+  /* lightbulb pulse 1.0 -> 1.15 -> 1.0 */
+  @keyframes bl{0%,13.846%{transform:scale(1);animation-timing-function:cubic-bezier(.455,.03,.515,.955)}17.692%{transform:scale(1.15);animation-timing-function:cubic-bezier(.455,.03,.515,.955)}21.538%,100%{transform:scale(1)}}
+  /* button press 3.0s-3.3s: +2px then spring back */
+  @keyframes bt{0%,46.154%{transform:translateY(0)}48%{transform:translateY(2px);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}50.769%,100%{transform:translateY(0)}}
+  /* state B stagger: banner 3.3s, table 3.45s, row 1 3.55s, row 2 3.7s */
+  @keyframes bn{
+    0%,50.769%{opacity:0;transform:translateY(8px)}
+    56.923%{opacity:1;transform:translateY(0)}
+    89.231%{opacity:1;transform:translateY(0);animation-timing-function:cubic-bezier(.455,.03,.515,.955)}
+    98.462%{opacity:0;transform:translateY(0)}
+    100%{opacity:0;transform:translateY(8px)}}
+  @keyframes tb{
+    0%,53.077%{opacity:0;transform:translateY(8px)}
+    59.231%{opacity:1;transform:translateY(0)}
+    89.231%{opacity:1;transform:translateY(0);animation-timing-function:cubic-bezier(.455,.03,.515,.955)}
+    98.462%{opacity:0;transform:translateY(0)}
+    100%{opacity:0;transform:translateY(8px)}}
+  @keyframes r1{
+    0%,54.615%{opacity:0;transform:translateY(8px)}
+    60.769%{opacity:1;transform:translateY(0)}
+    89.231%{opacity:1;transform:translateY(0);animation-timing-function:cubic-bezier(.455,.03,.515,.955)}
+    98.462%{opacity:0;transform:translateY(0)}
+    100%{opacity:0;transform:translateY(8px)}}
+  @keyframes r2{
+    0%,56.923%{opacity:0;transform:translateY(8px)}
+    63.077%{opacity:1;transform:translateY(0)}
+    89.231%{opacity:1;transform:translateY(0);animation-timing-function:cubic-bezier(.455,.03,.515,.955)}
+    98.462%{opacity:0;transform:translateY(0)}
+    100%{opacity:0;transform:translateY(8px)}}
+  /* reward pop 3.9s-4.4s: scale .6 to 1, ease out back */
+  @keyframes rw{
+    0%{opacity:0;transform:scale(.6)}
+    60%{opacity:0;transform:scale(.6);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}
+    63.846%{opacity:1}
+    67.692%{transform:scale(1)}
+    89.231%{opacity:1;transform:scale(1);animation-timing-function:cubic-bezier(.455,.03,.515,.955)}
+    98.462%{opacity:0;transform:scale(.9)}
+    100%{opacity:0;transform:scale(.6)}}
+
+  @media (prefers-reduced-motion:reduce){.a{animation:none!important}}
+</style>
+
+<!-- ============ IDE CARD ============ -->
+<rect x="30" y="30" width="740" height="400" rx="14" fill="#17171A" filter="url(#shCard)"/>
+
+<!-- toolbar -->
+<path d="M30 76V44a14 14 0 0 1 14-14H756a14 14 0 0 1 14 14V76Z" fill="#232327"/>
+<rect x="30" y="75.25" width="740" height="1.5" fill="#34343A"/>
+<g fill="#A1A1AA" fill-opacity=".4"><circle cx="52" cy="53" r="5"/><circle cx="70" cy="53" r="5"/><circle cx="88" cy="53" r="5"/></g>
+<text class="m" x="108" y="57" font-size="12" fill="#F4F4F5">practice_02.sql</text>
+<rect x="238" y="41" width="142" height="24" rx="12" fill="#3FD5DE" fill-opacity=".14" stroke="#3FD5DE" stroke-opacity=".8" stroke-width="1"/>
+<text class="s" x="309" y="57" font-size="10.5" letter-spacing=".2" text-anchor="middle" fill="#3FD5DE">PostgreSQL Sandbox</text>
+
+<!-- Check Answer button (tactile 3D lip) -->
+<rect x="630" y="42" width="124" height="28" rx="8" fill="#B85212"/>
+<g class="a bt">
+  <rect x="630" y="39" width="124" height="28" rx="8" fill="#FF8A3D"/>
+  <text class="s" x="692" y="57.5" font-size="12" letter-spacing=".2" text-anchor="middle" fill="#0E0E10">Check Answer</text>
+</g>
+
+<!-- ============ SQL EDITOR ============ -->
+<rect x="30" y="76" width="740" height="142" fill="#0E0E10"/>
+<rect x="30" y="76" width="44" height="142" fill="#17171A"/>
+<rect x="73.25" y="76" width="1.5" height="142" fill="#232327"/>
+<rect x="30" y="217.25" width="740" height="1.5" fill="#34343A"/>
+<g class="m" font-size="13" text-anchor="middle" fill="#A1A1AA">
+  <text x="52" y="112">1</text><text x="52" y="148">2</text><text x="52" y="184">3</text>
+</g>
+<g class="m" font-size="18" fill="#F4F4F5">
+  <text x="92" y="112"><tspan class="b" fill="#FF8A3D">SELECT</tspan> name, city</text>
+  <text x="92" y="148"><tspan class="b" fill="#FF8A3D">FROM</tspan> customers</text>
+  <text x="92" y="184" textLength="226.8" lengthAdjust="spacing"><tspan class="b" fill="#FF8A3D">WHERE</tspan> membership_tier</text>
+</g>
+
+<!-- Version A: wrong ending -->
+<g class="a va">
+  <text class="m" x="329.6" y="184" font-size="18" fill="#F4F4F5" textLength="75.6" lengthAdjust="spacing">= <tspan class="b" fill="#FF8A3D">NULL</tspan>;</text>
+</g>
+<g class="a mk">
+  <rect x="325" y="164" width="71" height="24" rx="6" fill="#FF6666" fill-opacity=".16"/>
+  <path d="M329.6 191l5.4 3 5.4-3 5.4 3 5.4-3 5.4 3 5.4-3 5.4 3 5.4-3 5.4 3 5.4-3 5.4 3 5.4-3" fill="none" stroke="#FF6666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+
+<!-- Version B: right ending -->
+<g class="a vb">
+  <rect x="325" y="164" width="82" height="24" rx="6" fill="#58D68D" fill-opacity=".18" filter="url(#gGrn)"/>
+  <text class="m" x="329.6" y="184" font-size="18" fill="#F4F4F5" textLength="86.4" lengthAdjust="spacing"><tspan class="b" fill="#58D68D">IS NULL</tspan>;</text>
+</g>
+
+<!-- ============ STATE A: ERROR + HINT ============ -->
+<g class="a al">
+  <rect x="46" y="236" width="708" height="46" rx="8" fill="#FF6666"/>
+  <rect x="50" y="236" width="704" height="46" rx="8" fill="#0E0E10"/>
+  <circle cx="68" cy="259" r="4.5" fill="#FF6666"/>
+  <text class="m" x="82" y="263.5" font-size="13" fill="#F4F4F5">0 rows returned — '= NULL' always evaluates to unknown.</text>
+</g>
+
+<g class="a hn">
+  <rect x="46" y="292" width="708" height="64" rx="8" fill="#F0E45C"/>
+  <rect x="50" y="292" width="704" height="64" rx="8" fill="#0E0E10"/>
+  <g transform="translate(74 324)">
+    <g class="a bl fb" fill="none" stroke="#F0E45C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="0" cy="-2" r="6.5"/>
+      <path d="M-3.5 6.5h7M-2.2 10h4.4"/>
+    </g>
+  </g>
+  <text class="s" x="98" y="313" font-size="10.5" letter-spacing="1.2" fill="#F0E45C">BEGINNER HINT</text>
+  <text class="m" x="98" y="338" font-size="13" fill="#F4F4F5">In SQL, test missing values with IS NULL instead of = NULL.</text>
+</g>
+
+<!-- ============ STATE B: OUTPUT + REWARD ============ -->
+<g class="a bn">
+  <rect x="46" y="236" width="708" height="46" rx="8" fill="#58D68D"/>
+  <rect x="50" y="236" width="704" height="46" rx="8" fill="#0E0E10"/>
+  <circle cx="70" cy="259" r="9" fill="none" stroke="#58D68D" stroke-width="1.8"/>
+  <path d="M65.5 259.5l3.3 3.5 6.2-7.5" fill="none" stroke="#58D68D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="m" x="90" y="263.5" font-size="13" fill="#F4F4F5"><tspan class="b" fill="#58D68D">Output matches!</tspan> 2 rows · 3 ms</text>
+</g>
+
+<g class="a tb">
+  <rect x="46" y="296" width="708" height="88" rx="8" fill="#0E0E10"/>
+  <path d="M46 324V304a8 8 0 0 1 8-8H746a8 8 0 0 1 8 8V324Z" fill="#232327"/>
+  <rect x="46" y="323.25" width="708" height="1.5" fill="#34343A"/>
+  <rect x="46" y="353.5" width="708" height="1" fill="#232327"/>
+  <g class="m b" font-size="10.5" letter-spacing=".5" fill="#A1A1AA">
+    <text x="64" y="314">name</text><text x="280" y="314">city</text><text x="480" y="314">membership_tier</text>
+  </g>
+  <rect x="46" y="296" width="708" height="88" rx="8" fill="none" stroke="#34343A" stroke-width="1.5"/>
+</g>
+
+<g class="a r1 m" font-size="12.5" fill="#F4F4F5">
+  <text x="64" y="343">Rina Wijaya</text>
+  <text x="280" y="343">Jakarta</text>
+  <rect x="480" y="330" width="46" height="18" rx="9" fill="#FFD23F" fill-opacity=".14" stroke="#FFD23F" stroke-opacity=".7" stroke-width="1"/>
+  <text x="503" y="343" font-size="11" font-style="italic" text-anchor="middle" fill="#FFD23F">NULL</text>
+</g>
+<g class="a r2 m" font-size="12.5" fill="#F4F4F5">
+  <text x="64" y="373">Fajar Hidayat</text>
+  <text x="280" y="373">Yogyakarta</text>
+  <rect x="480" y="360" width="46" height="18" rx="9" fill="#FFD23F" fill-opacity=".14" stroke="#FFD23F" stroke-opacity=".7" stroke-width="1"/>
+  <text x="503" y="373" font-size="11" font-style="italic" text-anchor="middle" fill="#FFD23F">NULL</text>
+</g>
+
+<rect x="30" y="30" width="740" height="400" rx="14" fill="none" stroke="#34343A" stroke-width="1.5"/>
+
+<!-- floating reward pill, overlapping the card's bottom-right corner -->
+<g transform="translate(670 416)">
+  <g class="a rw fb">
+    <rect x="-114" y="-18" width="228" height="36" rx="18" fill="#1B6835" stroke="#58D68D" stroke-width="1.5" filter="url(#shPill)"/>
+    <circle cx="-90" cy="0" r="8" fill="none" stroke="#3FD5DE" stroke-width="2"/>
+    <circle cx="-90" cy="0" r="3.5" fill="#3FD5DE"/>
+    <text class="s" x="8" y="4" font-size="11.5" letter-spacing=".2" text-anchor="middle" fill="#F4F4F5"><tspan fill="#3FD5DE">Bug Squasher</tspan> · <tspan fill="#FFD23F">+50 XP</tspan></text>
+  </g>
+</g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiYzc4YjIyMC0xOGNkLTQ2OTEtOGUyMS04YjMxOWQ3NzRkZWUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNv32q5oFcXsI70nyrpv9kUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4ZmUzMWU0Mi02MDI2LTQyNzctODE1NC1mNWZmMTU4NWNiZDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoeWGhVOCaWmt0vlFQHTQumgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggVRbnGYlTBkUDFGdoeagyK9oQteDP0IUZLD5rH5Y2wqykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMLr1ZI0oe4URi5zbGQnKTcAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIqzcPbGtzU33l4wkODzYTpUewlGy9BE5BO+HJC0d9xAZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GS7mZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmJjNzhiMjIwLTE4Y2QtNDY5MS04ZTIxLThiMzE5ZDc3NGRlZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjgwMDcyNjU0LTNjYmMtNGI0Mi1iODEyLTBhYmIxYTdmNjI2YnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBVFucZiVMGRQMUZ2h5qDIr2hC14M/QhRksPmsfljbCrKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg9ObNPbHh+kqZMEU9AycS6CI7KOL0BeahBi8XX3Exm8WiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggjnS7W72xoG6r2rTL9oB7/4+dorHmx8aVxfkQvBph/nB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCwCVJ0f0I5gC9EjJ41KcEBDybuv3VMiDAwiLbO+uZGIfjypCS5W3zZXjOsvp5PwXTypTwwN3NSMcIq7Yrzc5UA=</c2pa:manifest></metadata></svg>

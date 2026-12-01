@@ -1,0 +1,254 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - link "KyuelKuest" [ref=e5] [cursor=pointer]:
+          - /url: http://localhost:8000
+        - navigation [ref=e16]:
+          - link "Workbench" [ref=e17] [cursor=pointer]:
+            - /url: "#features"
+          - link "Comparison" [ref=e18] [cursor=pointer]:
+            - /url: "#compare"
+          - link "Journey" [ref=e19] [cursor=pointer]:
+            - /url: "#path"
+          - link "Try Lesson 1" [ref=e20] [cursor=pointer]:
+            - /url: http://localhost:8000/lessons/what-is-a-database
+      - generic [ref=e21]:
+        - button "EN" [ref=e23] [cursor=pointer]
+        - button "Toggle theme" [ref=e24] [cursor=pointer]
+        - link "Log In" [ref=e28] [cursor=pointer]:
+          - /url: http://localhost:8000/login
+  - generic [ref=e29]:
+    - generic [ref=e30]:
+      - generic [ref=e31]:
+        - heading "Learn SQL in your browser." [level=1] [ref=e32]:
+          - generic [ref=e33]: Learn
+          - generic [ref=e35]: SQL
+          - generic [ref=e37]: in
+          - generic [ref=e39]: your
+          - generic [ref=e41]: browser.
+        - paragraph [ref=e43]: Run PostgreSQL queries, get graded on the result, and solve detective cases. Nothing to install.
+        - generic [ref=e44]:
+          - link "Start learning" [ref=e45] [cursor=pointer]:
+            - /url: http://localhost:8000/register
+          - link "Try Lesson 1, no signup" [ref=e46] [cursor=pointer]:
+            - /url: http://localhost:8000/lessons/what-is-a-database
+      - generic [ref=e48]:
+        - img "KyuelKuest PostgreSQL query loop" [ref=e50]
+        - generic:
+          - img "KyuelKuest relational SQL data flow"
+    - link "Scroll to explore" [ref=e51] [cursor=pointer]:
+      - /url: "#features"
+  - main [ref=e55]:
+    - generic [ref=e56]:
+      - generic [ref=e57]:
+        - generic [ref=e58]: "01"
+        - heading "Write a query, inspect the table, check the verdict." [level=2] [ref=e59]
+      - generic [ref=e60]:
+        - generic [ref=e61]:
+          - button "01 PGlite 17 PostgreSQL in your browser Runs inside an isolated PGlite WebAssembly engine on your device. Reset any dataset in one click." [ref=e62] [cursor=pointer]:
+            - generic [ref=e63]:
+              - generic [ref=e64]: "01"
+              - generic [ref=e65]: PGlite 17
+            - heading "PostgreSQL in your browser" [level=3] [ref=e66]
+            - paragraph [ref=e67]: Runs inside an isolated PGlite WebAssembly engine on your device. Reset any dataset in one click.
+          - button "02 Result diff Graded on output tables Any valid SQL solution passes because the auto-grader compares result tables, not raw text." [ref=e68] [cursor=pointer]:
+            - generic [ref=e69]:
+              - generic [ref=e70]: "02"
+              - generic [ref=e71]: Result diff
+            - heading "Graded on output tables" [level=3] [ref=e72]
+            - paragraph [ref=e73]: Any valid SQL solution passes because the auto-grader compares result tables, not raw text.
+          - 'button "03 Case #01 Cases and daily streaks Build a 28-day practice grid, earn badges, and solve multi-chapter SQL Detective cases." [ref=e74] [cursor=pointer]':
+            - generic [ref=e75]:
+              - generic [ref=e76]: "03"
+              - generic [ref=e77]: "Case #01"
+            - heading "Cases and daily streaks" [level=3] [ref=e78]
+            - paragraph [ref=e79]: Build a 28-day practice grid, earn badges, and solve multi-chapter SQL Detective cases.
+        - figure [ref=e81]:
+          - generic [ref=e82]:
+            - tablist [ref=e83]:
+              - tab "Sandbox" [selected] [ref=e84] [cursor=pointer]
+              - tab "Grader" [ref=e85] [cursor=pointer]
+              - tab "Detective" [ref=e86] [cursor=pointer]
+            - generic [ref=e87]:
+              - generic [ref=e88]: query.sql
+              - button "Run" [ref=e89] [cursor=pointer]
+          - generic [ref=e90]:
+            - generic [ref=e91]: 1SELECT name, city, membership_tier
+            - generic [ref=e92]: 2FROM customers
+            - generic [ref=e93]: 3WHERE city = 'Jakarta' AND membership_tier IS NOT NULL;
+          - generic [ref=e94]:
+            - paragraph [ref=e95]: 2 rows · 2 ms
+            - table [ref=e97]:
+              - rowgroup [ref=e98]:
+                - row [ref=e99]:
+                  - columnheader "name" [ref=e100]
+                  - columnheader "city" [ref=e101]
+                  - columnheader "membership_tier" [ref=e102]
+              - rowgroup [ref=e103]:
+                - row [ref=e104]:
+                  - cell "Maya Pratama" [ref=e105]
+                  - cell "Jakarta" [ref=e106]
+                  - cell "Gold" [ref=e107]
+                - row [ref=e108]:
+                  - cell "Nadia Putri" [ref=e109]
+                  - cell "Jakarta" [ref=e110]
+                  - cell "Silver" [ref=e111]
+            - generic [ref=e112]: Output matches · +50 XP
+    - generic [ref=e116]:
+      - generic [ref=e117]:
+        - generic [ref=e118]: "02"
+        - heading "Practice beats watching videos." [level=2] [ref=e119]
+      - generic [ref=e120]:
+        - generic [ref=e121]:
+          - generic [ref=e122]: Videos and textbooks
+          - generic [ref=e123]: Workflow
+          - generic [ref=e124]: KyuelKuest
+        - generic [ref=e125]:
+          - generic [ref=e126]:
+            - paragraph [ref=e128]: 30–60 minutes installing a server and setting passwords
+            - generic [ref=e129]: First query
+            - generic [ref=e131]:
+              - paragraph [ref=e133]: Under 2 seconds in your browser with zero setup
+              - generic [ref=e134]: psql_wasm ready in 1.8 s
+          - generic [ref=e137]:
+            - paragraph [ref=e139]: Raw database errors with no guidance
+            - generic [ref=e140]: Error messages
+            - generic [ref=e142]:
+              - paragraph [ref=e144]: Real PostgreSQL error paired with a plain-language hint
+              - generic [ref=e145]: column "ciyt" -> try "city"
+          - generic [ref=e148]:
+            - paragraph [ref=e150]: Manual checks or brittle exact-text matching
+            - generic [ref=e151]: Grading
+            - generic [ref=e153]:
+              - paragraph [ref=e155]: Compares output tables and accepts valid alternatives
+              - generic [ref=e156]: 2 queries -> 1 identical result
+          - generic [ref=e159]:
+            - paragraph [ref=e161]: Dry drills that are easy to abandon
+            - generic [ref=e162]: Momentum
+            - generic [ref=e164]:
+              - paragraph [ref=e166]: 7-part lessons, detective cases, XP, and streaks
+              - generic [ref=e167]: 7d streak · +150 XP
+    - generic [ref=e177]:
+      - generic [ref=e178]:
+        - generic [ref=e179]:
+          - generic [ref=e180]:
+            - generic [ref=e181]: "03"
+            - heading "Five levels, from tables to data science." [level=2] [ref=e182]
+          - paragraph [ref=e183]: Move step by step from keys and filters into multi-table joins, aggregations, and window analytics.
+        - link "View full journey" [ref=e184] [cursor=pointer]:
+          - /url: http://localhost:8000/register
+      - generic [ref=e185]:
+        - tablist "Five levels, from tables to data science." [ref=e186]:
+          - tab "01 Database Fundamentals Live now" [selected] [ref=e187] [cursor=pointer]:
+            - generic [ref=e188]:
+              - generic [ref=e189]: "01"
+              - generic [ref=e190]: Database Fundamentals
+            - generic [ref=e191]: Live now
+          - tab "02 Basic SQL Live now" [ref=e192] [cursor=pointer]:
+            - generic [ref=e193]:
+              - generic [ref=e194]: "02"
+              - generic [ref=e195]: Basic SQL
+            - generic [ref=e196]: Live now
+          - tab "03 Intermediate SQL Coming soon" [ref=e197] [cursor=pointer]:
+            - generic [ref=e198]:
+              - generic [ref=e199]: "03"
+              - generic [ref=e200]: Intermediate SQL
+            - generic [ref=e201]: Coming soon
+          - tab "04 Advanced SQL Coming soon" [ref=e202] [cursor=pointer]:
+            - generic [ref=e203]:
+              - generic [ref=e204]: "04"
+              - generic [ref=e205]: Advanced SQL
+            - generic [ref=e206]: Coming soon
+          - tab "05 Data Analyst & Data Science Track Coming soon" [ref=e207] [cursor=pointer]:
+            - generic [ref=e208]:
+              - generic [ref=e209]: "05"
+              - generic [ref=e210]: Data Analyst & Data Science Track
+            - generic [ref=e211]: Coming soon
+        - generic [ref=e213]:
+          - generic [ref=e214]:
+            - generic [ref=e215]:
+              - generic [ref=e216]: 01 / 05
+              - generic [ref=e217]: Live now
+            - heading "Database Fundamentals" [level=3] [ref=e218]
+            - paragraph [ref=e219]: Understand tables, rows, columns, keys, and relationships with zero prior tech background.
+            - generic [ref=e220]:
+              - generic [ref=e221]: Core topics
+              - generic [ref=e222]:
+                - code [ref=e223]: SELECT
+                - code [ref=e224]: FROM
+                - code [ref=e225]: PRIMARY KEY
+                - code [ref=e226]: FOREIGN KEY
+          - generic [ref=e227]:
+            - generic [ref=e228]:
+              - generic [ref=e229]: Sample query
+              - generic [ref=e230]: level_01.sql
+            - generic [ref=e231]:
+              - generic [ref=e232]: 1SELECT id, name, created_at
+              - generic [ref=e233]: 2FROM learners
+              - generic [ref=e234]: 3LIMIT 5;
+    - generic [ref=e235]:
+      - generic [ref=e236]:
+        - generic [ref=e237]: "04"
+        - heading "Run your first query in 60 seconds." [level=2] [ref=e238]
+      - generic [ref=e239]:
+        - article [ref=e240]:
+          - generic [ref=e241]:
+            - paragraph [ref=e242]: Free preview · Lesson 1
+            - heading "What is data and why databases exist" [level=3] [ref=e243]
+            - paragraph [ref=e244]: Read the 7-part lesson, edit live PostgreSQL queries, run the auto-grader, and finish the quiz without an account.
+            - generic [ref=e245]:
+              - generic [ref=e246]: SELECT * FROM customers
+              - generic [ref=e247]: WHERE country = 'Indonesia';
+          - generic [ref=e248]:
+            - generic [ref=e249]: 7 parts · auto-graded
+            - link "Open Lesson 1" [ref=e250] [cursor=pointer]:
+              - /url: http://localhost:8000/lessons/what-is-a-database
+        - article [ref=e251]:
+          - generic [ref=e252]:
+            - paragraph [ref=e253]: "SQL Detective · Case #01"
+            - heading "The missing campus coffee fund" [level=3] [ref=e254]
+            - paragraph [ref=e255]: Cross-reference keycard holders, room access logs, and the club ledger across 4 investigative chapters.
+            - img [aria-hidden] [ref=e257]:
+              - generic [ref=e259]: keycards
+              - generic [ref=e261]: room_logs
+              - generic [ref=e263]: club_ledger
+          - generic [ref=e264]:
+            - generic [ref=e265]: +150 XP · 4 chapters
+            - 'link "Play Case #1" [ref=e266] [cursor=pointer]':
+              - /url: http://localhost:8000/register
+  - contentinfo [ref=e267]:
+    - generic [ref=e268]:
+      - generic [ref=e269]:
+        - generic [ref=e270]:
+          - generic [ref=e271]: KyuelKuest
+          - paragraph [ref=e281]: Interactive PostgreSQL lessons, browser sandboxes, and SQL Detective mysteries.
+          - generic [ref=e282]:
+            - button "EN → ID" [ref=e284] [cursor=pointer]
+            - button "Toggle theme" [ref=e285] [cursor=pointer]
+        - generic [ref=e290]:
+          - list [ref=e291]:
+            - listitem [ref=e292]:
+              - link "Workbench" [ref=e293] [cursor=pointer]:
+                - /url: "#features"
+            - listitem [ref=e294]:
+              - link "Comparison" [ref=e295] [cursor=pointer]:
+                - /url: "#compare"
+            - listitem [ref=e296]:
+              - link "Journey" [ref=e297] [cursor=pointer]:
+                - /url: "#path"
+          - list [ref=e298]:
+            - listitem [ref=e299]:
+              - link "Try Lesson 1" [ref=e300] [cursor=pointer]:
+                - /url: http://localhost:8000/lessons/what-is-a-database
+            - listitem [ref=e301]:
+              - link "Log In" [ref=e302] [cursor=pointer]:
+                - /url: http://localhost:8000/login
+            - listitem [ref=e303]:
+              - link "Start learning" [ref=e304] [cursor=pointer]:
+                - /url: http://localhost:8000/register
+        - generic [ref=e305]:
+          - generic [ref=e306]: PostgreSQL 17 (PGlite WASM)
+          - button "Back to top" [ref=e307] [cursor=pointer]:
+            - generic [aria-hidden] [ref=e309]: ↑
+      - paragraph [ref=e311]: Built with Laravel, Livewire, and PGlite (PostgreSQL in WebAssembly).
