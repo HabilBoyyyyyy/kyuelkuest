@@ -20,6 +20,7 @@ return [
 
     // Section 01: Interactive Workbench
     'features_title' => 'Write a query, inspect the table, check the verdict.',
+    'features_brief' => 'Switch modes or run the query to inspect browser PostgreSQL execution and output grading.',
     'feat_1_title' => 'PostgreSQL in your browser',
     'feat_1_body' => 'Runs inside an isolated PGlite WebAssembly engine on your device. Reset any dataset in one click.',
     'feat_1_tag' => 'PGlite 17',
@@ -44,6 +45,8 @@ return [
 
     // Section 02: Comparison
     'compare_title' => 'Practice beats watching videos.',
+    'compare_tag' => 'Execution flow',
+    'compare_brief' => 'Scroll to trace how browser SQL replaces 45-minute installs, raw errors, and passive drills.',
     'cmp_col_aspect' => 'Workflow',
     'cmp_col_alone' => 'Videos and textbooks',
     'cmp_col_kk' => 'KyuelKuest',
@@ -54,11 +57,11 @@ return [
     'cmp_2_a' => 'Error messages',
     'cmp_2_b' => 'Raw database errors with no guidance',
     'cmp_2_c' => 'Real PostgreSQL error paired with a plain-language hint',
-    'cmp_2_artifact' => 'column "ciyt" -> try "city"',
+    'cmp_2_artifact' => 'column "ciyt" → try "city"',
     'cmp_3_a' => 'Grading',
     'cmp_3_b' => 'Manual checks or brittle exact-text matching',
     'cmp_3_c' => 'Compares output tables and accepts valid alternatives',
-    'cmp_3_artifact' => '2 queries -> 1 identical result',
+    'cmp_3_artifact' => '2 queries → 1 identical result',
     'cmp_4_a' => 'Momentum',
     'cmp_4_b' => 'Dry drills that are easy to abandon',
     'cmp_4_c' => '7-part lessons, detective cases, XP, and streaks',
@@ -66,6 +69,7 @@ return [
 
     // Section 03: Learning Path
     'path_title' => 'Five levels, from tables to data science.',
+    'path_brief' => 'Inspect each of the five curriculum levels, its core SQL topics, and a live sample query.',
     'path_subtitle' => 'Move step by step from keys and filters into multi-table joins, aggregations, and window analytics.',
     'level_live' => 'Live now',
     'level_soon' => 'Coming soon',
@@ -75,14 +79,18 @@ return [
 
     // Section 04: Launchpad
     'start_title' => 'Run your first query in 60 seconds.',
+    'start_tag' => 'Quick start',
+    'start_brief' => 'Start Lesson 1 in your browser without an account, or jump into Detective Case #1.',
     'card_lesson1_tag' => 'Free preview · Lesson 1',
     'card_lesson1_title' => 'What is data and why databases exist',
     'card_lesson1_body' => 'Read the 7-part lesson, edit live PostgreSQL queries, run the auto-grader, and finish the quiz without an account.',
     'card_lesson1_cta' => 'Open Lesson 1',
+    'card_lesson1_meta' => '7 parts · auto-graded',
     'card_case1_tag' => 'SQL Detective · Case #01',
     'card_case1_title' => 'The missing campus coffee fund',
     'card_case1_body' => 'Cross-reference keycard holders, room access logs, and the club ledger across 4 investigative chapters.',
     'card_case1_cta' => 'Play Case #1',
+    'card_case1_meta' => '+150 XP · 4 chapters',
     'case_clue_1' => 'keycards',
     'case_clue_2' => 'room_logs',
     'case_clue_3' => 'club_ledger',

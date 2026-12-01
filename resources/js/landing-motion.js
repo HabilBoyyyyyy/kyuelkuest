@@ -48,26 +48,26 @@ function mountLandingSky(canvas) {
     let stars = [];
     let vw = 0;
     let vh = 0;
-    let docHeight = 3200;
+    let docHeight = 1400;
     let dpr = 1;
     let rafId = 0;
     let pointerX = 0.5;
     let pointerY = 0.3;
 
+    const isSkyVisible = () => (window.scrollY || 0) <= Math.max(vh * 1.25, 900);
+
     const buildStars = () => {
-        docHeight = Math.max(
-            document.documentElement.scrollHeight,
-            window.innerHeight * 2.5,
-        );
+        const currentVh = window.innerHeight || 900;
+        docHeight = Math.max(currentVh * 1.35, 1150);
         const rng = createMulberry32(20261130);
-        const targetPool = Math.min(260, Math.max(120, Math.round(vw * 0.14)));
+        const targetPool = Math.min(180, Math.max(90, Math.round(vw * 0.11)));
         const nextStars = [];
 
-        // Rejection sampling: dense in the hero (u near 0), smoothly decreasing down the page (u -> 1)
+        // Rejection sampling: dense in the hero (u near 0), tapering off cleanly before section 01
         for (let i = 0; i < targetPool * 2.2; i++) {
             const u = rng();
-            const densityWeight = Math.pow(Math.max(0, 1 - u * 0.96), 1.75);
-            if (rng() > densityWeight * 0.95 + 0.04) continue;
+            const densityWeight = Math.pow(Math.max(0, 1 - u * 0.98), 1.85);
+            if (rng() > densityWeight * 0.95 + 0.02) continue;
 
             const isDriftDot = rng() < 0.36;
             nextStars.push({
@@ -81,7 +81,7 @@ function mountLandingSky(canvas) {
                 speed: 0.7 + rng() * 1.1,
                 parallax: 0.86 + rng() * 0.26,
                 driftSpeed: 4 + rng() * 8,
-                baseAlpha: (0.28 + rng() * 0.52) * Math.max(0.08, 1 - u * 0.88),
+                baseAlpha: (0.28 + rng() * 0.52) * Math.max(0.05, 1 - u * 0.94),
             });
         }
 
@@ -163,63 +163,71 @@ function mountLandingSky(canvas) {
 
     const loop = (now) => {
         if (!canvas.isConnected) return;
+        if (!isSkyVisible()) {
+            ctx.clearRect(0, 0, vw, vh);
+            rafId = 0;
+            return;
+        }
         render(now);
         rafId = requestAnimationFrame(loop);
     };
 
+    const ensureLoop = () => {
+        if (reducedMotion || rafId || !canvas.isConnected || !isSkyVisible()) return;
+        rafId = requestAnimationFrame(loop);
+    };
+
+    const onScrollSky = () => {
+        if (reducedMotion) {
+            render(performance.now());
+            return;
+        }
+        if (isSkyVisible()) {
+            ensureLoop();
+        }
+    };
+
     const onPointerMove = (e) => {
-        if (!vw || !vh) return;
+        if (!vw || !vh || !isSkyVisible()) return;
         pointerX = e.clientX / vw;
         pointerY = e.clientY / vh;
     };
 
     const themeObserver = new MutationObserver(() => {
         palette = readSkyColors();
-        if (reducedMotion) render(performance.now());
+        if (reducedMotion || !rafId) render(performance.now());
     });
     themeObserver.observe(document.documentElement, {
         attributes: true,
         attributeFilter: ["data-theme"],
     });
 
-    const resizeObserver = new ResizeObserver(() => {
-        docHeight = Math.max(
-            document.documentElement.scrollHeight,
-            window.innerHeight * 2.5,
-        );
-        buildStars();
-        if (reducedMotion) render(performance.now());
-    });
-    resizeObserver.observe(document.body);
-
     window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("scroll", onScrollSky, { passive: true });
     if (!reducedMotion) {
         window.addEventListener("pointermove", onPointerMove, {
-            passive: true,
-        });
-    } else {
-        window.addEventListener("scroll", () => render(performance.now()), {
             passive: true,
         });
     }
 
     resize();
-    if (!reducedMotion) {
-        rafId = requestAnimationFrame(loop);
-    }
+    ensureLoop();
 
     return () => {
         if (rafId) cancelAnimationFrame(rafId);
         themeObserver.disconnect();
-        resizeObserver.disconnect();
         window.removeEventListener("resize", resize);
+        window.removeEventListener("scroll", onScrollSky);
         window.removeEventListener("pointermove", onPointerMove);
     };
 }
 
-function runScramble(el) {
-    const target = el.dataset.scramble || el.textContent?.trim() || "";
+function runScramble(el, nextText = null) {
+    const target =
+        nextText ?? (el.dataset.scramble || el.textContent?.trim() || "");
     if (!target) return;
+
+    el.dataset.scramble = target;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         el.textContent = target;
@@ -231,7 +239,7 @@ function runScramble(el) {
     }
 
     let step = 0;
-    const total = Math.max(8, target.length * 2);
+    const total = Math.max(8, Math.min(18, target.length));
     el._scrambleTimer = window.setInterval(() => {
         if (!el.isConnected) {
             window.clearInterval(el._scrambleTimer);
@@ -242,7 +250,7 @@ function runScramble(el) {
         let next = "";
         for (let i = 0; i < target.length; i++) {
             const ch = target[i];
-            if (i < settled || ch === " " || ch === "/" || ch === "·") {
+            if (i < settled || ch === " " || ch === "/" || ch === "·" || ch === ".") {
                 next += ch;
             } else {
                 next += SCRAMBLE_CHARS[(i * 5 + step) % SCRAMBLE_CHARS.length];
@@ -254,7 +262,7 @@ function runScramble(el) {
             window.clearInterval(el._scrambleTimer);
             el._scrambleTimer = null;
         }
-    }, 26);
+    }, 24);
 }
 
 function runCountUp(el) {
@@ -301,10 +309,14 @@ function mountScrollChoreography(root) {
     const revealItems = Array.from(root.querySelectorAll("[data-reveal]"));
     const drawPaths = Array.from(root.querySelectorAll("[data-draw-path]"));
     const scrubBands = Array.from(root.querySelectorAll("[data-scroll-band]"));
+    const milestones = Array.from(
+        root.querySelectorAll("[data-scroll-milestone]"),
+    );
 
     drawPaths.forEach((path) => {
         if (typeof path.getTotalLength === "function") {
-            const len = path.getTotalLength();
+            const attrLen = Number(path.getAttribute("pathLength"));
+            const len = attrLen > 0 ? attrLen : path.getTotalLength();
             path.dataset.pathLen = String(len);
             path.style.strokeDasharray = `${len}`;
             path.style.strokeDashoffset = reducedMotion ? "0" : `${len}`;
@@ -314,6 +326,9 @@ function mountScrollChoreography(root) {
     if (reducedMotion) {
         revealItems.forEach((el) => {
             el.dataset.in = "true";
+        });
+        milestones.forEach((m) => {
+            m.dataset.active = "true";
         });
         return () => {};
     }
@@ -325,24 +340,14 @@ function mountScrollChoreography(root) {
     const io = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
                 const el = entry.target;
-                if (entry.isIntersecting) {
-                    const rect = entry.boundingClientRect;
-                    const fromTop =
-                        direction === "up" &&
-                        rect.top < window.innerHeight * 0.4;
-                    el.dataset.from = fromTop ? "top" : "bottom";
-                    el.dataset.in = "true";
+                el.dataset.in = "true";
 
-                    el.querySelectorAll("[data-scramble]").forEach(runScramble);
-                    el.querySelectorAll("[data-count-up]").forEach(runCountUp);
-                    if (el.hasAttribute("data-scramble")) runScramble(el);
-                    if (el.hasAttribute("data-count-up")) runCountUp(el);
-                } else {
-                    const rect = entry.boundingClientRect;
-                    el.dataset.from = rect.top > 0 ? "bottom" : "top";
-                    el.dataset.in = "false";
-                }
+                el.querySelectorAll("[data-count-up]").forEach(runCountUp);
+                if (el.hasAttribute("data-count-up")) runCountUp(el);
+
+                io.unobserve(el);
             });
         },
         {
@@ -352,9 +357,13 @@ function mountScrollChoreography(root) {
     );
 
     revealItems.forEach((el) => {
-        el.dataset.in = "false";
-        el.dataset.from = "bottom";
-        io.observe(el);
+        const rect = el.getBoundingClientRect();
+        if (rect.top < (window.innerHeight || 900)) {
+            el.dataset.in = "true";
+        } else {
+            el.dataset.in = "false";
+            io.observe(el);
+        }
     });
 
     const updateScrollFrames = () => {
@@ -409,6 +418,17 @@ function mountScrollChoreography(root) {
                 );
                 path.style.strokeDashoffset = (len * (1 - drawP)).toFixed(2);
             });
+
+            band.querySelectorAll("[data-scroll-milestone]").forEach((node) => {
+                const threshold = Number(node.dataset.scrollMilestone ?? 0.25);
+                node.dataset.active = sp >= threshold ? "true" : "false";
+            });
+
+            band.querySelectorAll("[data-scroll-shift-x]").forEach((el) => {
+                const range = Number(el.dataset.scrollShiftX || 0);
+                const shift = (sp - 0.5) * range;
+                el.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
+            });
         });
     };
 
@@ -430,39 +450,6 @@ function mountScrollChoreography(root) {
     };
 }
 
-function mountTiltCards(root) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return () => {};
-    }
-
-    const cards = Array.from(root.querySelectorAll("[data-tilt-card]"));
-    const cleanups = [];
-
-    cards.forEach((card) => {
-        const onMove = (event) => {
-            const rect = card.getBoundingClientRect();
-            if (!rect.width || !rect.height) return;
-            const px = (event.clientX - rect.left) / rect.width - 0.5;
-            const py = (event.clientY - rect.top) / rect.height - 0.5;
-            card.style.setProperty("--rx", `${(-py * 5).toFixed(2)}deg`);
-            card.style.setProperty("--ry", `${(px * 5).toFixed(2)}deg`);
-        };
-        const onLeave = () => {
-            card.style.setProperty("--rx", "0deg");
-            card.style.setProperty("--ry", "0deg");
-        };
-
-        card.addEventListener("pointermove", onMove, { passive: true });
-        card.addEventListener("pointerleave", onLeave, { passive: true });
-        cleanups.push(() => {
-            card.removeEventListener("pointermove", onMove);
-            card.removeEventListener("pointerleave", onLeave);
-        });
-    });
-
-    return () => cleanups.forEach((fn) => fn());
-}
-
 function mountWorkbenchDemo(root) {
     const demo = root.querySelector("#sql-demo");
     if (!demo) return () => {};
@@ -476,7 +463,9 @@ function mountWorkbenchDemo(root) {
         scenarios = {};
     }
 
+    const tablist = demo.querySelector('[role="tablist"]');
     const tabs = Array.from(demo.querySelectorAll("[data-demo-tab]"));
+    const tabPanel = demo.querySelector("#sql-demo-panel");
     const featureTriggers = Array.from(
         root.querySelectorAll("[data-feature-trigger]"),
     );
@@ -491,10 +480,14 @@ function mountWorkbenchDemo(root) {
     let currentKey = Object.keys(scenarios)[0] || "sandbox";
     let scanTimer = null;
 
-    const triggerExecutionAnimation = () => {
+    const triggerExecutionAnimation = (animateText = true) => {
         demo.dataset.state = "idle";
+        demo.classList.remove("is-beaming");
         void demo.offsetWidth;
         delete demo.dataset.state;
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            demo.classList.add("is-beaming");
+        }
 
         const lines = Array.from(
             codeLines?.querySelectorAll("[data-sql-line]") || [],
@@ -524,9 +517,12 @@ function mountWorkbenchDemo(root) {
         if (msCounter) {
             runCountUp(msCounter);
         }
+        if (animateText && fileLabel) {
+            runScramble(fileLabel, fileLabel.textContent);
+        }
     };
 
-    const selectScenario = (key) => {
+    const selectScenario = (key, animateText = true) => {
         const sc = scenarios[key];
         if (!sc) return;
         currentKey = key;
@@ -534,14 +530,17 @@ function mountWorkbenchDemo(root) {
         tabs.forEach((tab) => {
             const active = tab.dataset.demoTab === key;
             tab.setAttribute("aria-selected", active ? "true" : "false");
+            tab.setAttribute("tabindex", active ? "0" : "-1");
             tab.classList.toggle("is-active", active);
+            if (active && tabPanel && tab.id) {
+                tabPanel.setAttribute("aria-labelledby", tab.id);
+            }
         });
 
         featureTriggers.forEach((trigger) => {
-            trigger.classList.toggle(
-                "is-active",
-                trigger.dataset.featureTrigger === key,
-            );
+            const active = trigger.dataset.featureTrigger === key;
+            trigger.classList.toggle("is-active", active);
+            trigger.setAttribute("aria-pressed", active ? "true" : "false");
         });
 
         if (fileLabel) fileLabel.textContent = sc.file;
@@ -549,9 +548,35 @@ function mountWorkbenchDemo(root) {
         if (metaLabel) metaLabel.innerHTML = sc.metaHtml;
         if (thead) thead.innerHTML = sc.headHtml;
         if (tbody) tbody.innerHTML = sc.bodyHtml;
-        if (matchText) matchText.textContent = sc.match;
+        if (matchText) {
+            if (animateText) {
+                runScramble(matchText, sc.match);
+            } else {
+                matchText.textContent = sc.match;
+            }
+        }
 
-        triggerExecutionAnimation();
+        triggerExecutionAnimation(animateText);
+    };
+
+    const onTabKeyDown = (event) => {
+        if (!tabs.length) return;
+        const idx = tabs.indexOf(event.target);
+        if (idx === -1) return;
+
+        let nextIdx = -1;
+        if (event.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+        else if (event.key === "ArrowLeft")
+            nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") nextIdx = 0;
+        else if (event.key === "End") nextIdx = tabs.length - 1;
+
+        if (nextIdx !== -1) {
+            event.preventDefault();
+            const target = tabs[nextIdx];
+            selectScenario(target.dataset.demoTab);
+            target.focus();
+        }
     };
 
     tabs.forEach((tab) => {
@@ -559,6 +584,9 @@ function mountWorkbenchDemo(root) {
             selectScenario(tab.dataset.demoTab),
         );
     });
+    if (tablist) {
+        tablist.addEventListener("keydown", onTabKeyDown);
+    }
 
     featureTriggers.forEach((trigger) => {
         trigger.addEventListener("click", () =>
@@ -583,15 +611,17 @@ function mountWorkbenchDemo(root) {
         });
     }
 
-    selectScenario(currentKey);
+    selectScenario(currentKey, false);
 
     return () => {
         if (scanTimer) window.clearInterval(scanTimer);
+        if (tablist) tablist.removeEventListener("keydown", onTabKeyDown);
     };
 }
 
 function mountPathExplorer(root) {
     const panel = root.querySelector("#level-panel");
+    const panelBody = root.querySelector("#level-panel-body");
     const dataEl = root.querySelector("#landing-levels");
     if (!panel || !dataEl) return () => {};
 
@@ -603,6 +633,7 @@ function mountPathExplorer(root) {
     }
     if (!levels.length) return () => {};
 
+    const tablist = root.querySelector("[data-path-tablist]");
     const triggers = Array.from(root.querySelectorAll("[data-level-trigger]"));
     const orderEl = panel.querySelector("[data-level-order]");
     const statusEl = panel.querySelector("[data-level-status]");
@@ -611,8 +642,12 @@ function mountPathExplorer(root) {
     const chipsEl = panel.querySelector("[data-level-chips]");
     const fileEl = panel.querySelector("[data-level-file]");
     const codeEl = panel.querySelector("[data-level-code]");
+    const totalLabel = String(levels.length).padStart(2, "0");
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+    ).matches;
 
-    const selectLevel = (index) => {
+    const selectLevel = (index, animate = true, scrollOnMobile = false) => {
         const item = levels[index];
         if (!item) return;
 
@@ -620,39 +655,241 @@ function mountPathExplorer(root) {
             const active = idx === index;
             btn.classList.toggle("is-active", active);
             btn.setAttribute("aria-selected", active ? "true" : "false");
+            btn.setAttribute("tabindex", active ? "0" : "-1");
+            if (active && btn.id) {
+                panel.setAttribute("aria-labelledby", btn.id);
+            }
         });
 
-        panel.dataset.state = "switching";
-        void panel.offsetWidth;
+        if (animate && panelBody && !reducedMotion) {
+            panelBody.classList.remove("is-entering");
+            void panelBody.offsetWidth;
+            panelBody.classList.add("is-entering");
+        }
 
-        if (orderEl) orderEl.textContent = `${item.order} / 05`;
+        if (orderEl) orderEl.textContent = `${item.order} / ${totalLabel}`;
         if (statusEl) {
             statusEl.textContent = item.statusLabel;
             statusEl.className = `text-xs font-semibold ${item.isPublished ? "text-success" : "text-text-muted"}`;
         }
         if (titleEl) titleEl.textContent = item.title;
         if (descEl) descEl.textContent = item.description;
-        if (fileEl) fileEl.textContent = item.file;
+        if (fileEl) {
+            if (animate) {
+                runScramble(fileEl, item.file);
+            } else {
+                fileEl.textContent = item.file;
+            }
+        }
         if (codeEl) codeEl.innerHTML = item.codeHtml;
         if (chipsEl) {
-            chipsEl.innerHTML = item.chips
-                .map(
-                    (c) =>
-                        `<code class="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs text-text">${c}</code>`,
-                )
-                .join("");
+            chipsEl.replaceChildren(
+                ...item.chips.map((c, chipIdx) => {
+                    const code = document.createElement("code");
+                    code.className =
+                        "chip-enter rounded-lg border border-border bg-surface px-2.5 py-1 font-mono text-xs text-text";
+                    code.style.setProperty("--chip-i", String(chipIdx));
+                    code.textContent = c;
+                    return code;
+                }),
+            );
         }
 
-        delete panel.dataset.state;
+        if (scrollOnMobile && window.innerWidth < 1024) {
+            const rect = panel.getBoundingClientRect();
+            if (rect.top > window.innerHeight * 0.85 || rect.bottom < 0) {
+                panel.scrollIntoView({
+                    behavior: reducedMotion ? "auto" : "smooth",
+                    block: "nearest",
+                });
+            }
+        }
+    };
+
+    const onKeyDown = (event) => {
+        if (!triggers.length) return;
+        const idx = triggers.indexOf(event.target);
+        if (idx === -1) return;
+
+        let nextIdx = -1;
+        if (event.key === "ArrowDown" || event.key === "ArrowRight")
+            nextIdx = (idx + 1) % triggers.length;
+        else if (event.key === "ArrowUp" || event.key === "ArrowLeft")
+            nextIdx = (idx - 1 + triggers.length) % triggers.length;
+        else if (event.key === "Home") nextIdx = 0;
+        else if (event.key === "End") nextIdx = triggers.length - 1;
+
+        if (nextIdx !== -1) {
+            event.preventDefault();
+            selectLevel(nextIdx, true);
+            triggers[nextIdx].focus();
+        }
     };
 
     triggers.forEach((btn, idx) => {
-        btn.addEventListener("click", () => selectLevel(idx));
+        btn.addEventListener("click", () => selectLevel(idx, true, true));
+    });
+    if (tablist) {
+        tablist.addEventListener("keydown", onKeyDown);
+    }
+
+    selectLevel(0, false);
+
+    return () => {
+        if (tablist) tablist.removeEventListener("keydown", onKeyDown);
+    };
+}
+
+function mountClickSparks(root) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return () => {};
+    }
+
+    const targets = Array.from(root.querySelectorAll("[data-click-spark]"));
+    const cleanups = [];
+
+    targets.forEach((el) => {
+        const onClick = (event) => {
+            const rect = el.getBoundingClientRect();
+            const x = event.clientX ? event.clientX : rect.left + rect.width / 2;
+            const y = event.clientY ? event.clientY : rect.top + rect.height / 2;
+
+            const host = document.createElement("div");
+            host.setAttribute("aria-hidden", "true");
+            host.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:0;height:0;pointer-events:none;z-index:60;`;
+
+            for (let i = 0; i < 6; i++) {
+                const angle = (i * 60 * Math.PI) / 180;
+                const ray = document.createElement("span");
+                ray.style.cssText = `position:absolute;left:-1px;top:-4px;width:2px;height:8px;border-radius:1px;background:${i % 2 === 0 ? "var(--color-primary)" : "var(--color-secondary)"};transform-origin:center;`;
+                host.appendChild(ray);
+
+                const dist = 16;
+                const dx = Math.cos(angle) * dist;
+                const dy = Math.sin(angle) * dist;
+                const deg = i * 60 + 90;
+                ray.animate(
+                    [
+                        {
+                            transform: `translate3d(0,0,0) rotate(${deg}deg) scaleY(1)`,
+                            opacity: 1,
+                        },
+                        {
+                            transform: `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) rotate(${deg}deg) scaleY(0.25)`,
+                            opacity: 0,
+                        },
+                    ],
+                    {
+                        duration: 280,
+                        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                        fill: "forwards",
+                    },
+                );
+            }
+
+            document.body.appendChild(host);
+            window.setTimeout(() => host.remove(), 300);
+        };
+
+        el.addEventListener("click", onClick);
+        cleanups.push(() => el.removeEventListener("click", onClick));
     });
 
-    selectLevel(0);
+    return () => cleanups.forEach((fn) => fn());
+}
 
-    return () => {};
+function mountThemeToggles(root) {
+    const buttons = Array.from(root.querySelectorAll("[data-theme-toggle]"));
+    if (!buttons.length) return () => {};
+
+    const syncButtons = () => {
+        const isDark =
+            document.documentElement.getAttribute("data-theme") === "dark";
+        buttons.forEach((btn) => {
+            btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+        });
+        const meta = document.getElementById("theme-color-meta");
+        if (meta) {
+            meta.setAttribute("content", isDark ? "#0e0e10" : "#ffffff");
+        }
+    };
+
+    const onToggle = () => {
+        const html = document.documentElement;
+        html.classList.add("theme-switching");
+        const next =
+            html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        html.setAttribute("data-theme", next);
+        localStorage.setItem("kyuelkuest-theme", next);
+        syncButtons();
+        requestAnimationFrame(() =>
+            requestAnimationFrame(() =>
+                html.classList.remove("theme-switching"),
+            ),
+        );
+    };
+
+    syncButtons();
+    buttons.forEach((btn) => btn.addEventListener("click", onToggle));
+
+    return () => {
+        buttons.forEach((btn) => btn.removeEventListener("click", onToggle));
+    };
+}
+
+function mountMobileNav(root) {
+    const toggleBtn = root.querySelector("[data-mobile-nav-toggle]");
+    const panel = root.querySelector("[data-mobile-nav-panel]");
+    if (!toggleBtn || !panel) return () => {};
+
+    const setOpen = (open) => {
+        panel.classList.toggle("hidden", !open);
+        toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+
+    const onToggleClick = (event) => {
+        event.stopPropagation();
+        const isOpen = toggleBtn.getAttribute("aria-expanded") === "true";
+        setOpen(!isOpen);
+    };
+
+    const onKeyDown = (event) => {
+        if (
+            event.key === "Escape" &&
+            toggleBtn.getAttribute("aria-expanded") === "true"
+        ) {
+            setOpen(false);
+            toggleBtn.focus();
+        }
+    };
+
+    const onDocClick = (event) => {
+        if (toggleBtn.getAttribute("aria-expanded") !== "true") return;
+        if (
+            !panel.contains(event.target) &&
+            !toggleBtn.contains(event.target)
+        ) {
+            setOpen(false);
+        }
+    };
+
+    const onPanelLinkClick = (event) => {
+        if (event.target.closest("a")) {
+            setOpen(false);
+        }
+    };
+
+    toggleBtn.addEventListener("click", onToggleClick);
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("click", onDocClick);
+    panel.addEventListener("click", onPanelLinkClick);
+
+    return () => {
+        toggleBtn.removeEventListener("click", onToggleClick);
+        document.removeEventListener("keydown", onKeyDown);
+        document.removeEventListener("click", onDocClick);
+        panel.removeEventListener("click", onPanelLinkClick);
+    };
 }
 
 function mountLocaleScrollSave(root) {
@@ -1069,9 +1306,11 @@ function initLandingMotion() {
 
     cleanups.push(mountHeroAlternator(root));
     cleanups.push(mountScrollChoreography(root));
-    cleanups.push(mountTiltCards(root));
     cleanups.push(mountWorkbenchDemo(root));
     cleanups.push(mountPathExplorer(root));
+    cleanups.push(mountClickSparks(root));
+    cleanups.push(mountThemeToggles(root));
+    cleanups.push(mountMobileNav(root));
     cleanups.push(mountLocaleScrollSave(root));
 
     activeLandingCleanup = () => cleanups.forEach((fn) => fn());

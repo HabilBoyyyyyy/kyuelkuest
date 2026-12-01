@@ -20,6 +20,7 @@ return [
 
     // Section 01: Interactive Workbench
     'features_title' => 'Tulis kueri, periksa tabelnya, cek hasilnya.',
+    'features_brief' => 'Ganti mode atau jalankan kueri untuk melihat eksekusi PostgreSQL dan penilaian tabel di browser.',
     'feat_1_title' => 'PostgreSQL di browser',
     'feat_1_body' => 'Berjalan di mesin WebAssembly PGlite terisolasi di perangkatmu. Atur ulang dataset dengan satu klik.',
     'feat_1_tag' => 'PGlite 17',
@@ -44,6 +45,8 @@ return [
 
     // Section 02: Comparison
     'compare_title' => 'Praktik lebih efektif daripada menonton video.',
+    'compare_tag' => 'Alur eksekusi',
+    'compare_brief' => 'Gulir untuk melihat bagaimana SQL di browser menggantikan instalasi lama, error mentah, dan latihan pasif.',
     'cmp_col_aspect' => 'Alur',
     'cmp_col_alone' => 'Video dan buku teks',
     'cmp_col_kk' => 'KyuelKuest',
@@ -54,11 +57,11 @@ return [
     'cmp_2_a' => 'Pesan error',
     'cmp_2_b' => 'Error database mentah tanpa arahan',
     'cmp_2_c' => 'Error PostgreSQL asli beserta petunjuk dalam bahasa sederhana',
-    'cmp_2_artifact' => 'kolom "ciyt" -> coba "city"',
+    'cmp_2_artifact' => 'kolom "ciyt" → coba "city"',
     'cmp_3_a' => 'Penilaian',
     'cmp_3_b' => 'Cek manual atau pencocokan teks persis',
     'cmp_3_c' => 'Membandingkan tabel hasil dan menerima solusi valid lain',
-    'cmp_3_artifact' => '2 kueri -> 1 hasil identik',
+    'cmp_3_artifact' => '2 kueri → 1 hasil identik',
     'cmp_4_a' => 'Momentum',
     'cmp_4_b' => 'Latihan kering yang mudah ditinggalkan',
     'cmp_4_c' => 'Materi 7 bagian, kasus detektif, XP, dan streak',
@@ -66,6 +69,7 @@ return [
 
     // Section 03: Learning Path
     'path_title' => 'Lima level, dari tabel hingga data science.',
+    'path_brief' => 'Periksa tiap level kurikulum, topik inti SQL, dan contoh kuerinya.',
     'path_subtitle' => 'Melangkah bertahap dari kunci dan filter menuju join multi-tabel, agregasi, dan analitik window.',
     'level_live' => 'Tersedia',
     'level_soon' => 'Segera hadir',
@@ -75,14 +79,18 @@ return [
 
     // Section 04: Launchpad
     'start_title' => 'Jalankan kueri pertamamu dalam 60 detik.',
+    'start_tag' => 'Mulai cepat',
+    'start_brief' => 'Buka Pelajaran 1 langsung di browser tanpa akun, atau mainkan Kasus Detektif #1.',
     'card_lesson1_tag' => 'Pratinjau gratis · Pelajaran 1',
     'card_lesson1_title' => 'Apa itu data dan mengapa basis data ada',
     'card_lesson1_body' => 'Baca materi 7 bagian, ubah kueri PostgreSQL langsung, uji dengan auto-grader, dan selesaikan kuis tanpa akun.',
     'card_lesson1_cta' => 'Buka Pelajaran 1',
+    'card_lesson1_meta' => '7 bagian · dinilai otomatis',
     'card_case1_tag' => 'SQL Detective · Kasus #01',
     'card_case1_title' => 'Dana kopi kampus yang hilang',
     'card_case1_body' => 'Cocokkan pemegang kartu akses, log ruangan, dan buku kas klub dalam 4 bab investigasi.',
     'card_case1_cta' => 'Mainkan Kasus #1',
+    'card_case1_meta' => '+150 XP · 4 bab',
     'case_clue_1' => 'keycards',
     'case_clue_2' => 'room_logs',
     'case_clue_3' => 'club_ledger',

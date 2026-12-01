@@ -48,15 +48,34 @@ class LandingPageTest extends TestCase
         $this->assertStringContainsString('kyuelkuest-sql-detective-clue-scanner-light.svg', $html);
         $this->assertStringContainsString('kyuelkuest-sql-detective-clue-scanner-dark-mobile.svg', $html);
         $this->assertStringContainsString('kyuelkuest-sql-detective-clue-scanner-light-mobile.svg', $html);
-        $this->assertStringContainsString('data-draw-path', $html);
-        $this->assertStringContainsString('data-tilt-card', $html);
+        $this->assertStringContainsString('href="#main-content"', $html);
+        $this->assertStringContainsString('id="main-content"', $html);
+        $this->assertStringContainsString('data-theme-toggle', $html);
+        $this->assertStringContainsString('data-mobile-nav-toggle', $html);
+        $this->assertStringContainsString('id="landing-mobile-nav"', $html);
+        $this->assertStringContainsString('id="sql-demo-panel"', $html);
+        $this->assertStringContainsString('aria-live="polite"', $html);
+        $this->assertStringContainsString('data-scroll-svg-stage', $html);
+        $this->assertStringContainsString('kk-dw-root', $html);
+        $this->assertStringContainsString('kk-lw-root', $html);
+        $this->assertStringContainsString('kk-dt-root', $html);
+        $this->assertStringContainsString('kk-lt-root', $html);
+        $this->assertStringContainsString('data-click-spark', $html);
+        $this->assertStringContainsString('Execution flow', $html);
+        $this->assertStringContainsString('Quick start', $html);
+        $this->assertStringContainsString('data-path-tablist', $html);
         $this->assertStringContainsString('data-back-to-top', $html);
         $this->assertStringContainsString('data-locale-form', $html);
         $this->assertStringContainsString('kyuelkuest-restore-scroll', $html);
         $this->assertStringContainsString('id="landing-scenarios"', $html);
         $this->assertStringContainsString('id="landing-levels"', $html);
         $this->assertStringContainsString('id="level-panel"', $html);
+        $this->assertStringContainsString('7 parts · auto-graded', $html);
+        $this->assertStringContainsString('+150 XP · 4 chapters', $html);
 
+        $this->assertStringNotContainsString('data-spotlight-card', $html);
+        $this->assertStringNotContainsString('data-magnet', $html);
+        $this->assertStringNotContainsString('data-tilt-card', $html);
         $this->assertStringNotContainsString('wide:overflow-hidden', $html);
         $this->assertStringNotContainsString('border-t-primary', $html);
         $this->assertStringNotContainsString('border-t-game', $html);
@@ -68,6 +87,9 @@ class LandingPageTest extends TestCase
             ->get(route('home'))
             ->assertOk()
             ->assertSeeInOrder(['Belajar', 'SQL', 'langsung', 'di', 'browser.'])
+            ->assertSee('7 bagian · dinilai otomatis')
+            ->assertSee('+150 XP · 4 bab')
+            ->assertSee('Ruang Kerja')
             ->assertSee('Kurikulum PostgreSQL interaktif')
             ->assertSee('Kembali ke atas');
     }
@@ -95,6 +117,22 @@ class LandingPageTest extends TestCase
 
         foreach ($svgFiles as $file) {
             $path = public_path('images/hero/'.$file);
+            $this->assertFileExists($path);
+
+            $raw = File::get($path);
+            $this->assertStringContainsString('<svg ', $raw, "Expected <svg> element in {$file}");
+            $this->assertStringContainsString('</svg>', $raw, "Expected closing </svg> in {$file}");
+        }
+
+        $landingSvgs = [
+            'kyuelkuest-practice-flow.svg',
+            'kyuelkuest-practice-flow-light.svg',
+            'kyuelkuest-practice-flow-dark-mobile.svg',
+            'kyuelkuest-practice-flow-light-mobile.svg',
+        ];
+
+        foreach ($landingSvgs as $file) {
+            $path = public_path('images/landing/'.$file);
             $this->assertFileExists($path);
 
             $raw = File::get($path);

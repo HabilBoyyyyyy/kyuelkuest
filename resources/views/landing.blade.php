@@ -3,6 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta id="theme-color-meta" name="theme-color" content="#ffffff">
     <title>KyuelKuest — {{ __('landing.meta_title') }}</title>
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -14,8 +16,13 @@
         (function () {
             const saved = localStorage.getItem('kyuelkuest-theme');
             const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (saved === 'dark' || (!saved && prefersDark)) {
+            const isDark = saved === 'dark' || (!saved && prefersDark);
+            if (isDark) {
                 document.documentElement.setAttribute('data-theme', 'dark');
+            }
+            const meta = document.getElementById('theme-color-meta');
+            if (meta) {
+                meta.setAttribute('content', isDark ? '#0e0e10' : '#ffffff');
             }
 
             if (sessionStorage.getItem('kyuelkuest-restore-scroll') !== null) {
@@ -26,16 +33,20 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body data-landing-root class="landing landing-sky-wash relative min-h-screen overflow-x-clip text-text antialiased">
+    <a href="#main-content"
+       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-on-primary focus:shadow-lg">
+        {{ __('nav.skip_to_content') }}
+    </a>
     @php
         $activeLocale = app()->getLocale();
         $nextLocale = $activeLocale === 'en' ? 'id' : 'en';
         $lessonUrl = route('lessons.show', 'what-is-a-database');
         $caseUrl = auth()->check() ? route('games.detective', 'missing-campus-coffee-fund') : route('register');
 
-        $buttonBase = 'inline-flex h-11 items-center justify-center rounded-md px-5 text-sm font-semibold transition-[background-color,transform,box-shadow] duration-100';
+        $buttonBase = 'inline-flex h-11 items-center justify-center rounded-lg px-5 text-sm font-semibold transition-[background-color,transform,box-shadow] duration-100';
         $buttonPrimary = $buttonBase . ' bg-primary text-on-primary shadow-[0_3px_0_var(--color-primary-hover)] hover:bg-primary-hover active:translate-y-[3px] active:shadow-none';
         $buttonSecondary = $buttonBase . ' border border-border bg-bg text-text hover:bg-surface-elevated active:translate-y-px';
-        $headerCta = 'hidden h-9 items-center justify-center rounded-md bg-primary px-4 text-sm font-semibold text-on-primary shadow-[0_3px_0_var(--color-primary-hover)] transition-[background-color,transform,box-shadow] duration-100 hover:bg-primary-hover active:translate-y-[3px] active:shadow-none group-data-[scrolled]:inline-flex';
+        $headerCta = 'hidden h-9 items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-on-primary shadow-[0_3px_0_var(--color-primary-hover)] transition-[background-color,transform,box-shadow] duration-100 hover:bg-primary-hover active:translate-y-[3px] active:shadow-none group-data-[scrolled]:inline-flex';
 
         $workbenchScenarios = [
             'sandbox' => [
@@ -163,7 +174,7 @@
         <div class="flex items-center justify-between gap-4 px-6 py-3.5 lg:px-12">
             <div class="flex items-center gap-10">
                 <a href="{{ route('home') }}" aria-label="KyuelKuest"><x-brand-logo /></a>
-                <nav class="hidden items-center gap-7 text-sm font-medium md:flex">
+                <nav aria-label="{{ __('nav.sidebar_label') }}" class="hidden items-center gap-7 text-sm font-medium md:flex">
                     <a href="#features" class="text-text-muted transition-colors duration-100 hover:text-text">{{ __('landing.nav_features') }}</a>
                     <a href="#compare" class="text-text-muted transition-colors duration-100 hover:text-text">{{ __('landing.nav_compare') }}</a>
                     <a href="#path" class="text-text-muted transition-colors duration-100 hover:text-text">{{ __('nav.journey') }}</a>
@@ -174,18 +185,25 @@
             <div class="flex items-center gap-2">
                 <form method="POST" action="{{ route('locale.switch', $nextLocale) }}" data-locale-form>
                     @csrf
-                    <button type="submit" class="h-9 cursor-pointer rounded-md border border-border bg-bg px-3 text-xs font-semibold text-text transition-colors duration-100 hover:bg-surface-elevated">
+                    <button
+                        type="submit"
+                        translate="no"
+                        aria-label="{{ __('nav.switch_language', ['lang' => strtoupper($nextLocale)]) }}"
+                        class="h-9 min-w-[40px] cursor-pointer rounded-lg border border-border bg-bg px-3 font-mono text-xs font-semibold text-text transition-colors duration-100 hover:bg-surface-elevated"
+                    >
                         {{ strtoupper($activeLocale) }}
                     </button>
                 </form>
 
                 <button
                     type="button"
+                    data-theme-toggle
+                    aria-pressed="false"
                     aria-label="{{ __('nav.switch_theme') }}"
-                    onclick="const r=document.documentElement;const n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);localStorage.setItem('kyuelkuest-theme',n);"
-                    class="grid h-9 w-9 cursor-pointer place-items-center rounded-md border border-border bg-bg text-text transition-colors duration-100 hover:bg-surface-elevated"
+                    class="grid h-9 w-9 cursor-pointer place-items-center rounded-lg border border-border bg-bg text-text transition-colors duration-100 hover:bg-surface-elevated"
                 >
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    <svg class="theme-icon-sun h-4 w-4 text-xp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    <svg class="theme-icon-moon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                 </button>
 
                 @auth
@@ -193,15 +211,56 @@
                         {{ __('landing.cta_dashboard') }}
                     </a>
                 @else
-                    <a href="{{ route('login') }}" class="hidden h-9 items-center px-3 text-sm font-semibold text-text transition-colors duration-100 hover:text-primary sm:inline-flex">
+                    <a href="{{ route('login') }}" class="hidden h-9 items-center rounded-lg px-3 text-sm font-semibold text-text transition-colors duration-100 hover:text-primary sm:inline-flex">
                         {{ __('nav.login') }}
                     </a>
                     <a href="{{ route('register') }}" class="{{ $headerCta }}">
                         {{ __('landing.cta_primary') }}
                     </a>
                 @endauth
+
+                <button
+                    type="button"
+                    data-mobile-nav-toggle
+                    aria-expanded="false"
+                    aria-controls="landing-mobile-nav"
+                    aria-label="{{ __('nav.mobile_nav_label') }}"
+                    class="grid h-9 w-9 cursor-pointer place-items-center rounded-lg border border-border bg-bg text-text transition-colors duration-100 hover:bg-surface-elevated md:hidden"
+                >
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                </button>
             </div>
         </div>
+
+        <nav
+            id="landing-mobile-nav"
+            data-mobile-nav-panel
+            aria-label="{{ __('nav.mobile_nav_label') }}"
+            class="hidden border-t border-border bg-bg px-6 py-4 shadow-lg md:hidden"
+        >
+            <div class="flex flex-col gap-1 text-sm font-medium">
+                <a href="#features" class="rounded-lg px-3 py-2.5 text-text transition-colors hover:bg-surface">{{ __('landing.nav_features') }}</a>
+                <a href="#compare" class="rounded-lg px-3 py-2.5 text-text transition-colors hover:bg-surface">{{ __('landing.nav_compare') }}</a>
+                <a href="#path" class="rounded-lg px-3 py-2.5 text-text transition-colors hover:bg-surface">{{ __('nav.journey') }}</a>
+                <a href="{{ $lessonUrl }}" class="rounded-lg px-3 py-2.5 text-text transition-colors hover:bg-surface">{{ __('landing.nav_try') }}</a>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-3">
+                @auth
+                    <a href="{{ route('dashboard') }}" class="inline-flex h-10 flex-1 items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-on-primary">
+                        {{ __('landing.cta_dashboard') }}
+                    </a>
+                @else
+                    <a href="{{ route('login') }}" class="inline-flex h-10 flex-1 items-center justify-center rounded-lg border border-border bg-bg px-4 text-sm font-semibold text-text hover:bg-surface">
+                        {{ __('nav.login') }}
+                    </a>
+                    <a href="{{ route('register') }}" class="inline-flex h-10 flex-1 items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-on-primary">
+                        {{ __('landing.cta_primary') }}
+                    </a>
+                @endauth
+            </div>
+        </nav>
     </header>
 
     {{-- Hero: Full-width 12-col split with alternating Query Loop & Data Flow animated SVGs --}}
@@ -280,19 +339,23 @@
         </a>
     </section>
 
-    <main class="relative z-10 mx-auto w-full max-w-6xl px-6 lg:px-8">
+    <main id="main-content" class="relative z-10 mx-auto w-full max-w-6xl px-6 lg:px-8">
 
         {{-- 01: Interactive SQL Workbench Showcase --}}
         <section id="features" data-scroll-band class="scroll-mt-20 py-20 lg:py-28">
-            <div class="flex flex-wrap items-baseline gap-4 border-b border-border/70 pb-6">
-                <span data-reveal="mask" data-scramble="01" class="font-mono text-sm font-semibold text-primary">01</span>
-                <h2 data-reveal="mask" style="--i: 1" class="max-w-[28ch] font-heading text-2xl font-semibold leading-tight tracking-tight text-balance sm:text-3xl">
-                    {{ __('landing.features_title') }}
-                </h2>
+            <h2 class="sr-only">{{ __('landing.features_title') }}</h2>
+            <div data-reveal class="mb-8 flex flex-col gap-2.5 sm:mb-10">
+                <span class="inline-flex w-fit items-center gap-2 rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs font-semibold text-text">
+                    <span class="h-1.5 w-1.5 rounded-[2px] bg-primary" aria-hidden="true"></span>
+                    {{ __('landing.nav_features') }}
+                </span>
+                <p class="max-w-[60ch] text-base font-medium leading-relaxed text-pretty text-text sm:text-lg">
+                    {{ __('landing.features_brief') }}
+                </p>
             </div>
 
-            <div class="mt-12 grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-                <div class="space-y-3.5 lg:col-span-5">
+            <div class="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+                <div class="space-y-3 lg:col-span-5">
                     @foreach ([
                         'sandbox' => 1,
                         'grader' => 2,
@@ -301,43 +364,48 @@
                         <button
                             type="button"
                             data-feature-trigger="{{ $key }}"
-                            data-tilt-card
-                            data-reveal="fold"
+                            data-click-spark
+                            data-reveal
+                            aria-pressed="{{ $loop->first ? 'true' : 'false' }}"
                             style="--i: {{ $n }}"
-                            class="feature-trigger w-full cursor-pointer rounded-lg border border-border bg-bg/85 p-5 text-left transition-colors hover:border-text-muted {{ $loop->first ? 'is-active' : '' }}"
+                            class="feature-trigger w-full cursor-pointer rounded-xl border border-border bg-bg p-5 text-left transition-colors duration-150 {{ $loop->first ? 'is-active' : '' }}"
                         >
                             <div class="flex items-center justify-between gap-3">
-                                <span class="font-mono text-xs font-semibold text-primary">0{{ $n }}</span>
-                                <span class="rounded-md border border-border bg-surface px-2 py-0.5 font-mono text-xs text-text-muted">
+                                <span class="font-mono text-xs font-semibold tabular-nums text-primary">0{{ $n }}</span>
+                                <span class="feature-tag rounded-md border border-border bg-surface px-2 py-0.5 font-mono text-xs text-text-muted transition-colors duration-150">
                                     {{ __("landing.feat_{$n}_tag") }}
                                 </span>
                             </div>
-                            <h3 class="mt-2.5 text-base font-bold text-text">{{ __("landing.feat_{$n}_title") }}</h3>
+                            <h3 class="mt-2.5 text-base font-semibold text-text">{{ __("landing.feat_{$n}_title") }}</h3>
                             <p class="mt-1.5 text-sm leading-6 text-text-muted">{{ __("landing.feat_{$n}_body") }}</p>
                         </button>
                     @endforeach
                 </div>
 
-                <div class="lg:col-span-7" data-reveal="fold" style="--i: 2">
+                <div class="lg:col-span-7" data-reveal style="--i: 2">
                     <script type="application/json" id="landing-scenarios">@json($workbenchScenarios)</script>
                     <figure
                         id="sql-demo"
-                        data-tilt-card
-                        class="overflow-hidden rounded-lg border border-border bg-bg"
+                        class="relative overflow-hidden rounded-xl border border-border bg-bg"
                     >
+                        <div class="sql-scan-beam" aria-hidden="true"></div>
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-elevated px-3 py-2">
-                            <div class="flex flex-wrap items-center gap-1.5" role="tablist">
+                            <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="{{ __('landing.nav_features') }}">
                                 @foreach ([
                                     'sandbox' => __('landing.demo_tab_sandbox'),
                                     'grader' => __('landing.demo_tab_grader'),
                                     'case' => __('landing.demo_tab_case'),
                                 ] as $tabKey => $tabLabel)
                                     <button
+                                        id="demo-tab-{{ $tabKey }}"
                                         type="button"
                                         role="tab"
+                                        aria-controls="sql-demo-panel"
                                         aria-selected="{{ $loop->first ? 'true' : 'false' }}"
+                                        tabindex="{{ $loop->first ? '0' : '-1' }}"
                                         data-demo-tab="{{ $tabKey }}"
-                                        class="demo-tab-btn cursor-pointer rounded-md border border-transparent px-3 py-1 font-mono text-xs font-medium text-text-muted transition-colors hover:text-text {{ $loop->first ? 'is-active' : '' }}"
+                                        data-click-spark
+                                        class="demo-tab-btn h-9 cursor-pointer rounded-lg border border-transparent px-3 font-mono text-xs font-medium text-text-muted transition-colors hover:text-text {{ $loop->first ? 'is-active' : '' }}"
                                     >
                                         {{ $tabLabel }}
                                     </button>
@@ -345,42 +413,50 @@
                             </div>
 
                             <div class="flex items-center gap-2.5">
-                                <span data-demo-file class="hidden font-mono text-xs text-text-muted sm:inline">query.sql</span>
+                                <span data-demo-file class="hidden font-mono text-xs text-text-muted sm:inline" translate="no">query.sql</span>
                                 <button
                                     id="run-demo"
                                     type="button"
-                                    class="h-8 cursor-pointer rounded-md bg-primary px-4 text-xs font-semibold text-on-primary shadow-[0_2px_0_var(--color-primary-hover)] transition-[background-color,transform,box-shadow] duration-100 hover:bg-primary-hover active:translate-y-[2px] active:shadow-none"
+                                    data-click-spark
+                                    class="h-9 cursor-pointer rounded-lg bg-primary px-4 text-xs font-semibold text-on-primary shadow-[0_2px_0_var(--color-primary-hover)] transition-[background-color,transform,box-shadow] duration-100 hover:bg-primary-hover active:translate-y-[2px] active:shadow-none"
                                 >
                                     {{ __('landing.demo_run') }}
                                 </button>
                             </div>
                         </div>
 
-                        <div data-demo-code class="overflow-x-auto border-b border-border bg-bg px-4 py-4 font-mono text-xs leading-7 sm:text-sm">
-                            {!! $workbenchScenarios['sandbox']['codeHtml'] !!}
-                        </div>
-
-                        <div class="space-y-3 bg-surface/65 p-4">
-                            <p data-demo-meta class="text-xs text-text-muted">
-                                {!! $workbenchScenarios['sandbox']['metaHtml'] !!}
-                            </p>
-
-                            <div class="overflow-x-auto rounded-md border border-border bg-bg">
-                                <table class="w-full border-collapse text-left font-mono text-xs">
-                                    <thead data-demo-head class="border-b border-border bg-surface-elevated text-text-muted">
-                                        {!! $workbenchScenarios['sandbox']['headHtml'] !!}
-                                    </thead>
-                                    <tbody data-demo-body class="divide-y divide-border">
-                                        {!! $workbenchScenarios['sandbox']['bodyHtml'] !!}
-                                    </tbody>
-                                </table>
+                        <div
+                            id="sql-demo-panel"
+                            role="tabpanel"
+                            aria-labelledby="demo-tab-sandbox"
+                            aria-live="polite"
+                        >
+                            <div data-demo-code class="overflow-x-auto border-b border-border bg-bg px-4 py-4 font-mono text-xs leading-7 sm:text-sm">
+                                {!! $workbenchScenarios['sandbox']['codeHtml'] !!}
                             </div>
 
-                            <div class="demo-reveal flex items-center gap-2 text-sm font-semibold text-success" style="--i: 3">
-                                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                                    <path class="demo-check-path" d="M5 13l4 4L19 7" />
-                                </svg>
-                                <span data-demo-match>{{ $workbenchScenarios['sandbox']['match'] }}</span>
+                            <div class="space-y-3 bg-surface/65 p-4">
+                                <p data-demo-meta class="text-xs tabular-nums text-text-muted">
+                                    {!! $workbenchScenarios['sandbox']['metaHtml'] !!}
+                                </p>
+
+                                <div class="min-h-[116px] overflow-x-auto rounded-lg border border-border bg-bg">
+                                    <table class="w-full border-collapse text-left font-mono text-xs tabular-nums">
+                                        <thead data-demo-head class="border-b border-border bg-surface-elevated text-text-muted">
+                                            {!! $workbenchScenarios['sandbox']['headHtml'] !!}
+                                        </thead>
+                                        <tbody data-demo-body class="divide-y divide-border">
+                                            {!! $workbenchScenarios['sandbox']['bodyHtml'] !!}
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="demo-reveal flex items-center gap-2 text-sm font-semibold text-success" style="--i: 3">
+                                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                        <path class="demo-check-path" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    <span data-demo-match>{{ $workbenchScenarios['sandbox']['match'] }}</span>
+                                </div>
                             </div>
                         </div>
                     </figure>
@@ -388,182 +464,248 @@
             </div>
         </section>
 
-        {{-- 02: Scroll-Scrubbed Comparison Showcase --}}
+        {{-- 02: Scroll-Driven Practice vs Passive Loop SVG Stage --}}
         <section id="compare" data-scroll-band class="scroll-mt-20 border-t border-border/80 py-20 lg:py-28">
-            <div class="flex flex-wrap items-baseline gap-4">
-                <span data-reveal="mask" data-scramble="02" class="font-mono text-sm font-semibold text-primary">02</span>
-                <h2 data-reveal="mask" style="--i: 1" class="max-w-[24ch] font-heading text-2xl font-semibold leading-tight tracking-tight text-balance sm:text-3xl">
-                    {{ __('landing.compare_title') }}
-                </h2>
+            <h2 class="sr-only">{{ __('landing.compare_title') }}</h2>
+            <div data-reveal class="mb-8 flex flex-col gap-2.5 sm:mb-10">
+                <span class="inline-flex w-fit items-center gap-2 rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs font-semibold text-text">
+                    <span class="h-1.5 w-1.5 rounded-[2px] bg-secondary" aria-hidden="true"></span>
+                    {{ __('landing.compare_tag') }}
+                </span>
+                <p class="max-w-[60ch] text-base font-medium leading-relaxed text-pretty text-text sm:text-lg">
+                    {{ __('landing.compare_brief') }}
+                </p>
             </div>
 
-            <div class="relative mt-12">
-                <svg aria-hidden="true" class="pointer-events-none absolute left-4 top-8 hidden h-[calc(100%-2rem)] w-4 md:left-[calc(50%-8px)] md:block" preserveAspectRatio="none" viewBox="0 0 16 400">
-                    <path data-draw-path data-draw-start="0.12" data-draw-end="0.78" d="M8 0 V400" stroke="var(--color-border)" stroke-width="2" fill="none" />
-                </svg>
+            @php
+                $loadInlinePracticeSvg = static function (string $path, string $slot): ?string {
+                    if (! file_exists($path)) {
+                        return null;
+                    }
+                    $raw = file_get_contents($path);
+                    if ($raw === false) {
+                        return null;
+                    }
+                    $clean = preg_replace('/<metadata\b[^>]*>.*?<\/metadata>/s', '', $raw) ?? $raw;
+                    return str_replace('kk-dd-', "kk-{$slot}-", $clean);
+                };
 
-                <div class="mb-4 hidden grid-cols-12 gap-6 px-1 text-xs font-semibold text-text-muted md:grid">
-                    <span class="col-span-5">{{ __('landing.cmp_col_alone') }}</span>
-                    <span class="col-span-2 text-center font-mono">{{ __('landing.cmp_col_aspect') }}</span>
-                    <span class="col-span-5 text-text">{{ __('landing.cmp_col_kk') }}</span>
-                </div>
+                $svgDarkWide = $loadInlinePracticeSvg(public_path('images/landing/kyuelkuest-practice-flow.svg'), 'dw');
+                $svgLightWide = $loadInlinePracticeSvg(public_path('images/landing/kyuelkuest-practice-flow-light.svg'), 'lw');
+                $svgDarkTall = $loadInlinePracticeSvg(public_path('images/landing/kyuelkuest-practice-flow-dark-mobile.svg'), 'dt');
+                $svgLightTall = $loadInlinePracticeSvg(public_path('images/landing/kyuelkuest-practice-flow-light-mobile.svg'), 'lt');
 
-                <div class="space-y-4">
-                    @foreach ([1, 2, 3, 4] as $row)
-                        <div class="grid items-stretch gap-3 md:grid-cols-12 md:gap-6">
-                            <div
-                                data-reveal="slide-left"
-                                style="--i: {{ $row }}"
-                                class="rounded-lg border border-border bg-surface/70 p-5 md:col-span-5"
-                            >
-                                <p class="font-mono text-xs text-text-muted md:hidden">{{ __('landing.cmp_col_alone') }}</p>
-                                <p class="mt-1 text-sm leading-6 text-text-muted md:mt-0">
-                                    {{ __("landing.cmp_{$row}_b") }}
-                                </p>
+                $hasAnyPracticeSvg = (bool) ($svgDarkWide || $svgLightWide || $svgDarkTall || $svgLightTall);
+                $hasBothThemes = (bool) ($svgDarkWide && $svgLightWide);
+                $hasMobilePracticeSvgs = (bool) ($svgDarkTall || $svgLightTall);
+            @endphp
+
+            <div
+                data-scroll-svg-stage
+                data-reveal
+                class="relative"
+            >
+                @if ($hasAnyPracticeSvg)
+                    @if ($hasBothThemes)
+                        <div class="practice-svg-slot is-light is-wide {{ $hasMobilePracticeSvgs ? 'has-mobile' : '' }}">
+                            {!! $svgLightWide !!}
+                        </div>
+                        <div class="practice-svg-slot is-dark is-wide {{ $hasMobilePracticeSvgs ? 'has-mobile' : '' }}">
+                            {!! $svgDarkWide !!}
+                        </div>
+                        @if ($hasMobilePracticeSvgs)
+                            <div class="practice-svg-slot is-light is-tall has-mobile">
+                                {!! $svgLightTall ?? $svgDarkTall ?? $svgLightWide !!}
                             </div>
-
-                            <div class="hidden items-center justify-center md:col-span-2 md:flex">
-                                <span
-                                    data-reveal="mask"
-                                    style="--i: {{ $row }}"
-                                    class="relative z-10 rounded-md border border-border bg-bg px-3 py-1 font-mono text-xs font-semibold text-text"
-                                >
-                                    {{ __("landing.cmp_{$row}_a") }}
-                                </span>
+                            <div class="practice-svg-slot is-dark is-tall has-mobile">
+                                {!! $svgDarkTall ?? $svgLightTall ?? $svgDarkWide !!}
                             </div>
+                        @endif
+                    @else
+                        <div class="practice-svg-slot is-wide {{ $hasMobilePracticeSvgs ? 'has-mobile' : '' }}">
+                            {!! $svgDarkWide ?? $svgLightWide ?? $svgDarkTall ?? $svgLightTall !!}
+                        </div>
+                        @if ($hasMobilePracticeSvgs)
+                            <div class="practice-svg-slot is-tall has-mobile">
+                                {!! $svgDarkTall ?? $svgLightTall !!}
+                            </div>
+                        @endif
+                    @endif
+                @else
+                    <div class="relative aspect-[480/520] w-full bg-surface/40 p-6 sm:p-8 md:aspect-[1120/420]">
+                        <svg
+                            viewBox="0 0 1120 420"
+                            class="h-full w-full"
+                            fill="none"
+                            aria-hidden="true"
+                            preserveAspectRatio="xMidYMid meet"
+                        >
+                            {{-- Passive circular loop (stagnation contrast) --}}
+                            <g data-scroll-shift-x="-18" opacity="0.55">
+                                <circle cx="164" cy="96" r="40" stroke="var(--color-border)" stroke-width="2" stroke-dasharray="6 6" />
+                                <path d="M 204 96 H 380" stroke="var(--color-border)" stroke-width="1.5" stroke-dasharray="4 6" />
+                                <text x="164" y="100" text-anchor="middle" fill="var(--color-text-muted)" font-family="JetBrains Mono, monospace" font-size="11">45m setup</text>
+                            </g>
 
-                            <div
-                                data-reveal="slide-right"
-                                data-tilt-card
-                                style="--i: {{ $row }}"
-                                class="flex flex-col justify-between gap-3 rounded-lg border border-border bg-bg p-5 md:col-span-5"
-                            >
-                                <div>
-                                    <div class="flex items-center justify-between gap-2 md:hidden">
-                                        <span class="font-mono text-xs font-semibold text-text">{{ __("landing.cmp_{$row}_a") }}</span>
-                                        <span class="text-xs font-semibold text-primary">{{ __('landing.cmp_col_kk') }}</span>
-                                    </div>
-                                    <p class="mt-1.5 text-sm font-medium leading-6 text-text md:mt-0">
-                                        {{ __("landing.cmp_{$row}_c") }}
-                                    </p>
-                                </div>
+                            {{-- Scroll-scrubbed live SQL execution trajectory --}}
+                            <path
+                                d="M 88 248 C 280 248, 360 200, 540 166 C 720 132, 830 88, 1032 68"
+                                stroke="var(--color-border)"
+                                stroke-width="2"
+                                stroke-dasharray="4 6"
+                            />
+                            <path
+                                data-draw-path
+                                data-draw-start="0.14"
+                                data-draw-end="0.78"
+                                d="M 88 248 C 280 248, 360 200, 540 166 C 720 132, 830 88, 1032 68"
+                                stroke="var(--color-primary)"
+                                stroke-width="3"
+                                stroke-linecap="round"
+                            />
 
-                                <div class="flex items-center justify-between gap-3 border-t border-border pt-2.5 font-mono text-xs">
-                                    <span class="text-secondary">{{ __("landing.cmp_{$row}_artifact") }}</span>
-                                    @if ($row === 4)
-                                        <span class="inline-flex items-center gap-1" aria-hidden="true">
-                                            @for ($d = 0; $d < 7; $d++)
-                                                <span class="h-2.5 w-2.5 rounded-[2px] {{ $d < 5 ? 'bg-success' : 'bg-surface-elevated border border-border' }}"></span>
-                                            @endfor
-                                        </span>
-                                    @else
-                                        <span class="h-2 w-2 rounded-[2px] bg-success" aria-hidden="true"></span>
-                                    @endif
-                                </div>
+                            {{-- Orbit anchor rings driven by scroll --}}
+                            <circle cx="88" cy="248" r="7" fill="var(--color-bg)" stroke="var(--color-primary)" stroke-width="2.5" />
+                            <circle cx="386" cy="196" r="7" fill="var(--color-bg)" stroke="var(--color-secondary)" stroke-width="2.5" />
+                            <circle cx="708" cy="134" r="7" fill="var(--color-bg)" stroke="var(--color-success)" stroke-width="2.5" />
+                            <circle cx="1032" cy="68" r="8" fill="var(--color-primary)" />
+                        </svg>
+
+                        {{-- Scroll-activated milestone tags (not table-shaped) --}}
+                        <div class="pointer-events-none absolute inset-x-6 bottom-6 grid grid-cols-2 gap-3 sm:inset-x-8 sm:bottom-8 md:grid-cols-4">
+                            <div data-scroll-milestone="0.20" class="rounded-lg border border-border bg-bg/95 px-3.5 py-2.5 font-mono text-xs">
+                                <span class="block text-primary">01 · 1.8 s</span>
+                                <span class="mt-0.5 block text-text">{{ __('landing.cmp_1_a') }}</span>
+                            </div>
+                            <div data-scroll-milestone="0.38" class="rounded-lg border border-border bg-bg/95 px-3.5 py-2.5 font-mono text-xs">
+                                <span class="block text-secondary">02 · Hint</span>
+                                <span class="mt-0.5 block text-text">{{ __('landing.cmp_2_a') }}</span>
+                            </div>
+                            <div data-scroll-milestone="0.56" class="rounded-lg border border-border bg-bg/95 px-3.5 py-2.5 font-mono text-xs">
+                                <span class="block text-success">03 · Diff</span>
+                                <span class="mt-0.5 block text-text">{{ __('landing.cmp_3_a') }}</span>
+                            </div>
+                            <div data-scroll-milestone="0.72" class="rounded-lg border border-border bg-bg/95 px-3.5 py-2.5 font-mono text-xs">
+                                <span class="block text-xp">04 · +150 XP</span>
+                                <span class="mt-0.5 block text-text">{{ __('landing.cmp_4_a') }}</span>
                             </div>
                         </div>
-                    @endforeach
-                </div>
+
+                        <div class="pointer-events-none absolute right-4 top-4 rounded-md border border-border bg-bg/90 px-2.5 py-1 font-mono text-xs text-text-muted" translate="no">
+                            SVG slot: public/images/landing/kyuelkuest-practice-flow*.svg
+                        </div>
+                    </div>
+                @endif
             </div>
         </section>
 
         {{-- 03: Interactive Curriculum Explorer (Master-Detail Level Inspector) --}}
         <section id="path" data-scroll-band class="scroll-mt-20 border-t border-border/80 py-20 lg:py-28">
-            <div class="flex flex-wrap items-end justify-between gap-6">
-                <div class="space-y-3">
-                    <div class="flex items-baseline gap-4">
-                        <span data-reveal="mask" data-scramble="03" class="font-mono text-sm font-semibold text-primary">03</span>
-                        <h2 data-reveal="mask" style="--i: 1" class="max-w-[24ch] font-heading text-2xl font-semibold leading-tight tracking-tight text-balance sm:text-3xl">
-                            {{ __('landing.path_title') }}
-                        </h2>
-                    </div>
-                    <p data-reveal="mask" style="--i: 2" class="max-w-[54ch] text-sm leading-6 text-text-muted sm:text-base">
-                        {{ __('landing.path_subtitle') }}
-                    </p>
-                </div>
-
-                <a
-                    data-reveal="mask"
-                    style="--i: 2"
-                    href="{{ auth()->check() ? route('roadmap') : route('register') }}"
-                    class="{{ $buttonSecondary }}"
-                >
-                    {{ __('landing.path_cta') }}
-                </a>
+            <h2 class="sr-only">{{ __('landing.path_title') }}</h2>
+            <div data-reveal class="mb-8 flex flex-col gap-2.5 sm:mb-10">
+                <span class="inline-flex w-fit items-center gap-2 rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs font-semibold text-text">
+                    <span class="h-1.5 w-1.5 rounded-[2px] bg-success" aria-hidden="true"></span>
+                    {{ __('nav.journey') }}
+                </span>
+                <p class="max-w-[60ch] text-base font-medium leading-relaxed text-pretty text-text sm:text-lg">
+                    {{ __('landing.path_brief') }}
+                </p>
             </div>
 
             <script type="application/json" id="landing-levels">@json($levelDetails)</script>
 
-            <div class="mt-12 grid items-start gap-6 lg:grid-cols-12 lg:gap-8">
-                {{-- Left: 5-Level Selector List with vertical SVG scroll trace --}}
-                <div class="relative space-y-2.5 lg:col-span-5" role="tablist" aria-label="{{ __('landing.path_title') }}">
-                    <svg aria-hidden="true" class="pointer-events-none absolute left-5 top-6 hidden h-[calc(100%-3rem)] w-3 sm:block" preserveAspectRatio="none" viewBox="0 0 12 400">
-                        <path data-draw-path data-draw-start="0.14" data-draw-end="0.72" d="M6 0 V400" stroke="var(--color-border)" stroke-width="1.5" fill="none" />
-                    </svg>
+            <div class="grid items-start gap-6 lg:grid-cols-12 lg:gap-8">
+                {{-- Left: 5-Level Selector List --}}
+                <div class="space-y-4 lg:col-span-5">
+                    <div
+                        class="space-y-2.5"
+                        role="tablist"
+                        aria-orientation="vertical"
+                        aria-label="{{ __('landing.path_title') }}"
+                        data-path-tablist
+                    >
+                        @foreach ($levelDetails as $idx => $lvl)
+                            <button
+                                id="level-tab-{{ $idx }}"
+                                type="button"
+                                role="tab"
+                                aria-controls="level-panel"
+                                aria-selected="{{ $idx === 0 ? 'true' : 'false' }}"
+                                tabindex="{{ $idx === 0 ? '0' : '-1' }}"
+                                data-level-trigger="{{ $idx }}"
+                                data-click-spark
+                                data-reveal
+                                style="--i: {{ $idx + 1 }}"
+                                class="level-tab-btn relative flex w-full cursor-pointer items-center justify-between gap-4 rounded-xl border border-border bg-bg p-4 text-left transition-colors duration-150 {{ $idx === 0 ? 'is-active' : '' }}"
+                            >
+                                <div class="flex min-w-0 items-center gap-3.5">
+                                    <span class="shrink-0 font-mono text-xs font-semibold tabular-nums text-primary">{{ $lvl['order'] }}</span>
+                                    <span class="truncate text-sm font-semibold text-text sm:text-base">{{ $lvl['title'] }}</span>
+                                </div>
+                                <span class="shrink-0 text-xs font-semibold {{ $lvl['isPublished'] ? 'text-success' : 'text-text-muted' }}">
+                                    {{ $lvl['statusLabel'] }}
+                                </span>
+                            </button>
+                        @endforeach
+                    </div>
 
-                    @foreach ($levelDetails as $idx => $lvl)
-                        <button
-                            type="button"
-                            role="tab"
-                            aria-selected="{{ $idx === 0 ? 'true' : 'false' }}"
-                            data-level-trigger="{{ $idx }}"
-                            data-reveal="slide-left"
-                            style="--i: {{ $idx + 1 }}"
-                            class="level-tab-btn relative z-10 flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg border border-border bg-bg p-4 text-left transition-colors hover:border-text-muted {{ $idx === 0 ? 'is-active' : '' }}"
+                    <div data-reveal style="--i: 6" class="flex items-center justify-between gap-4 pt-1">
+                        <a
+                            href="{{ auth()->check() ? route('roadmap') : route('register') }}"
+                            data-click-spark
+                            class="{{ $buttonSecondary }} w-full sm:w-auto"
                         >
-                            <div class="flex items-center gap-3.5 min-w-0">
-                                <span class="font-mono text-xs font-semibold text-primary shrink-0">{{ $lvl['order'] }}</span>
-                                <span class="truncate text-sm font-bold text-text sm:text-base">{{ $lvl['title'] }}</span>
-                            </div>
-                            <span class="shrink-0 text-xs font-semibold {{ $lvl['isPublished'] ? 'text-success' : 'text-text-muted' }}">
-                                {{ $lvl['statusLabel'] }}
-                            </span>
-                        </button>
-                    @endforeach
+                            {{ __('landing.path_cta') }}
+                        </a>
+                    </div>
                 </div>
 
                 {{-- Right: Interactive Level Dossier + Live SQL Sample --}}
-                <div class="lg:col-span-7" data-reveal="fold" style="--i: 2">
+                <div class="lg:col-span-7" data-reveal style="--i: 2">
                     <div
                         id="level-panel"
-                        data-tilt-card
-                        class="flex flex-col justify-between gap-6 rounded-lg border border-border bg-bg p-6 sm:p-8"
+                        role="tabpanel"
+                        tabindex="0"
+                        aria-labelledby="level-tab-0"
+                        class="flex flex-col justify-between gap-6 rounded-xl border border-border bg-bg p-6 sm:p-8"
                     >
-                        <div class="space-y-4">
-                            <div class="flex items-center justify-between gap-3">
-                                <span data-level-order class="font-mono text-xs font-semibold text-text-muted">
-                                    {{ $levelDetails[0]['order'] ?? '01' }} / 05
-                                </span>
-                                <span data-level-status class="text-xs font-semibold {{ ($levelDetails[0]['isPublished'] ?? true) ? 'text-success' : 'text-text-muted' }}">
-                                    {{ $levelDetails[0]['statusLabel'] ?? '' }}
-                                </span>
-                            </div>
+                        <div id="level-panel-body" class="space-y-6">
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between gap-3">
+                                    <span data-level-order class="font-mono text-xs font-semibold tabular-nums text-text-muted">
+                                        {{ $levelDetails[0]['order'] ?? '01' }} / {{ str_pad((string) count($levelDetails), 2, '0', STR_PAD_LEFT) }}
+                                    </span>
+                                    <span data-level-status class="text-xs font-semibold {{ ($levelDetails[0]['isPublished'] ?? true) ? 'text-success' : 'text-text-muted' }}">
+                                        {{ $levelDetails[0]['statusLabel'] ?? '' }}
+                                    </span>
+                                </div>
 
-                            <h3 data-level-title class="font-heading text-xl font-semibold leading-snug text-text sm:text-2xl">
-                                {{ $levelDetails[0]['title'] ?? '' }}
-                            </h3>
+                                <h3 data-level-title class="text-xl font-semibold leading-snug text-text sm:text-2xl">
+                                    {{ $levelDetails[0]['title'] ?? '' }}
+                                </h3>
 
-                            <p data-level-desc class="max-w-[52ch] text-sm leading-6 text-text-muted sm:text-base">
-                                {{ $levelDetails[0]['description'] ?? '' }}
-                            </p>
+                                <p data-level-desc class="max-w-[52ch] text-sm leading-6 text-text-muted sm:text-base">
+                                    {{ $levelDetails[0]['description'] ?? '' }}
+                                </p>
 
-                            <div class="space-y-2 pt-1">
-                                <span class="block font-mono text-xs text-text-muted">{{ __('landing.path_topics_label') }}</span>
-                                <div data-level-chips class="flex flex-wrap gap-2">
-                                    @foreach ($levelDetails[0]['chips'] ?? [] as $chip)
-                                        <code class="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs text-text">{{ $chip }}</code>
-                                    @endforeach
+                                <div class="space-y-2 pt-1">
+                                    <span class="block font-mono text-xs text-text-muted">{{ __('landing.path_topics_label') }}</span>
+                                    <div data-level-chips class="flex flex-wrap gap-2">
+                                        @foreach ($levelDetails[0]['chips'] ?? [] as $chip)
+                                            <code class="rounded-lg border border-border bg-surface px-2.5 py-1 font-mono text-xs text-text">{{ $chip }}</code>
+                                        @endforeach
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <div class="overflow-hidden rounded-md border border-border bg-surface">
-                            <div class="flex items-center justify-between border-b border-border bg-surface-elevated px-4 py-2 font-mono text-xs">
-                                <span class="text-text-muted">{{ __('landing.path_sample_label') }}</span>
-                                <span data-level-file class="font-semibold text-text">{{ $levelDetails[0]['file'] ?? 'level_01.sql' }}</span>
-                            </div>
-                            <div data-level-code class="overflow-x-auto bg-bg px-4 py-3.5 font-mono text-xs leading-6 sm:text-[13px]">
-                                {!! $levelDetails[0]['codeHtml'] ?? '' !!}
+                            <div class="overflow-hidden rounded-lg border border-border bg-surface">
+                                <div class="flex items-center justify-between border-b border-border bg-surface-elevated px-4 py-2 font-mono text-xs">
+                                    <span class="text-text-muted">{{ __('landing.path_sample_label') }}</span>
+                                    <span data-level-file class="font-semibold text-text" translate="no">{{ $levelDetails[0]['file'] ?? 'level_01.sql' }}</span>
+                                </div>
+                                <div data-level-code class="overflow-x-auto bg-bg px-4 py-3.5 font-mono text-xs leading-6 sm:text-[13px]">
+                                    {!! $levelDetails[0]['codeHtml'] ?? '' !!}
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -573,67 +715,62 @@
 
         {{-- 04: Launchpad (Lesson 1 + SQL Detective Case #1) --}}
         <section id="start" data-scroll-band class="scroll-mt-20 border-t border-border/80 py-20 lg:py-28">
-            <div class="flex flex-wrap items-baseline gap-4">
-                <span data-reveal="mask" data-scramble="04" class="font-mono text-sm font-semibold text-primary">04</span>
-                <h2 data-reveal="mask" style="--i: 1" class="max-w-[26ch] font-heading text-2xl font-semibold leading-tight tracking-tight text-balance sm:text-3xl">
-                    {{ __('landing.start_title') }}
-                </h2>
+            <h2 class="sr-only">{{ __('landing.start_title') }}</h2>
+            <div data-reveal class="mb-8 flex flex-col gap-2.5 sm:mb-10">
+                <span class="inline-flex w-fit items-center gap-2 rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs font-semibold text-text">
+                    <span class="h-1.5 w-1.5 rounded-[2px] bg-game" aria-hidden="true"></span>
+                    {{ __('landing.start_tag') }}
+                </span>
+                <p class="max-w-[60ch] text-base font-medium leading-relaxed text-pretty text-text sm:text-lg">
+                    {{ __('landing.start_brief') }}
+                </p>
             </div>
 
-            <div class="mt-10 grid gap-6 lg:grid-cols-12">
+            <div class="grid gap-6 lg:grid-cols-12">
                 <article
-                    data-reveal="slide-left"
-                    data-tilt-card
+                    data-reveal
                     style="--i: 1"
-                    class="flex flex-col justify-between gap-6 rounded-lg border border-border bg-bg p-6 sm:p-8 lg:col-span-6"
+                    class="flex flex-col justify-between gap-6 rounded-xl border border-border bg-bg p-6 sm:p-8 lg:col-span-6"
                 >
                     <div class="space-y-4">
                         <p class="font-mono text-xs font-semibold text-primary">{{ __('landing.card_lesson1_tag') }}</p>
-                        <h3 class="font-heading text-xl font-semibold leading-snug text-text">{{ __('landing.card_lesson1_title') }}</h3>
+                        <h3 class="text-xl font-semibold leading-snug text-text">{{ __('landing.card_lesson1_title') }}</h3>
                         <p class="text-sm leading-6 text-text-muted">{{ __('landing.card_lesson1_body') }}</p>
 
-                        <div class="rounded-md border border-border bg-surface px-4 py-3 font-mono text-xs leading-6">
+                        <div class="rounded-lg border border-border bg-surface px-4 py-3 font-mono text-xs leading-6">
                             <div><span class="font-bold text-primary">SELECT</span> * <span class="font-bold text-primary">FROM</span> customers</div>
                             <div><span class="font-bold text-primary">WHERE</span> country = <span class="text-success">'Indonesia'</span>;</div>
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-between gap-4 border-t border-border pt-5">
-                        <span class="font-mono text-xs text-text-muted">7 parts · auto-graded</span>
-                        <a href="{{ $lessonUrl }}" class="{{ $buttonPrimary }}">{{ __('landing.card_lesson1_cta') }}</a>
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
+                        <span class="font-mono text-xs tabular-nums text-text-muted">{{ __('landing.card_lesson1_meta') }}</span>
+                        <a href="{{ $lessonUrl }}" data-click-spark class="{{ $buttonPrimary }}">{{ __('landing.card_lesson1_cta') }}</a>
                     </div>
                 </article>
 
                 <article
-                    data-reveal="slide-right"
-                    data-tilt-card
+                    data-reveal
                     style="--i: 2"
-                    class="flex flex-col justify-between gap-6 rounded-lg border border-border bg-bg p-6 sm:p-8 lg:col-span-6"
+                    class="flex flex-col justify-between gap-6 rounded-xl border border-border bg-bg p-6 sm:p-8 lg:col-span-6"
                 >
                     <div class="space-y-4">
                         <p class="font-mono text-xs font-semibold text-game">{{ __('landing.card_case1_tag') }}</p>
-                        <h3 class="font-heading text-xl font-semibold leading-snug text-text">{{ __('landing.card_case1_title') }}</h3>
+                        <h3 class="text-xl font-semibold leading-snug text-text">{{ __('landing.card_case1_title') }}</h3>
                         <p class="text-sm leading-6 text-text-muted">{{ __('landing.card_case1_body') }}</p>
 
-                        <div class="rounded-md border border-border bg-surface p-3.5">
-                            <svg viewBox="0 0 420 58" class="h-auto w-full" fill="none" aria-hidden="true">
-                                <rect x="4" y="10" width="110" height="36" rx="6" fill="var(--color-bg)" stroke="var(--color-border)" stroke-width="1.25" />
-                                <text x="59" y="32" text-anchor="middle" fill="var(--color-text)" font-family="JetBrains Mono, monospace" font-size="11">{{ __('landing.case_clue_1') }}</text>
-
-                                <path data-draw-path data-draw-start="0.18" data-draw-end="0.62" d="M 114 28 H 154" stroke="var(--color-game)" stroke-width="2" />
-                                <rect x="154" y="10" width="112" height="36" rx="6" fill="var(--color-bg)" stroke="var(--color-border)" stroke-width="1.25" />
-                                <text x="210" y="32" text-anchor="middle" fill="var(--color-text)" font-family="JetBrains Mono, monospace" font-size="11">{{ __('landing.case_clue_2') }}</text>
-
-                                <path data-draw-path data-draw-start="0.34" data-draw-end="0.78" d="M 266 28 H 306" stroke="var(--color-game)" stroke-width="2" />
-                                <rect x="306" y="10" width="110" height="36" rx="6" fill="var(--color-bg)" stroke="var(--color-game)" stroke-width="1.25" />
-                                <text x="361" y="32" text-anchor="middle" fill="var(--color-game)" font-family="JetBrains Mono, monospace" font-size="11">{{ __('landing.case_clue_3') }}</text>
-                            </svg>
+                        <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-surface px-4 py-3.5 font-mono text-xs">
+                            <code class="rounded-md border border-border bg-bg px-2.5 py-1.5 text-text">{{ __('landing.case_clue_1') }}</code>
+                            <span class="text-game" aria-hidden="true">&rarr;</span>
+                            <code class="rounded-md border border-border bg-bg px-2.5 py-1.5 text-text">{{ __('landing.case_clue_2') }}</code>
+                            <span class="text-game" aria-hidden="true">&rarr;</span>
+                            <code class="rounded-md border border-game/60 bg-bg px-2.5 py-1.5 font-semibold text-game">{{ __('landing.case_clue_3') }}</code>
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-between gap-4 border-t border-border pt-5">
-                        <span class="font-mono text-xs font-semibold text-xp">+150 XP · 4 chapters</span>
-                        <a href="{{ $caseUrl }}" class="{{ $buttonSecondary }}">{{ __('landing.card_case1_cta') }}</a>
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
+                        <span class="font-mono text-xs font-semibold tabular-nums text-xp">{{ __('landing.card_case1_meta') }}</span>
+                        <a href="{{ $caseUrl }}" data-click-spark class="{{ $buttonSecondary }}">{{ __('landing.card_case1_cta') }}</a>
                     </div>
                 </article>
             </div>
@@ -641,57 +778,73 @@
     </main>
 
     {{-- Compact Architectural Footer --}}
-    <footer class="relative z-10 border-t border-border bg-surface/85">
+    <footer class="relative z-10 border-t border-border bg-surface">
         <div class="mx-auto w-full max-w-6xl px-6 py-10 lg:px-8">
             <div class="grid gap-8 md:grid-cols-12 md:items-start">
                 <div class="space-y-3 md:col-span-5">
-                    <x-brand-logo />
+                    <a href="{{ route('home') }}" aria-label="KyuelKuest" class="inline-flex">
+                        <x-brand-logo />
+                    </a>
                     <p class="max-w-[36ch] text-sm leading-6 text-text-muted">
                         {{ __('landing.footer_summary') }}
                     </p>
                     <div class="flex flex-wrap items-center gap-2 pt-1">
                         <form method="POST" action="{{ route('locale.switch', $nextLocale) }}" data-locale-form>
                             @csrf
-                            <button type="submit" class="h-8 cursor-pointer rounded-md border border-border bg-bg px-2.5 font-mono text-xs font-semibold text-text transition-colors hover:bg-surface-elevated">
+                            <button
+                                type="submit"
+                                translate="no"
+                                aria-label="{{ __('nav.switch_language', ['lang' => strtoupper($nextLocale)]) }}"
+                                class="h-9 cursor-pointer rounded-lg border border-border bg-bg px-3 font-mono text-xs font-semibold text-text transition-colors hover:bg-surface-elevated"
+                            >
                                 {{ strtoupper($activeLocale) }} &rarr; {{ strtoupper($nextLocale) }}
                             </button>
                         </form>
                         <button
                             type="button"
+                            data-theme-toggle
+                            aria-pressed="false"
                             aria-label="{{ __('nav.switch_theme') }}"
-                            onclick="const r=document.documentElement;const n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);localStorage.setItem('kyuelkuest-theme',n);"
-                            class="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-border bg-bg px-2.5 text-xs font-medium text-text transition-colors hover:bg-surface-elevated"
+                            class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-bg px-3 text-xs font-medium text-text transition-colors hover:bg-surface-elevated"
                         >
-                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                            <svg class="theme-icon-sun h-3.5 w-3.5 text-xp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                            <svg class="theme-icon-moon h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                             <span>{{ __('nav.switch_theme') }}</span>
                         </button>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-6 text-sm md:col-span-4">
-                    <ul class="space-y-2 text-text-muted">
-                        <li><a href="#features" class="transition-colors hover:text-primary">{{ __('landing.nav_features') }}</a></li>
-                        <li><a href="#compare" class="transition-colors hover:text-primary">{{ __('landing.nav_compare') }}</a></li>
-                        <li><a href="#path" class="transition-colors hover:text-primary">{{ __('nav.journey') }}</a></li>
-                    </ul>
-                    <ul class="space-y-2 text-text-muted">
-                        <li><a href="{{ $lessonUrl }}" class="transition-colors hover:text-primary">{{ __('landing.nav_try') }}</a></li>
-                        @auth
-                            <li><a href="{{ route('dashboard') }}" class="transition-colors hover:text-primary">{{ __('nav.dashboard') }}</a></li>
-                            <li><a href="{{ route('playground') }}" class="transition-colors hover:text-primary">{{ __('nav.playground') }}</a></li>
-                        @else
-                            <li><a href="{{ route('login') }}" class="transition-colors hover:text-primary">{{ __('nav.login') }}</a></li>
-                            <li><a href="{{ route('register') }}" class="transition-colors hover:text-primary">{{ __('landing.cta_primary') }}</a></li>
-                        @endauth
-                    </ul>
+                    <nav aria-label="{{ __('landing.footer_col_learn') }}" class="space-y-2.5">
+                        <p class="font-mono text-xs font-semibold text-text">{{ __('landing.footer_col_learn') }}</p>
+                        <ul class="space-y-2 text-text-muted">
+                            <li><a href="#features" class="transition-colors hover:text-primary">{{ __('landing.nav_features') }}</a></li>
+                            <li><a href="#compare" class="transition-colors hover:text-primary">{{ __('landing.nav_compare') }}</a></li>
+                            <li><a href="#path" class="transition-colors hover:text-primary">{{ __('nav.journey') }}</a></li>
+                        </ul>
+                    </nav>
+                    <nav aria-label="{{ __('landing.footer_col_workspace') }}" class="space-y-2.5">
+                        <p class="font-mono text-xs font-semibold text-text">{{ __('landing.footer_col_workspace') }}</p>
+                        <ul class="space-y-2 text-text-muted">
+                            <li><a href="{{ $lessonUrl }}" class="transition-colors hover:text-primary">{{ __('landing.nav_try') }}</a></li>
+                            @auth
+                                <li><a href="{{ route('dashboard') }}" class="transition-colors hover:text-primary">{{ __('nav.dashboard') }}</a></li>
+                                <li><a href="{{ route('playground') }}" class="transition-colors hover:text-primary">{{ __('nav.playground') }}</a></li>
+                            @else
+                                <li><a href="{{ route('login') }}" class="transition-colors hover:text-primary">{{ __('nav.login') }}</a></li>
+                                <li><a href="{{ route('register') }}" class="transition-colors hover:text-primary">{{ __('landing.cta_primary') }}</a></li>
+                            @endauth
+                        </ul>
+                    </nav>
                 </div>
 
                 <div class="flex flex-col items-start gap-3 md:col-span-3 md:items-end">
-                    <span class="font-mono text-xs text-text-muted">{{ __('landing.footer_engine_pg') }}</span>
+                    <span class="font-mono text-xs text-text-muted" translate="no">{{ __('landing.footer_engine_pg') }}</span>
                     <button
                         type="button"
                         data-back-to-top
-                        class="inline-flex cursor-pointer items-center gap-2 rounded-md border border-border bg-bg px-3 py-1.5 font-mono text-xs font-medium text-text transition-colors hover:border-text"
+                        data-click-spark
+                        class="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-border bg-bg px-3 font-mono text-xs font-medium text-text transition-colors hover:border-text"
                     >
                         <span>{{ __('landing.footer_back_top') }}</span>
                         <span aria-hidden="true">&uarr;</span>
