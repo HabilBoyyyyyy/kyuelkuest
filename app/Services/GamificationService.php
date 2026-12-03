@@ -225,41 +225,55 @@ class GamificationService
     /**
      * Return a 28-day activity calendar for the right companion rail.
      *
-     * @return array<int, array{date: string, day: int, active: bool, is_today: bool}>
+     * @return array<int, array{date: string, day: int, weekday: int, active: bool, is_today: bool, count: int, exercises: int, quizzes: int, games: int}>
      */
     public function getRecentActivityDates(User $user, int $days = 28): array
     {
         $start = Carbon::today()->subDays($days - 1);
+        $startAt = $start->copy()->startOfDay();
 
-        $exerciseDates = $user->exerciseCompletions()
-            ->where('completed_at', '>=', $start->copy()->startOfDay())
-            ->pluck('completed_at')
-            ->map(fn ($dt): string => Carbon::parse($dt)->toDateString())
-            ->all();
-
-        $lessonDates = $user->lessonProgress()
-            ->whereNotNull('quiz_passed_at')
-            ->where('quiz_passed_at', '>=', $start->copy()->startOfDay())
-            ->pluck('quiz_passed_at')
-            ->map(fn ($dt): string => Carbon::parse($dt)->toDateString())
-            ->all();
-
-        $activeSet = array_flip(array_unique(array_merge($exerciseDates, $lessonDates)));
-
-        if ($user->last_activity_date) {
-            $activeSet[Carbon::parse($user->last_activity_date)->toDateString()] = true;
+        $exerciseCounts = [];
+        foreach ($user->exerciseCompletions()->where('completed_at', '>=', $startAt)->pluck('completed_at') as $dt) {
+            $key = Carbon::parse($dt)->toDateString();
+            $exerciseCounts[$key] = ($exerciseCounts[$key] ?? 0) + 1;
         }
+
+        $quizCounts = [];
+        foreach ($user->lessonProgress()->whereNotNull('quiz_passed_at')->where('quiz_passed_at', '>=', $startAt)->pluck('quiz_passed_at') as $dt) {
+            $key = Carbon::parse($dt)->toDateString();
+            $quizCounts[$key] = ($quizCounts[$key] ?? 0) + 1;
+        }
+
+        $gameCounts = [];
+        foreach ($user->gameProgress()->whereNotNull('completed_at')->where('completed_at', '>=', $startAt)->pluck('completed_at') as $dt) {
+            $key = Carbon::parse($dt)->toDateString();
+            $gameCounts[$key] = ($gameCounts[$key] ?? 0) + 1;
+        }
+
+        $lastActivityKey = $user->last_activity_date
+            ? Carbon::parse($user->last_activity_date)->toDateString()
+            : null;
 
         $calendar = [];
         for ($i = 0; $i < $days; $i++) {
             $day = $start->copy()->addDays($i);
             $key = $day->toDateString();
+            $exCount = $exerciseCounts[$key] ?? 0;
+            $qzCount = $quizCounts[$key] ?? 0;
+            $gmCount = $gameCounts[$key] ?? 0;
+            $hasFallback = $lastActivityKey === $key;
+            $total = max($exCount + $qzCount + $gmCount, $hasFallback ? 1 : 0);
 
             $calendar[] = [
                 'date' => $key,
                 'day' => (int) $day->format('j'),
-                'active' => isset($activeSet[$key]),
+                'weekday' => (int) $day->format('N'),
+                'active' => $total > 0,
                 'is_today' => $day->isToday(),
+                'count' => $total,
+                'exercises' => $exCount,
+                'quizzes' => $qzCount,
+                'games' => $gmCount,
             ];
         }
 

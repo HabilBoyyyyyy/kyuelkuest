@@ -76,4 +76,27 @@ class GamificationServiceTest extends TestCase
         $this->assertSame(0, $replay['xp_awarded']);
         $this->assertSame(150, (int) $user->fresh()->xp_total);
     }
+
+    public function test_recent_activity_calendar_includes_games_exercises_and_counts(): void
+    {
+        $this->seed([BadgeSeeder::class, DatasetSeeder::class, CurriculumSeeder::class, DetectiveGameSeeder::class]);
+
+        $user = User::factory()->create();
+        $exercise = Exercise::query()->firstOrFail();
+        $case = GameCase::query()->where('slug', 'missing-campus-coffee-fund')->firstOrFail();
+        $service = app(GamificationService::class);
+
+        $service->recordExerciseCompletion($user, $exercise, 'SELECT * FROM books;', 1, 0);
+        $service->recordGameCompletion($user->fresh(), $case);
+
+        $calendar = $service->getRecentActivityDates($user->fresh());
+        $todayCell = collect($calendar)->firstWhere('is_today', true);
+
+        $this->assertCount(28, $calendar);
+        $this->assertNotNull($todayCell);
+        $this->assertTrue($todayCell['active']);
+        $this->assertSame(1, $todayCell['exercises']);
+        $this->assertSame(1, $todayCell['games']);
+        $this->assertSame(2, $todayCell['count']);
+    }
 }

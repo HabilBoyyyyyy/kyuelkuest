@@ -16,13 +16,17 @@ class DetectiveGameSeeder extends Seeder
     public function run(): void
     {
         $level2 = Level::query()->where('slug', 'basic-sql')->first();
-        $dataset = Dataset::query()->where('slug', 'coffee_fund_mystery')->firstOrFail();
+        $level3 = Level::query()->where('slug', 'intermediate-sql')->first();
 
-        $case = GameCase::query()->updateOrCreate(
+        $coffeeDataset = Dataset::query()->where('slug', 'coffee_fund_mystery')->firstOrFail();
+        $warehouseDataset = Dataset::query()->where('slug', 'warehouse_heist_mystery')->first();
+
+        // Case #01: Basic SQL (WHERE, comparison operators)
+        $case1 = GameCase::query()->updateOrCreate(
             ['slug' => 'missing-campus-coffee-fund'],
             [
                 'level_id' => $level2?->id,
-                'dataset_id' => $dataset->id,
+                'dataset_id' => $coffeeDataset->id,
                 'game_type' => GameType::Detective,
                 'title' => [
                     'en' => 'Case #01: The Missing Campus Coffee Fund',
@@ -38,7 +42,7 @@ class DetectiveGameSeeder extends Seeder
             ]
         );
 
-        $steps = [
+        $case1Steps = [
             [
                 'step_order' => 1,
                 'narrative' => [
@@ -113,11 +117,116 @@ class DetectiveGameSeeder extends Seeder
             ],
         ];
 
-        foreach ($steps as $step) {
+        foreach ($case1Steps as $step) {
             GameStep::query()->updateOrCreate(
-                ['game_case_id' => $case->id, 'step_order' => $step['step_order']],
+                ['game_case_id' => $case1->id, 'step_order' => $step['step_order']],
                 $step
             );
+        }
+
+        // Case #02: Intermediate SQL (INNER JOIN, GROUP BY, HAVING)
+        if ($warehouseDataset) {
+            $case2 = GameCase::query()->updateOrCreate(
+                ['slug' => 'midnight-warehouse-heist'],
+                [
+                    'level_id' => $level3?->id,
+                    'dataset_id' => $warehouseDataset->id,
+                    'game_type' => GameType::Detective,
+                    'title' => [
+                        'en' => 'Case #02: The Midnight Warehouse Heist',
+                        'id' => 'Kasus #02: Pencurian Gudang Tengah Malam',
+                    ],
+                    'story_intro' => [
+                        'en' => 'Over 200 high-value hardware units vanished from Vault B after 22:00 on November 25! Combine `employees`, `badge_swipes`, and `shipments` using `JOIN`, `GROUP BY`, and `HAVING` to expose the inside accomplice.',
+                        'id' => 'Lebih dari 200 unit perangkat keras hilang dari Vault B setelah pukul 22:00 pada 25 November! Gabungkan `employees`, `badge_swipes`, dan `shipments` memakai `JOIN`, `GROUP BY`, dan `HAVING` untuk membongkar pelaku dalam.',
+                    ],
+                    'time_limit_seconds' => null,
+                    'xp_reward' => 200,
+                    'is_published' => true,
+                ]
+            );
+
+            $case2Steps = [
+                [
+                    'step_order' => 1,
+                    'narrative' => [
+                        'en' => 'Start by joining `badge_swipes` with `employees` to see who swiped into `Vault B` after `2026-11-25 22:00:00`.',
+                        'id' => 'Mulai dengan menggabungkan `badge_swipes` dan `employees` untuk melihat siapa yang masuk ke `Vault B` setelah `2026-11-25 22:00:00`.',
+                    ],
+                    'prompt' => [
+                        'en' => "Join `employees` (`e`) and `badge_swipes` (`b`) to select `e.name`, `e.department`, and `b.swiped_at` where `b.zone = 'Vault B'` and `b.swiped_at > '2026-11-25 22:00:00'`.",
+                        'id' => "Gabungkan `employees` (`e`) dan `badge_swipes` (`b`) untuk memilih `e.name`, `e.department`, dan `b.swiped_at` dengan `b.zone = 'Vault B'` dan `b.swiped_at > '2026-11-25 22:00:00'`.",
+                    ],
+                    'reference_solution_sql' => "SELECT e.name, e.department, b.swiped_at FROM employees e INNER JOIN badge_swipes b ON b.employee_id = e.id WHERE b.zone = 'Vault B' AND b.swiped_at > '2026-11-25 22:00:00';",
+                    'order_sensitive' => false,
+                    'expected_answer_text' => null,
+                    'hints_json' => [
+                        'en' => ['Join on `b.employee_id = e.id`.', "Filter `b.zone = 'Vault B' AND b.swiped_at > '2026-11-25 22:00:00'`."],
+                        'id' => ['Gabungkan dengan `b.employee_id = e.id`.', "Saring `b.zone = 'Vault B' AND b.swiped_at > '2026-11-25 22:00:00'`."],
+                    ],
+                ],
+                [
+                    'step_order' => 2,
+                    'narrative' => [
+                        'en' => 'Two employees entered Vault B late at night. Count late-night swipes per employee across all zones to spot abnormal activity.',
+                        'id' => 'Dua karyawan masuk ke Vault B larut malam. Hitung jumlah swipe malam hari per karyawan di semua zona untuk melihat aktivitas janggal.',
+                    ],
+                    'prompt' => [
+                        'en' => "Select `e.name` and `COUNT(*) AS swipe_count` by joining `employees` and `badge_swipes` for swipes after `'2026-11-25 22:00:00'`, grouped by `e.name`, keeping only employees with `COUNT(*) >= 2`.",
+                        'id' => "Pilih `e.name` dan `COUNT(*) AS swipe_count` dengan menggabungkan `employees` dan `badge_swipes` untuk swipe setelah `'2026-11-25 22:00:00'`, kelompokkan per `e.name`, dan saring hanya yang `COUNT(*) >= 2`.",
+                    ],
+                    'reference_solution_sql' => "SELECT e.name, COUNT(*) AS swipe_count FROM employees e INNER JOIN badge_swipes b ON b.employee_id = e.id WHERE b.swiped_at > '2026-11-25 22:00:00' GROUP BY e.name HAVING COUNT(*) >= 2;",
+                    'order_sensitive' => false,
+                    'expected_answer_text' => null,
+                    'hints_json' => [
+                        'en' => ['Use `WHERE b.swiped_at > ...` before `GROUP BY e.name`.', 'Use `HAVING COUNT(*) >= 2` after `GROUP BY`.'],
+                        'id' => ['Gunakan `WHERE b.swiped_at > ...` sebelum `GROUP BY e.name`.', 'Gunakan `HAVING COUNT(*) >= 2` setelah `GROUP BY`.'],
+                    ],
+                ],
+                [
+                    'step_order' => 3,
+                    'narrative' => [
+                        'en' => 'One person swiped 3 times between Vault B and the Loading Bay! Now check `shipments` to see total `item_count` approved by each employee to `Unlisted Port`.',
+                        'id' => 'Satu orang melakukan swipe 3 kali antara Vault B dan Loading Bay! Sekarang cek `shipments` untuk melihat total `item_count` yang disetujui ke `Unlisted Port`.',
+                    ],
+                    'prompt' => [
+                        'en' => "Join `employees` (`e`) and `shipments` (`s`) on `s.approved_by = e.id` where `s.destination = 'Unlisted Port'`, selecting `e.name` and `SUM(s.item_count) AS total_items` grouped by `e.name`.",
+                        'id' => "Gabungkan `employees` (`e`) dan `shipments` (`s`) pada `s.approved_by = e.id` untuk `s.destination = 'Unlisted Port'`, pilih `e.name` dan `SUM(s.item_count) AS total_items` dikelompokkan per `e.name`.",
+                    ],
+                    'reference_solution_sql' => "SELECT e.name, SUM(s.item_count) AS total_items FROM employees e INNER JOIN shipments s ON s.approved_by = e.id WHERE s.destination = 'Unlisted Port' GROUP BY e.name;",
+                    'order_sensitive' => false,
+                    'expected_answer_text' => null,
+                    'hints_json' => [
+                        'en' => ['Join `shipments s` on `s.approved_by = e.id`.', "Filter `s.destination = 'Unlisted Port'` and sum `s.item_count`."],
+                        'id' => ['Gabungkan `shipments s` dengan `s.approved_by = e.id`.', "Saring `s.destination = 'Unlisted Port'` lalu jumlahkan `s.item_count`."],
+                    ],
+                ],
+                [
+                    'step_order' => 4,
+                    'narrative' => [
+                        'en' => 'Verify the culprit’s department and clearance level, then submit their full name to close the investigation.',
+                        'id' => 'Verifikasi departemen dan level akses pelaku, lalu kirimkan nama lengkapnya untuk menutup penyelidikan.',
+                    ],
+                    'prompt' => [
+                        'en' => "Select `name`, `department`, and `clearance_level` from `employees` where `id = 5`, and enter the culprit's full name below.",
+                        'id' => 'Pilih `name`, `department`, dan `clearance_level` dari `employees` dengan `id = 5`, lalu masukkan nama lengkap pelaku di bawah.',
+                    ],
+                    'reference_solution_sql' => 'SELECT name, department, clearance_level FROM employees WHERE id = 5;',
+                    'order_sensitive' => false,
+                    'expected_answer_text' => 'Bramantyo Adi',
+                    'hints_json' => [
+                        'en' => ['Run `SELECT name, department, clearance_level FROM employees WHERE id = 5;`.'],
+                        'id' => ['Jalankan `SELECT name, department, clearance_level FROM employees WHERE id = 5;`.'],
+                    ],
+                ],
+            ];
+
+            foreach ($case2Steps as $step) {
+                GameStep::query()->updateOrCreate(
+                    ['game_case_id' => $case2->id, 'step_order' => $step['step_order']],
+                    $step
+                );
+            }
         }
     }
 }

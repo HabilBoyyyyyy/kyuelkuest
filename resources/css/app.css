@@ -620,6 +620,7 @@ html {
 .app-shell input:focus-visible,
 .app-shell select:focus-visible,
 .app-shell textarea:focus-visible,
+.app-shell summary:focus-visible,
 .app-shell [tabindex]:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
@@ -804,18 +805,26 @@ html.theme-switching *::after {
     animation: celebrate-pulse 1.2s ease-out 2;
 }
 
-/* Journey node — cleaner circular design */
+/* Journey node — calm responsive circle aligned to fixed winding track */
 .journey-circle {
-    width: 56px;
-    height: 56px;
+    width: 40px;
+    height: 40px;
     border-radius: 9999px;
     display: flex;
     align-items: center;
     justify-content: center;
     transition:
         transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1),
-        box-shadow 0.15s ease;
+        box-shadow 0.15s ease,
+        border-color 0.15s ease;
     position: relative;
+}
+
+@media (min-width: 40rem) {
+    .journey-circle {
+        width: 52px;
+        height: 52px;
+    }
 }
 
 .journey-circle::after {
@@ -840,6 +849,104 @@ a:focus-visible .journey-circle {
     animation: active-ring-pulse 2.2s ease-in-out infinite;
 }
 
+/* Blueprint drafted map stage for Winding Path */
+.roadmap-map-stage {
+    background-color: var(--color-surface);
+    background-image: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--color-border) 82%, transparent) 1.25px,
+        transparent 1.25px
+    );
+    background-size: 20px 20px;
+}
+
+/* Pure 3D Hexagon Winding Node & Pop-up */
+.journey-hex {
+    transition:
+        transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
+        filter 0.16s ease;
+}
+
+.journey-hex-link:hover .journey-hex,
+.journey-hex-link:focus-visible .journey-hex {
+    transform: translateY(-3px) scale(1.04);
+}
+
+.journey-hex-link:active .journey-hex {
+    transform: translateY(2px) scale(0.98);
+}
+
+.journey-hex-halo {
+    opacity: 0.72;
+    transition: opacity 0.16s ease;
+}
+
+.journey-hex-link:hover .journey-hex-halo,
+.journey-hex-link:focus-visible .journey-hex-halo {
+    opacity: 1;
+}
+
+.journey-popup {
+    animation: hex-pop-in 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes hex-pop-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Native <progress> styling (Modern Web Guidance) */
+progress.kk-progress {
+    appearance: none;
+    border: 0 solid;
+    height: 0.625rem;
+    border-radius: 9999px;
+    overflow: clip;
+    background-color: var(--color-surface-elevated);
+    box-shadow: inset 0 1px 2px color-mix(in srgb, #000000 14%, transparent);
+    --progress-fill: var(--color-primary);
+}
+
+progress.kk-progress::-webkit-progress-bar {
+    background: transparent;
+}
+
+progress.kk-progress::-webkit-progress-value {
+    background-color: var(--progress-fill);
+    border-radius: 9999px;
+    transition: inline-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+progress.kk-progress::-moz-progress-bar {
+    background-color: var(--progress-fill);
+    border-radius: 9999px;
+    transition: inline-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Horizontal scrollable level filter strip */
+.roadmap-level-strip {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+}
+
+.roadmap-level-strip::-webkit-scrollbar {
+    display: none;
+}
+
+.roadmap-level-strip > * {
+    flex: none;
+    scroll-snap-align: start;
+}
+
 @keyframes active-ring-pulse {
     0%,
     100% {
@@ -849,6 +956,52 @@ a:focus-visible .journey-circle {
     50% {
         opacity: 0.15;
         transform: scale(1.06);
+    }
+}
+
+/* Accessible native details level drawer */
+.level-drawer > summary {
+    list-style: none;
+}
+
+.level-drawer > summary::-webkit-details-marker {
+    display: none;
+}
+
+.level-drawer .drawer-chevron {
+    transition: rotate 0.2s ease;
+}
+
+.level-drawer[open] .drawer-chevron {
+    rotate: 90deg;
+}
+
+.level-drawer::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+}
+
+.level-drawer:not([open])::details-content {
+    block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .level-drawer::details-content {
+        transition:
+            block-size 0.26s ease,
+            content-visibility 0.26s ease allow-discrete;
+    }
+}
+
+@keyframes page-rise {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
     }
 }
 
@@ -865,6 +1018,10 @@ a:focus-visible .journey-circle {
         animation: none;
     }
 
+    .level-drawer .drawer-chevron {
+        transition: none;
+    }
+
     .skeleton {
         animation: none;
     }
@@ -876,5 +1033,10 @@ a:focus-visible .journey-circle {
     .journey-circle[data-state="active"]::after {
         animation: none;
         opacity: 0.35;
+    }
+
+    .journey-hex-halo,
+    .journey-popup {
+        animation: none;
     }
 }

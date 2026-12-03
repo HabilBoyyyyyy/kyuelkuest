@@ -59,7 +59,7 @@ class CurriculumService
     }
 
     /**
-     * Build the full 5-level roadmap tree with user progress states.
+     * Build the full 5-level roadmap tree with user progress states and activity counts.
      *
      * @return array<int, array<string, mixed>>
      */
@@ -70,31 +70,64 @@ class CurriculumService
         $levels = Level::query()
             ->with([
                 'modules' => fn ($q) => $q->orderBy('order_index'),
-                'modules.lessons' => fn ($q) => $q->where('status', ContentStatus::Published)->orderBy('order_index'),
+                'modules.lessons' => fn ($q) => $q
+                    ->where('status', ContentStatus::Published)
+                    ->orderBy('order_index')
+                    ->withCount(['exercises', 'quizQuestions']),
                 'modules.lessons.translations',
             ])
             ->orderBy('order_index')
             ->get();
 
-        $completedLessonIds = $user
-            ? array_flip($user->lessonProgress()->where('status', 'completed')->pluck('lesson_id')->all())
+        $progressByLesson = $user
+            ? $user->lessonProgress()->get()->keyBy('lesson_id')
+            : collect();
+
+        $solvedExercisesByLesson = $user
+            ? $user->exerciseCompletions()
+                ->join('exercises', 'exercises.id', '=', 'user_exercise_completions.exercise_id')
+                ->selectRaw('exercises.lesson_id, COUNT(*) as solved_count')
+                ->groupBy('exercises.lesson_id')
+                ->pluck('solved_count', 'lesson_id')
+                ->all()
             : [];
 
         $activeAssigned = false;
         $result = [];
 
         foreach ($levels as $level) {
+            $levelOrderInt = (int) $level->order_index;
+            $levelOrderStr = str_pad((string) $levelOrderInt, 2, '0', STR_PAD_LEFT);
+            $levelTitle = $this->loc->pick($level->title, $activeLocale);
+            $levelConcepts = match ($levelOrderInt) {
+                1 => ['SELECT', 'TABLES', 'KEYS'],
+                2 => ['WHERE', 'ORDER BY', 'CASE'],
+                3 => ['GROUP BY', 'JOIN', 'UNION'],
+                4 => ['CTE', 'WINDOW', 'INDEX'],
+                5 => ['COHORT', 'KPI', 'FUNNEL'],
+                default => ['SQL'],
+            };
+            $levelLessonIndex = 0;
+            $levelTotal = 0;
+            $levelDone = 0;
             $modulesData = [];
 
             foreach ($level->modules as $module) {
+                $moduleTitle = $this->loc->pick($module->title, $activeLocale);
                 $lessonsData = [];
+                $moduleDone = 0;
 
                 foreach ($module->lessons as $lesson) {
+                    $levelLessonIndex++;
+                    $levelTotal++;
                     $resolved = $this->resolveLessonTranslation($lesson, $activeLocale);
-                    $isCompleted = isset($completedLessonIds[$lesson->id]);
+                    $lessonProgress = $progressByLesson->get($lesson->id);
+                    $isCompleted = $lessonProgress?->status === 'completed';
 
                     if ($isCompleted) {
                         $state = 'completed';
+                        $levelDone++;
+                        $moduleDone++;
                     } elseif (! $activeAssigned && $level->is_published) {
                         $state = 'active';
                         $activeAssigned = true;
@@ -102,34 +135,80 @@ class CurriculumService
                         $state = 'available';
                     }
 
+                    $exercisesCount = (int) $lesson->exercises_count;
+                    $exercisesSolved = min($exercisesCount, (int) ($solvedExercisesByLesson[$lesson->id] ?? 0));
+                    $quizCount = (int) $lesson->quiz_questions_count;
+                    $quizPassed = $lessonProgress?->quiz_passed_at !== null;
+                    $isInProgress = ! $isCompleted && ($exercisesSolved > 0 || $quizPassed || $lessonProgress?->status === 'in_progress');
+
+                    $partsTotal = ($exercisesCount > 0 ? 1 : 0) + ($quizCount > 0 ? 1 : 0);
+                    $partsDone = ($exercisesCount > 0 && $exercisesSolved >= $exercisesCount ? 1 : 0) + ($quizPassed ? 1 : 0);
+                    $progressPercent = $isCompleted ? 100 : ($partsTotal > 0 ? (int) round(($partsDone / $partsTotal) * 100) : 0);
+
                     $lessonsData[] = [
                         'id' => $lesson->id,
                         'slug' => $lesson->slug,
+                        'step_code' => $level->order_index.'.'.$levelLessonIndex,
                         'title' => $resolved['translation']?->title ?? $lesson->slug,
                         'xp_reward' => (int) $lesson->xp_reward,
                         'state' => $state,
+                        'icon_key' => $this->resolveLessonIconKey($lesson->slug),
+                        'progress_percent' => $progressPercent,
                         'is_fallback' => $resolved['is_fallback'],
+                        'exercises_count' => $exercisesCount,
+                        'exercises_solved' => $exercisesSolved,
+                        'quiz_count' => $quizCount,
+                        'quiz_passed' => $quizPassed,
+                        'quiz_score' => $lessonProgress?->quiz_score !== null ? (int) $lessonProgress->quiz_score : null,
+                        'is_in_progress' => $isInProgress,
+                        'level_order' => $levelOrderStr,
+                        'level_title' => $levelTitle,
+                        'module_title' => $moduleTitle,
                     ];
                 }
 
                 $modulesData[] = [
                     'slug' => $module->slug,
-                    'title' => $this->loc->pick($module->title, $activeLocale),
+                    'title' => $moduleTitle,
                     'description' => $this->loc->pick($module->description, $activeLocale),
+                    'done' => $moduleDone,
+                    'total' => count($lessonsData),
                     'lessons' => $lessonsData,
                 ];
             }
 
             $result[] = [
-                'order' => str_pad((string) $level->order_index, 2, '0', STR_PAD_LEFT),
+                'order' => $levelOrderStr,
                 'slug' => $level->slug,
-                'title' => $this->loc->pick($level->title, $activeLocale),
+                'title' => $levelTitle,
                 'description' => $this->loc->pick($level->description, $activeLocale),
+                'concepts' => $levelConcepts,
                 'is_published' => (bool) $level->is_published,
+                'done' => $levelDone,
+                'total' => $levelTotal,
+                'percent' => $levelTotal > 0 ? (int) round(($levelDone / $levelTotal) * 100) : 0,
                 'modules' => $modulesData,
             ];
         }
 
         return $result;
+    }
+
+    private function resolveLessonIconKey(string $slug): string
+    {
+        $s = strtolower($slug);
+
+        return match (true) {
+            str_contains($s, 'database') || str_contains($s, 'table') || str_contains($s, 'row') => 'table',
+            str_contains($s, 'key') || str_contains($s, 'relation') || str_contains($s, 'normaliz') => 'key',
+            str_contains($s, 'where') || str_contains($s, 'filter') || str_contains($s, 'null') || str_contains($s, 'boolean') => 'filter',
+            str_contains($s, 'order') || str_contains($s, 'sort') || str_contains($s, 'limit') || str_contains($s, 'case') || str_contains($s, 'modify') || str_contains($s, 'dml') => 'sliders',
+            str_contains($s, 'group') || str_contains($s, 'aggregat') || str_contains($s, 'having') || str_contains($s, 'count') => 'layers',
+            str_contains($s, 'join') || str_contains($s, 'union') || str_contains($s, 'set') => 'git-merge',
+            str_contains($s, 'subquer') || str_contains($s, 'cte') || str_contains($s, 'with') => 'braces',
+            str_contains($s, 'window') || str_contains($s, 'rank') || str_contains($s, 'index') || str_contains($s, 'perform') => 'activity',
+            str_contains($s, 'clean') || str_contains($s, 'kpi') || str_contains($s, 'cohort') || str_contains($s, 'funnel') || str_contains($s, 'analytic') => 'bar-chart',
+            default => 'terminal',
+        };
     }
 }
