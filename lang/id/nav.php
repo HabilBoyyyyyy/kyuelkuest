@@ -17,4 +17,6 @@ return [
     'switch_language' => 'Ubah bahasa ke :lang',
     'streak_tooltip' => 'Streak harian saat ini',
     'xp_tooltip' => 'Total XP terkumpul',
+    'prev_lesson' => 'Pelajaran sebelumnya',
+    'next_lesson' => 'Pelajaran berikutnya',
 ];

@@ -44,6 +44,33 @@ class LessonViewer extends Component
         $exercise = $lesson->exercises->first();
         $locale = app()->getLocale();
 
+        $orderedSlugs = Lesson::query()
+            ->where('lessons.status', ContentStatus::Published)
+            ->join('modules', 'lessons.module_id', '=', 'modules.id')
+            ->join('levels', 'modules.level_id', '=', 'levels.id')
+            ->orderBy('levels.order_index')
+            ->orderBy('modules.order_index')
+            ->orderBy('lessons.order_index')
+            ->pluck('lessons.slug')
+            ->all();
+
+        $currentIndex = array_search($lesson->slug, $orderedSlugs, true);
+        $prevLessonSlug = ($currentIndex !== false && $currentIndex > 0) ? $orderedSlugs[$currentIndex - 1] : null;
+        $nextLessonSlug = ($currentIndex !== false && isset($orderedSlugs[$currentIndex + 1])) ? $orderedSlugs[$currentIndex + 1] : null;
+
+        $user = auth()->user();
+        $exerciseAlreadySolved = $user && $exercise
+            ? $user->exerciseCompletions()->where('exercise_id', $exercise->id)->exists()
+            : false;
+        $quizAlreadyPassed = $user
+            ? $user->lessonProgress()->where('lesson_id', $lesson->id)->whereNotNull('quiz_passed_at')->exists()
+            : false;
+
+        $lessonTitle = $translation?->title ?? 'Lesson';
+        $levelTitle = $lesson->module?->level ? $loc->pick($lesson->module->level->title, $locale) : '';
+        $moduleTitle = $lesson->module ? $loc->pick($lesson->module->title, $locale) : '';
+        $backUrl = $user ? route('roadmap') : route('home');
+
         return view('livewire.curriculum.lesson-viewer', [
             'lesson' => $lesson,
             'translation' => $translation,
@@ -54,6 +81,19 @@ class LessonViewer extends Component
             'exercisePrompt' => $exercise ? $loc->pick($exercise->prompt, $locale) : '',
             'exerciseHints' => $exercise ? ($exercise->hints_json[$locale] ?? $exercise->hints_json['en'] ?? []) : [],
             'schemaTables' => $exercise?->dataset?->schema_preview_json ?? [],
-        ])->title($translation?->title ?? 'Lesson');
+            'prevLessonSlug' => $prevLessonSlug,
+            'nextLessonSlug' => $nextLessonSlug,
+            'exerciseAlreadySolved' => $exerciseAlreadySolved,
+            'quizAlreadyPassed' => $quizAlreadyPassed,
+            'levelTitle' => $levelTitle,
+            'moduleTitle' => $moduleTitle,
+        ])->title($lessonTitle)->layoutData([
+            'focusMode' => true,
+            'focusBackUrl' => $backUrl,
+            'focusBackLabel' => __('curriculum.back_to_journey'),
+            'focusContext' => $lessonTitle,
+            'focusPrevUrl' => $prevLessonSlug ? route('lessons.show', $prevLessonSlug) : null,
+            'focusNextUrl' => $nextLessonSlug ? route('lessons.show', $nextLessonSlug) : null,
+        ]);
     }
 }

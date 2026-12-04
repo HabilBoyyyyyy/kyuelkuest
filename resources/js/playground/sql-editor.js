@@ -1,5 +1,5 @@
 import { basicSetup, EditorView } from "codemirror";
-import { EditorState, Prec } from "@codemirror/state";
+import { Compartment, EditorState, Prec } from "@codemirror/state";
 import { keymap } from "@codemirror/view";
 import { PostgreSQL, sql } from "@codemirror/lang-sql";
 import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
@@ -67,7 +67,44 @@ const kyuelkuestTheme = EditorView.theme({
     },
 });
 
-export function createSqlEditor({ parent, initialDoc = "", onRun, onChange }) {
+const SQL_KEYWORDS_RE =
+    /\b(select|distinct|from|where|and|or|not|in|between|ilike|like|is|null|true|false|as|order\s+by|group\s+by|having|limit|offset|inner\s+join|left\s+join|right\s+join|full\s+join|cross\s+join|join|using|on|union\s+all|union|case|when|then|else|end|with|over|partition\s+by|asc|desc|insert\s+into|values|update|set|delete\s+from|returning)\b/gi;
+
+const CLAUSE_BREAK_RE =
+    /\s+\b(FROM|WHERE|INNER JOIN|LEFT JOIN|RIGHT JOIN|FULL JOIN|CROSS JOIN|JOIN|GROUP BY|HAVING|ORDER BY|LIMIT|OFFSET|UNION ALL|UNION|VALUES|SET)\b/g;
+
+/**
+ * Lightweight SQL formatter that uppercases keywords outside quoted strings
+ * and breaks major clauses onto clean lines without external dependencies.
+ */
+export function formatSqlText(raw) {
+    if (!raw || !raw.trim()) return "";
+
+    const parts = raw.trim().split(/('(?:''|[^'])*')/g);
+    const normalized = parts
+        .map((segment, idx) => {
+            if (idx % 2 === 1) return segment;
+            return segment
+                .replace(/\s+/g, " ")
+                .replace(SQL_KEYWORDS_RE, (m) => m.replace(/\s+/g, " ").toUpperCase())
+                .replace(CLAUSE_BREAK_RE, "\n$1");
+        })
+        .join("");
+
+    return normalized
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .join("\n");
+}
+
+export function createSqlEditor({
+    parent,
+    initialDoc = "",
+    schema = undefined,
+    onRun,
+    onChange,
+}) {
     const runShortcut = Prec.highest(
         keymap.of([
             {
@@ -80,11 +117,21 @@ export function createSqlEditor({ parent, initialDoc = "", onRun, onChange }) {
         ]),
     );
 
+    const sqlCompartment = new Compartment();
+    const buildSqlExtension = (nextSchema) =>
+        nextSchema && Object.keys(nextSchema).length > 0
+            ? sql({
+                  dialect: PostgreSQL,
+                  schema: nextSchema,
+                  upperCaseKeywords: true,
+              })
+            : sql({ dialect: PostgreSQL, upperCaseKeywords: true });
+
     const state = EditorState.create({
         doc: initialDoc,
         extensions: [
             basicSetup,
-            sql({ dialect: PostgreSQL }),
+            sqlCompartment.of(buildSqlExtension(schema)),
             syntaxHighlighting(kyuelkuestHighlight),
             kyuelkuestTheme,
             EditorView.contentAttributes.of({
@@ -116,6 +163,21 @@ export function createSqlEditor({ parent, initialDoc = "", onRun, onChange }) {
                 },
             });
             view.focus();
+        },
+        insertAtCursor: (text) => {
+            const { from, to } = view.state.selection.main;
+            view.dispatch({
+                changes: { from, to, insert: text },
+                selection: { anchor: from + text.length },
+            });
+            view.focus();
+        },
+        updateSchema: (nextSchema) => {
+            view.dispatch({
+                effects: sqlCompartment.reconfigure(
+                    buildSqlExtension(nextSchema),
+                ),
+            });
         },
         destroy: () => view.destroy(),
     };

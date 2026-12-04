@@ -9,6 +9,7 @@ use App\Models\Dataset;
 use App\Models\Exercise;
 use App\Models\Lesson;
 use App\Services\GamificationService;
+use App\Services\SqlSchemaIntrospector;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Attributes\Locked;
@@ -66,7 +67,7 @@ class SqlPlayground extends Component
         return array_merge(['ok' => true, 'guest' => false], $result);
     }
 
-    public function render(): View
+    public function render(SqlSchemaIntrospector $introspector): View
     {
         $exercise = $this->exerciseId
             ? Exercise::query()->with('dataset')->find($this->exerciseId)
@@ -75,9 +76,15 @@ class SqlPlayground extends Component
         $dataset = $exercise?->dataset
             ?? ($this->datasetId ? Dataset::query()->find($this->datasetId) : Dataset::query()->first());
 
+        $parsedSchema = $dataset
+            ? $introspector->parseSchema($dataset->setup_sql, $dataset->schema_preview_json)
+            : ['tables' => [], 'relationships' => []];
+        $schemaTables = $parsedSchema['tables'];
+        $firstTable = $schemaTables[0]['table'] ?? 'students';
+
         $initialSql = $this->starterSql !== ''
             ? $this->starterSql
-            : ($exercise?->starter_sql ?? "SELECT * FROM students;\n");
+            : ($exercise?->starter_sql ?? "SELECT * FROM {$firstTable} LIMIT 10;\n");
 
         $locale = app()->getLocale();
         $hints = $exercise ? ($exercise->hints_json[$locale] ?? $exercise->hints_json['en'] ?? []) : [];
@@ -107,7 +114,7 @@ class SqlPlayground extends Component
             'hints' => $hints,
             'nextLessonSlug' => $nextLessonSlug,
             'initialSql' => $initialSql,
-            'schemaTables' => $dataset?->schema_preview_json ?? [],
+            'schemaTables' => $schemaTables,
         ]);
     }
 }

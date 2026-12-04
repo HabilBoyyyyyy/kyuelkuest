@@ -39,6 +39,12 @@
         $user = auth()->user();
         $activeLocale = app()->getLocale();
         $nextLocale = $activeLocale === 'en' ? 'id' : 'en';
+        $focusMode = (bool) ($focusMode ?? false);
+        $focusBackUrl = $focusBackUrl ?? ($user ? route('roadmap') : route('home'));
+        $focusBackLabel = $focusBackLabel ?? __('curriculum.back_to_journey');
+        $focusContext = $focusContext ?? null;
+        $focusPrevUrl = $focusPrevUrl ?? null;
+        $focusNextUrl = $focusNextUrl ?? null;
         $navItems = [
             [
                 'route' => 'dashboard',
@@ -74,8 +80,9 @@
         $initials = $user ? mb_strtoupper(mb_substr(trim($user->name), 0, 1)) : '';
     @endphp
 
-    <div class="flex min-h-screen w-full pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0">
-        {{-- Left App Rail (Tablet: 72px icon rail | Desktop: 220px full rail) --}}
+    <div class="flex min-h-screen w-full {{ $focusMode ? '' : 'pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0' }}">
+        {{-- Left App Rail (hidden in Focus Mode so full viewport goes to learning) --}}
+        @unless ($focusMode)
         <aside aria-label="{{ __('nav.sidebar_label') }}"
                class="hidden md:flex md:w-[72px] lg:w-[220px] shrink-0 flex-col justify-between border-r border-border bg-surface px-2.5 lg:px-3 py-5 sticky top-0 h-screen transition-[width] duration-200 ease-out">
             <div class="space-y-5">
@@ -171,11 +178,93 @@
                 @endauth
             </div>
         </aside>
+        @endunless
 
         {{-- Center Fluid Workspace + Right Companion Rail --}}
         <div class="flex-1 min-w-0 flex flex-col">
-            {{-- Top Gamification HUD --}}
-            <header class="w-full h-14 border-b border-border bg-bg/90 backdrop-blur-md px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 sticky top-0 z-20">
+            {{-- Top Gamification HUD / Focus Mode Studio Bar --}}
+            <header class="w-full h-14 border-b border-border bg-bg/90 backdrop-blur-md px-3 sm:px-5 flex items-center justify-between gap-2 sm:gap-3 sticky top-0 z-20">
+                @if ($focusMode)
+                    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                        <a href="{{ $focusBackUrl }}"
+                           aria-label="{{ $focusBackLabel }}"
+                           class="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-border bg-surface px-2.5 py-1.5 text-xs font-semibold text-text hover:border-primary hover:text-primary transition-colors duration-150">
+                            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                            <span class="hidden sm:inline">{{ $focusBackLabel }}</span>
+                        </a>
+
+                        <span class="h-4 w-px bg-border shrink-0" aria-hidden="true"></span>
+
+                        <a href="{{ $user ? route('dashboard') : route('home') }}" aria-label="KyuelKuest" class="inline-flex shrink-0">
+                            <x-app-logo-icon class="h-6 w-6 shrink-0" aria-hidden="true" />
+                        </a>
+
+                        @if ($focusContext)
+                            <span class="text-xs sm:text-sm font-semibold text-text truncate">{{ $focusContext }}</span>
+                        @endif
+
+                        @if ($focusPrevUrl || $focusNextUrl)
+                            <div class="hidden md:inline-flex items-center gap-1 ml-1 shrink-0">
+                                @if ($focusPrevUrl)
+                                    <a href="{{ $focusPrevUrl }}"
+                                       aria-label="{{ __('nav.prev_lesson') }}"
+                                       title="{{ __('nav.prev_lesson') }}"
+                                       class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-text-muted hover:border-primary hover:text-primary transition-colors duration-150">
+                                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                                    </a>
+                                @endif
+                                @if ($focusNextUrl)
+                                    <a href="{{ $focusNextUrl }}"
+                                       aria-label="{{ __('nav.next_lesson') }}"
+                                       title="{{ __('nav.next_lesson') }}"
+                                       class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-text-muted hover:border-primary hover:text-primary transition-colors duration-150">
+                                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                                    </a>
+                                @endif
+                            </div>
+                        @endif
+                    </div>
+
+                    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                        <form method="POST" action="{{ route('locale.switch', $nextLocale) }}">
+                            @csrf
+                            <button type="submit"
+                                    title="{{ __('nav.switch_language', ['lang' => strtoupper($nextLocale)]) }}"
+                                    aria-label="{{ __('nav.switch_language', ['lang' => strtoupper($nextLocale)]) }}"
+                                    class="min-h-[36px] inline-flex items-center gap-1 rounded-xl border border-border bg-surface p-1 text-xs font-mono font-semibold text-text hover:border-primary transition-colors duration-150 cursor-pointer"
+                                    translate="no">
+                                <span class="rounded-lg px-1.5 py-0.5 {{ $activeLocale === 'en' ? 'bg-bg text-text font-bold shadow-xs' : 'text-text-muted' }}">EN</span>
+                                <span class="rounded-lg px-1.5 py-0.5 {{ $activeLocale === 'id' ? 'bg-bg text-text font-bold shadow-xs' : 'text-text-muted' }}">ID</span>
+                            </button>
+                        </form>
+
+                        <x-theme-toggle variant="header" />
+
+                        @if ($user)
+                            <span title="{{ __('nav.streak_tooltip') }}"
+                                  class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-2.5 py-1 text-xs font-mono font-bold text-primary tabular-nums">
+                                <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.5 3.5-2 5.5-2 8.5a4 4 0 1 0 8 0c0-3-2-5.5-6-8.5z"/></svg>
+                                <span>{{ $user->current_streak }}d</span>
+                            </span>
+                            <span title="{{ __('nav.xp_tooltip') }}"
+                                  class="inline-flex items-center gap-1.5 rounded-full border border-xp/25 bg-xp/10 px-2.5 py-1 text-xs font-mono font-bold text-xp tabular-nums">
+                                <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                <span>{{ number_format((int) $user->xp_total) }} {{ __('learner.xp_label') }}</span>
+                            </span>
+                        @else
+                            <div class="flex items-center gap-1.5">
+                                <a href="{{ route('login') }}"
+                                   class="inline-flex min-h-[36px] items-center rounded-xl px-2.5 text-xs font-semibold text-text hover:text-primary transition-colors duration-150">
+                                    {{ __('nav.login') }}
+                                </a>
+                                <a href="{{ route('register') }}"
+                                   class="hidden sm:inline-flex min-h-[36px] items-center rounded-xl bg-primary px-3 py-1.5 text-xs font-semibold text-on-primary shadow-[0_2px_0_var(--color-primary-hover)] hover:bg-primary-hover transition-colors duration-150">
+                                    {{ __('nav.register') }}
+                                </a>
+                            </div>
+                        @endif
+                    </div>
+                @else
                 <div class="flex items-center gap-2.5 min-w-0">
                     <a href="{{ route('dashboard') }}" aria-label="KyuelKuest" class="inline-flex sm:hidden shrink-0">
                         <x-app-logo-icon class="h-7 w-7 shrink-0" aria-hidden="true" />
@@ -227,10 +316,11 @@
                         </div>
                     @endif
                 </div>
+                @endif
             </header>
 
             <div class="flex-1 w-full flex flex-col lg:flex-row">
-                <main id="main-content" tabindex="-1" class="page-enter flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6 focus:outline-none">
+                <main id="main-content" tabindex="-1" class="page-enter flex-1 min-w-0 {{ $focusMode ? '' : 'px-4 sm:px-6 lg:px-8 py-6' }} focus:outline-none">
                     {{ $slot }}
                 </main>
 
@@ -243,7 +333,8 @@
         </div>
     </div>
 
-    {{-- Mobile Bottom Navigation Bar (5 destinations + safe area padding) --}}
+    {{-- Mobile Bottom Navigation Bar (hidden in Focus Mode) --}}
+    @unless ($focusMode)
     <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-border bg-surface/95 backdrop-blur-md px-1 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] grid grid-cols-5 gap-0.5"
          aria-label="{{ __('nav.mobile_nav_label') }}">
         @foreach ($navItems as $item)
@@ -258,6 +349,7 @@
             </a>
         @endforeach
     </nav>
+    @endunless
 
     @livewireScripts
 </body>

@@ -72,12 +72,23 @@ export async function gradeExercise({
         expectedResult = await client.exec(verifyQuerySql);
     }
 
+    const buildDiff = () => ({
+        columnCountMatch:
+            learnerResult.columns.length === expectedResult.columns.length,
+        rowCountMatch: learnerResult.rows.length === expectedResult.rows.length,
+        expectedColsCount: expectedResult.columns.length,
+        gotColsCount: learnerResult.columns.length,
+        expectedRowsCount: expectedResult.rows.length,
+        gotRowsCount: learnerResult.rows.length,
+    });
+
     // 3. Compare column counts
     if (learnerResult.columns.length !== expectedResult.columns.length) {
         return {
             passed: false,
             learnerResult,
             expectedResult,
+            diff: buildDiff(),
             message: isId
                 ? `Diharapkan ${expectedResult.columns.length} kolom, tetapi kuerimu menghasilkan ${learnerResult.columns.length} kolom.`
                 : `Expected ${expectedResult.columns.length} column(s), but your query returned ${learnerResult.columns.length}.`,
@@ -93,6 +104,7 @@ export async function gradeExercise({
                 passed: false,
                 learnerResult,
                 expectedResult,
+                diff: buildDiff(),
                 message: isId
                     ? `Nama kolom diharapkan (${expCols.join(", ")}), tetapi hasilmu (${gotCols.join(", ")}).`
                     : `Expected column names (${expCols.join(", ")}), but got (${gotCols.join(", ")}).`,
@@ -106,6 +118,7 @@ export async function gradeExercise({
             passed: false,
             learnerResult,
             expectedResult,
+            diff: buildDiff(),
             message: isId
                 ? `Diharapkan ${expectedResult.rows.length} baris, tetapi kuerimu menghasilkan ${learnerResult.rows.length} baris.`
                 : `Expected ${expectedResult.rows.length} row(s), but your query returned ${learnerResult.rows.length}.`,
@@ -121,6 +134,7 @@ export async function gradeExercise({
             passed: false,
             learnerResult,
             expectedResult,
+            diff: buildDiff(),
             message: orderSensitive
                 ? isId
                     ? "Jumlah baris sudah benar, tetapi nilai atau urutan baris (ORDER BY) belum sesuai."
@@ -135,6 +149,7 @@ export async function gradeExercise({
         passed: true,
         learnerResult,
         expectedResult,
+        diff: buildDiff(),
         message: isId
             ? "Hasil cocok! Solusi SQL-mu diterima."
             : "Output matches! Your SQL solution is accepted.",

@@ -17,4 +17,6 @@ return [
     'switch_language' => 'Switch language to :lang',
     'streak_tooltip' => 'Current daily streak',
     'xp_tooltip' => 'Total earned XP',
+    'prev_lesson' => 'Previous lesson',
+    'next_lesson' => 'Next lesson',
 ];

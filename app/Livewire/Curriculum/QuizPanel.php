@@ -16,6 +16,9 @@ class QuizPanel extends Component
     #[Locked]
     public int $lessonId;
 
+    #[Locked]
+    public ?string $nextLessonSlug = null;
+
     /** @var array<int, int|string> */
     public array $selectedAnswers = [];
 
@@ -29,6 +32,12 @@ class QuizPanel extends Component
 
     /** @var array<int, string> */
     public array $newBadges = [];
+
+    public function mount(int $lessonId, ?string $nextLessonSlug = null): void
+    {
+        $this->lessonId = $lessonId;
+        $this->nextLessonSlug = $nextLessonSlug;
+    }
 
     public function submit(GamificationService $gamification): void
     {

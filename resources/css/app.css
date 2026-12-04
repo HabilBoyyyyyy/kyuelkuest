@@ -1040,3 +1040,178 @@ progress.kk-progress::-moz-progress-bar {
         animation: none;
     }
 }
+
+/* Lesson Studio: Execution Beam, Row Reveal, Check Draw, Sortable Headers & Resizer */
+.playground-beam-track {
+    position: relative;
+    height: 2px;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--color-border);
+}
+
+.playground-beam-bar {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--color-primary) 50%,
+        var(--color-secondary) 85%,
+        transparent 100%
+    );
+    transform: translateX(-100%);
+    opacity: 0;
+}
+
+.playground-beam-bar.is-active {
+    animation: pg-beam-sweep 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pg-beam-sweep {
+    0% {
+        opacity: 0.95;
+        transform: translateX(-100%);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+.pg-row-reveal {
+    animation: pg-row-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--row-i, 0) * 22ms);
+}
+
+@keyframes pg-row-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.pg-check-draw {
+    stroke-dasharray: 28;
+    stroke-dashoffset: 0;
+    animation: pg-check-stroke 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes pg-check-stroke {
+    from {
+        stroke-dashoffset: 28;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+th[aria-sort="ascending"] .sort-ind-asc,
+th[aria-sort="descending"] .sort-ind-desc {
+    opacity: 1;
+    color: var(--color-primary);
+}
+
+.split-resizer {
+    position: relative;
+    width: 10px;
+    flex-shrink: 0;
+    cursor: col-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.split-resizer::before {
+    content: "";
+    width: 2px;
+    height: 100%;
+    background-color: var(--color-border);
+    transition:
+        background-color 0.15s ease,
+        width 0.15s ease;
+}
+
+.split-resizer:hover::before,
+.split-resizer:focus-visible::before,
+.split-resizer.is-dragging::before {
+    width: 3px;
+    background-color: var(--color-primary);
+}
+
+/* Playground SVG Pipeline, Engine & Interactive ERD */
+@keyframes svg-dash-flow {
+    from {
+        stroke-dashoffset: 24;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes svg-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes svg-node-pop {
+    0% {
+        transform: scale(0.95);
+    }
+    55% {
+        transform: scale(1.04);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.svg-pipe-flow {
+    stroke-dasharray: 6 6;
+    animation: svg-dash-flow 0.9s linear infinite;
+}
+
+.svg-pipe-flow-slow {
+    stroke-dasharray: 5 7;
+    animation: svg-dash-flow 1.8s linear infinite;
+}
+
+.svg-engine-orbit {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: svg-spin 7s linear infinite;
+}
+
+.svg-node-pop {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: svg-node-pop 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svg-erd-node,
+.svg-erd-edge {
+    transition: opacity 180ms ease, stroke 180ms ease, stroke-width 180ms ease, transform 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .playground-beam-bar.is-active,
+    .pg-row-reveal,
+    .pg-check-draw,
+    .svg-pipe-flow,
+    .svg-pipe-flow-slow,
+    .svg-engine-orbit,
+    .svg-node-pop {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+    }
+}
