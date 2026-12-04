@@ -127,9 +127,9 @@ class GamificationService
      *
      * @return array{xp_awarded: int, new_badges: array<int, string>}
      */
-    public function recordGameCompletion(User $user, GameCase $gameCase): array
+    public function recordGameCompletion(User $user, GameCase $gameCase, ?int $elapsedSeconds = null): array
     {
-        return DB::transaction(function () use ($user, $gameCase): array {
+        return DB::transaction(function () use ($user, $gameCase, $elapsedSeconds): array {
             $progress = UserGameProgress::query()->firstOrNew([
                 'user_id' => $user->id,
                 'game_case_id' => $gameCase->id,
@@ -140,6 +140,13 @@ class GamificationService
 
             $progress->status = 'completed';
             $progress->completed_at = $progress->completed_at ?? now();
+
+            if ($elapsedSeconds !== null && $elapsedSeconds > 0) {
+                $currentBest = $progress->best_time_seconds !== null ? (int) $progress->best_time_seconds : null;
+                if ($currentBest === null || $elapsedSeconds < $currentBest) {
+                    $progress->best_time_seconds = $elapsedSeconds;
+                }
+            }
 
             if (! $alreadyCompleted) {
                 $xpAwarded = (int) $gameCase->xp_reward;

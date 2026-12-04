@@ -1201,6 +1201,57 @@ th[aria-sort="descending"] .sort-ind-desc {
     transition: opacity 180ms ease, stroke 180ms ease, stroke-width 180ms ease, transform 180ms ease;
 }
 
+/* Detective Agency SVG Radar, Caseboard Red String & Stamp */
+@keyframes svg-case-pulse {
+    0%,
+    100% {
+        opacity: 0.72;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.25;
+        transform: scale(1.22);
+    }
+}
+
+@keyframes svg-stamp-in {
+    0% {
+        opacity: 0;
+        transform: scale(1.35) rotate(-14deg);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(0.96) rotate(-5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(-6deg);
+    }
+}
+
+.svg-radar-sweep {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: svg-spin 9s linear infinite;
+}
+
+.svg-case-string {
+    stroke-dasharray: 6 5;
+    animation: svg-dash-flow 1.4s linear infinite;
+}
+
+.svg-case-pulse {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: svg-case-pulse 2s ease-in-out infinite;
+}
+
+.svg-stamp-in {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: svg-stamp-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .playground-beam-bar.is-active,
     .pg-row-reveal,
@@ -1208,7 +1259,11 @@ th[aria-sort="descending"] .sort-ind-desc {
     .svg-pipe-flow,
     .svg-pipe-flow-slow,
     .svg-engine-orbit,
-    .svg-node-pop {
+    .svg-node-pop,
+    .svg-radar-sweep,
+    .svg-case-string,
+    .svg-case-pulse,
+    .svg-stamp-in {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;

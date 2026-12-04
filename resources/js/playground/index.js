@@ -232,6 +232,30 @@ export function registerSqlPlayground() {
             this.emitSqlContext();
         },
 
+        switchExercise(detail) {
+            this.exercise = detail?.exercise ?? null;
+            this.hints = Array.isArray(detail?.hints) ? detail.hints : [];
+            this.revealedHints = 0;
+            this.attemptsCount = 0;
+            this.checking = false;
+            this.graderPassed = null;
+            this.graderMessage = null;
+            this.graderDiff = null;
+            this.expectedColumns = [];
+            this.expectedRows = [];
+            this.showCompare = false;
+            this.errorRaw = null;
+            this.errorHint = null;
+            this.statusBanner = null;
+            this.pipelineState = "idle";
+            this.pipelineStageTip = null;
+            if (detail?.starterSql && this.editor) {
+                this.editor.setValue(detail.starterSql);
+                this.sqlText = detail.starterSql;
+            }
+            this.emitSqlContext();
+        },
+
         async loadAndRun(exampleSql) {
             this.loadExample(exampleSql);
             await this.runQuery();
