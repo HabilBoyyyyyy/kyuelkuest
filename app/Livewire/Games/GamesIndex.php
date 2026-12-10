@@ -87,7 +87,7 @@ class GamesIndex extends Component
         $totalCases = count($detectiveCards);
         $rankKey = match (true) {
             $totalCases > 0 && $solvedCount >= $totalCases => 'games.rank_master',
-            $solvedCount >= 2 => 'games.rank_investigator',
+            $solvedCount >= 3 => 'games.rank_investigator',
             $solvedCount >= 1 => 'games.rank_analyst',
             default => 'games.rank_rookie',
         };

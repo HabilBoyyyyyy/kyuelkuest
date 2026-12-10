@@ -9,7 +9,7 @@ return [
     'open_playground' => 'Buka Playground SQL',
     'overall_progress' => 'Progres Keseluruhan',
     'lessons_completed' => ':done dari :total pelajaran selesai',
-    'levels_heading' => 'Jalur 5 Level SQL-mu',
+    'levels_heading' => 'Jalur 7 Level SQL-mu',
     'upcoming_levels_heading' => 'Kurikulum Mendatang',
     'coming_soon' => 'Segera Hadir',
     'open_level' => 'Jelajahi Level',

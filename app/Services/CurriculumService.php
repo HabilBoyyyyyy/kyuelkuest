@@ -59,7 +59,7 @@ class CurriculumService
     }
 
     /**
-     * Build the full 5-level roadmap tree with user progress states and activity counts.
+     * Build the full 7-level roadmap tree with user progress states and activity counts.
      *
      * @return array<int, array<string, mixed>>
      */
@@ -100,11 +100,13 @@ class CurriculumService
             $levelOrderStr = str_pad((string) $levelOrderInt, 2, '0', STR_PAD_LEFT);
             $levelTitle = $this->loc->pick($level->title, $activeLocale);
             $levelConcepts = match ($levelOrderInt) {
-                1 => ['SELECT', 'TABLES', 'KEYS'],
-                2 => ['WHERE', 'ORDER BY', 'CASE'],
-                3 => ['GROUP BY', 'JOIN', 'UNION'],
-                4 => ['CTE', 'WINDOW', 'INDEX'],
-                5 => ['COHORT', 'KPI', 'FUNNEL'],
+                1 => ['TABLES', 'DDL', 'KEYS'],
+                2 => ['SELECT', 'WHERE', 'ORDER BY'],
+                3 => ['COUNT/SUM', 'CASE', 'HAVING'],
+                4 => ['JOIN', 'UNION', 'TRANSACTIONS'],
+                5 => ['SUBQUERY', 'CTE', 'INDEX'],
+                6 => ['OVER', 'RANK', 'LAG/LEAD'],
+                7 => ['JSONB', 'FUNNEL', 'COHORT'],
                 default => ['SQL'],
             };
             $levelLessonIndex = 0;
@@ -199,15 +201,15 @@ class CurriculumService
         $s = strtolower($slug);
 
         return match (true) {
-            str_contains($s, 'database') || str_contains($s, 'table') || str_contains($s, 'row') => 'table',
-            str_contains($s, 'key') || str_contains($s, 'relation') || str_contains($s, 'normaliz') => 'key',
-            str_contains($s, 'where') || str_contains($s, 'filter') || str_contains($s, 'null') || str_contains($s, 'boolean') => 'filter',
-            str_contains($s, 'order') || str_contains($s, 'sort') || str_contains($s, 'limit') || str_contains($s, 'case') || str_contains($s, 'modify') || str_contains($s, 'dml') => 'sliders',
-            str_contains($s, 'group') || str_contains($s, 'aggregat') || str_contains($s, 'having') || str_contains($s, 'count') => 'layers',
+            str_contains($s, 'database') || str_contains($s, 'table') || str_contains($s, 'row') || str_contains($s, 'creating') || str_contains($s, 'view') => 'table',
+            str_contains($s, 'key') || str_contains($s, 'relation') || str_contains($s, 'normaliz') || str_contains($s, 'transaction') => 'key',
+            str_contains($s, 'where') || str_contains($s, 'filter') || str_contains($s, 'null') || str_contains($s, 'boolean') || str_contains($s, 'range') => 'filter',
+            str_contains($s, 'order') || str_contains($s, 'sort') || str_contains($s, 'limit') || str_contains($s, 'case') || str_contains($s, 'dml') || str_contains($s, 'insert') => 'sliders',
+            str_contains($s, 'group') || str_contains($s, 'aggregat') || str_contains($s, 'having') || str_contains($s, 'count') || str_contains($s, 'rollup') || str_contains($s, 'pivot') => 'layers',
             str_contains($s, 'join') || str_contains($s, 'union') || str_contains($s, 'set') => 'git-merge',
-            str_contains($s, 'subquer') || str_contains($s, 'cte') || str_contains($s, 'with') => 'braces',
-            str_contains($s, 'window') || str_contains($s, 'rank') || str_contains($s, 'index') || str_contains($s, 'perform') => 'activity',
-            str_contains($s, 'clean') || str_contains($s, 'kpi') || str_contains($s, 'cohort') || str_contains($s, 'funnel') || str_contains($s, 'analytic') => 'bar-chart',
+            str_contains($s, 'subquer') || str_contains($s, 'cte') || str_contains($s, 'with') || str_contains($s, 'jsonb') => 'braces',
+            str_contains($s, 'window') || str_contains($s, 'rank') || str_contains($s, 'index') || str_contains($s, 'lag') || str_contains($s, 'running') || str_contains($s, 'sliding') || str_contains($s, 'ntile') => 'activity',
+            str_contains($s, 'clean') || str_contains($s, 'dedup') || str_contains($s, 'time-series') || str_contains($s, 'cohort') || str_contains($s, 'funnel') || str_contains($s, 'rfm') || str_contains($s, 'outlier') || str_contains($s, 'analytic') => 'bar-chart',
             default => 'terminal',
         };
     }

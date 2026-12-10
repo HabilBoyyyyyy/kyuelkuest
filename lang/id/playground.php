@@ -28,6 +28,7 @@ return [
     'badge_unlocked' => 'Lencana terbuka: :badges',
     'guest_pass_note' => 'Hasil cocok! Daftar akun gratis untuk menyimpan progres dan mengumpulkan XP.',
     'next_lesson' => 'Pelajaran Berikutnya',
+    'next_exercise' => 'Latihan Berikutnya',
     'preview_table' => 'Lihat baris',
     'results_tabs_label' => 'Hasil playground dan skema',
     'schema_empty' => 'Tidak ada tabel yang dimuat untuk dataset ini.',

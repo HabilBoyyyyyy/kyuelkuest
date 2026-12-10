@@ -68,8 +68,8 @@ return [
     'cmp_4_artifact' => '7d streak · +150 XP',
 
     // Section 03: Learning Path
-    'path_title' => 'Five levels, from tables to data science.',
-    'path_brief' => 'Inspect each of the five curriculum levels, its core SQL topics, and a live sample query.',
+    'path_title' => 'Seven levels, from tables to data science.',
+    'path_brief' => 'Inspect each of the seven curriculum levels, its core SQL topics, and a live sample query.',
     'path_subtitle' => 'Move step by step from keys and filters into multi-table joins, aggregations, and window analytics.',
     'level_live' => 'Live now',
     'level_soon' => 'Coming soon',

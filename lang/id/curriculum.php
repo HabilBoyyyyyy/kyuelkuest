@@ -95,4 +95,5 @@ return [
     'quiz_prev_q' => 'Sebelumnya',
     'quiz_answer_all_hint' => 'Pilih jawaban untuk setiap pertanyaan sebelum mengirim.',
     'resize_pane_label' => 'Ubah ukuran panel materi dan editor',
+    'exercise_step' => 'Tugas :num',
 ];

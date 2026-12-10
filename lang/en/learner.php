@@ -9,7 +9,7 @@ return [
     'open_playground' => 'Open SQL Playground',
     'overall_progress' => 'Overall Progress',
     'lessons_completed' => ':done of :total lessons completed',
-    'levels_heading' => 'Your 5-Level SQL Path',
+    'levels_heading' => 'Your 7-Level SQL Path',
     'upcoming_levels_heading' => 'Upcoming Curriculum',
     'coming_soon' => 'Coming Soon',
     'open_level' => 'Explore Level',

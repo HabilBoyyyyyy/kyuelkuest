@@ -78,7 +78,7 @@ class PlaygroundTest extends TestCase
         $this->actingAs($user);
 
         $datasets = Dataset::query()->orderBy('id')->get();
-        $this->assertCount(5, $datasets);
+        $this->assertCount(11, $datasets);
 
         foreach ($datasets as $dataset) {
             $pdo = new PDO('sqlite::memory:');
@@ -187,19 +187,19 @@ SQL;
         $modifiedSql = str_replace(
             [
                 'major VARCHAR(60)',
-                'INSERT INTO students (id, name, email, major, enrollment_year, advisor_note)',
+                'INSERT INTO students (id, name, email, major, enrollment_year, gpa, is_active, advisor_note)',
                 'category VARCHAR(50)',
-                'INSERT INTO books (id, title, author, category, available_copies)',
+                'INSERT INTO books (id, author_id, isbn, title, author, category, published_year, available_copies)',
                 'loan_date DATE',
-                'INSERT INTO loans (id, student_id, book_id, loan_date, returned)',
+                'INSERT INTO loans (id, student_id, book_id, loan_date, due_date, returned, fine_idr)',
             ],
             [
                 'department VARCHAR(60)',
-                'INSERT INTO students (id, name, email, department, enrollment_year, advisor_note)',
+                'INSERT INTO students (id, name, email, department, enrollment_year, gpa, is_active, advisor_note)',
                 'genre VARCHAR(50)',
-                'INSERT INTO books (id, title, author, genre, available_copies)',
+                'INSERT INTO books (id, author_id, isbn, title, author, genre, published_year, available_copies)',
                 'borrowed_on DATE',
-                'INSERT INTO loans (id, student_id, book_id, borrowed_on, returned)',
+                'INSERT INTO loans (id, student_id, book_id, borrowed_on, due_date, returned, fine_idr)',
             ],
             $library->setup_sql
         );

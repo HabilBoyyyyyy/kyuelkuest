@@ -429,6 +429,16 @@
                             </button>
                         </template>
 
+                        @if ($exercise && $nextExerciseOrder)
+                            <button type="button"
+                                    x-show="graderPassed"
+                                    x-on:click="$dispatch('select-lesson-exercise', { order: {{ $nextExerciseOrder }} })"
+                                    class="inline-flex min-h-[32px] items-center gap-1 rounded-lg bg-primary px-3 py-1 text-xs font-semibold text-on-primary hover:bg-primary-hover transition-colors cursor-pointer">
+                                <span>{{ __('playground.next_exercise') }}</span>
+                                <span aria-hidden="true">&rarr;</span>
+                            </button>
+                        @endif
+
                         @if ($exercise)
                             <button type="button"
                                     x-show="graderPassed"

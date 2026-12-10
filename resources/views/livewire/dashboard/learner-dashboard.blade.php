@@ -326,11 +326,12 @@
         </div>
     </section>
 
-    {{-- Row 4: 5-Level SQL Path with Filter Tabs & Expandable Lesson Drawers --}}
+    {{-- Row 4: Dynamic SQL Path with Filter Tabs & Expandable Lesson Drawers --}}
+    @php $totalLevelCount = count($activeLevelCards) + count($upcomingLevelCards); @endphp
     <section class="space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-border pb-3">
             <div class="space-y-1">
-                <p class="section-label text-secondary">01 &mdash; 05</p>
+                <p class="section-label text-secondary">01 &mdash; {{ str_pad((string) max(1, $totalLevelCount), 2, '0', STR_PAD_LEFT) }}</p>
                 <h2 class="font-display text-xl sm:text-2xl font-extrabold text-text">{{ __('learner.levels_heading') }}</h2>
             </div>
 
@@ -721,6 +722,21 @@
                                 @case('award')
                                 @case('trophy')
                                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                                    @break
+                                @case('git-merge')
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>
+                                    @break
+                                @case('activity')
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                                    @break
+                                @case('bar-chart')
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                                    @break
+                                @case('database')
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                                    @break
+                                @case('compass')
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
                                     @break
                                 @default
                                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 1.9 5.8L20 10.7l-4.5 4.2L16.7 21 12 18l-4.7 3 1.2-6.1L4 10.7l6.1-1.9Z"/></svg>

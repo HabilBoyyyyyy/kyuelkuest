@@ -4,7 +4,15 @@
         readAll: false,
         checkedGoals: {},
         missionRan: false,
-        missionPassed: @js($exerciseAlreadySolved),
+        activeExOrder: {{ (int) ($exercise?->order_index ?? 1) }},
+        solvedMap: @js($solvedOrders),
+        get missionPassed() {
+            return !!this.solvedMap[this.activeExOrder];
+        },
+        get allMissionsPassed() {
+            const vals = Object.values(this.solvedMap);
+            return vals.length > 0 && vals.every(Boolean);
+        },
         quizPassed: @js($quizAlreadyPassed),
         splitPct: 46,
         isDesktop: false,
@@ -75,7 +83,8 @@
     x-on:mouseup.window="endDrag()"
     x-on:go-to-lesson-stage.window="setStage($event.detail.stage)"
     x-on:playground-ran.window="missionRan = true"
-    x-on:playground-passed.window="missionPassed = true"
+    x-on:playground-passed.window="solvedMap[activeExOrder] = true"
+    x-on:select-lesson-exercise.window="activeExOrder = $event.detail.order; missionRan = false; $wire.selectExercise($event.detail.order)"
     x-on:quiz-passed.window="quizPassed = true"
     class="w-full"
 >
@@ -145,7 +154,7 @@
                             class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-semibold transition-colors cursor-pointer">
                         <span class="font-mono">3</span>
                         <span>{{ __('curriculum.stage_practice') }}</span>
-                        <svg x-show="missionPassed" x-cloak class="h-3.5 w-3.5 text-success" :class="(!readAll && stage === 'practice') ? 'text-on-primary' : 'text-success'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg x-show="allMissionsPassed" x-cloak class="h-3.5 w-3.5 text-success" :class="(!readAll && stage === 'practice') ? 'text-on-primary' : 'text-success'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                     </button>
 
                     <button type="button"
@@ -226,7 +235,7 @@
                         <svg class="h-4 w-4 text-secondary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
                         <span>{{ __('curriculum.section_02') }}</span>
                     </h2>
-                    <div class="prose-sm text-sm sm:text-[15px] leading-7 text-text space-y-2.5">
+                    <div class="prose-sm text-sm sm:text-[15px] leading-7 text-text space-y-2.5 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1.5 [&_blockquote]:border-l-2 [&_blockquote]:border-secondary [&_blockquote]:pl-3.5 [&_blockquote]:text-text-muted">
                         {!! $analogyHtml !!}
                     </div>
                 </section>
@@ -237,7 +246,7 @@
                         <svg class="h-4 w-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                         <span>{{ __('curriculum.section_03') }}</span>
                     </h2>
-                    <div class="text-sm sm:text-[15px] leading-7 text-text space-y-3.5 [&_pre]:rounded-xl [&_pre]:border [&_pre]:border-border [&_pre]:bg-surface [&_pre]:p-4 [&_pre]:overflow-x-auto [&_code]:font-mono [&_code]:text-xs [&_code]:text-primary [&_pre_code]:text-text">
+                    <div class="text-sm sm:text-[15px] leading-7 text-text space-y-3.5 [&_pre]:rounded-xl [&_pre]:border [&_pre]:border-border [&_pre]:bg-surface [&_pre]:p-4 [&_pre]:overflow-x-auto [&_code]:font-mono [&_code]:text-xs [&_code]:text-primary [&_pre_code]:text-text [&_table]:w-full [&_table]:my-3 [&_table]:border-collapse [&_table]:font-mono [&_table]:text-xs [&_th]:border [&_th]:border-border [&_th]:bg-surface-elevated [&_th]:px-3 [&_th]:py-1.5 [&_th]:text-left [&_td]:border [&_td]:border-border [&_td]:px-3 [&_td]:py-1.5 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1.5 [&_blockquote]:border-l-2 [&_blockquote]:border-secondary [&_blockquote]:pl-3.5 [&_blockquote]:text-text-muted">
                         {!! $technicalHtml !!}
                     </div>
                 </section>
@@ -364,6 +373,26 @@
                             </button>
                         </div>
 
+                        @if ($exercises->count() > 1)
+                            <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="{{ __('curriculum.section_06') }}">
+                                @foreach ($exercises as $exItem)
+                                    @php
+                                        $exOrder = (int) $exItem->order_index;
+                                        $isExSelected = $exercise && (int) $exercise->id === (int) $exItem->id;
+                                    @endphp
+                                    <button type="button"
+                                            role="tab"
+                                            aria-selected="{{ $isExSelected ? 'true' : 'false' }}"
+                                            x-on:click="activeExOrder = {{ $exOrder }}; missionRan = false; $wire.selectExercise({{ $exOrder }})"
+                                            class="inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border px-3 py-1 text-xs font-semibold transition-colors cursor-pointer {{ $isExSelected ? 'border-primary bg-primary text-on-primary shadow-xs' : 'border-border bg-bg text-text hover:border-primary/60' }}">
+                                        <span>{{ __('curriculum.exercise_step', ['num' => $exOrder]) }}</span>
+                                        <span class="font-mono text-xs tabular-nums {{ $isExSelected ? 'text-on-primary/90' : 'text-xp' }}">+{{ $exItem->xp_reward }} XP</span>
+                                        <svg x-show="!!solvedMap[{{ $exOrder }}]" x-cloak class="h-3.5 w-3.5 {{ $isExSelected ? 'text-on-primary' : 'text-success' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                    </button>
+                                @endforeach
+                            </div>
+                        @endif
+
                         <p class="text-sm sm:text-[15px] font-semibold text-text leading-relaxed">{{ $exercisePrompt }}</p>
 
                         {{-- Live Mission Checklist --}}
@@ -451,7 +480,8 @@
         <section class="lg:flex-1 lg:min-w-0 lg:h-full lg:overflow-y-auto px-4 sm:px-6 lg:px-7 py-5 {{ in_array($mobileTab, ['playground', 'schema'], true) ? 'block tab-panel-enter' : 'hidden lg:block' }}">
             <livewire:playground.sql-playground
                 :exercise-id="$exercise?->id"
-                :key="'lesson-pg-' . $lesson->id"
+                :next-exercise-order="$nextExerciseOrder"
+                :key="'lesson-pg-' . $lesson->id . '-ex-' . ($exercise?->id ?? 0)"
             />
         </section>
     </div>

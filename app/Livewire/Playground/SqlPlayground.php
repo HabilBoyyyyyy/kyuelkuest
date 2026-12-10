@@ -23,13 +23,17 @@ class SqlPlayground extends Component
     #[Locked]
     public ?int $datasetId = null;
 
+    #[Locked]
+    public ?int $nextExerciseOrder = null;
+
     public string $starterSql = '';
 
-    public function mount(?int $exerciseId = null, ?int $datasetId = null, string $starterSql = ''): void
+    public function mount(?int $exerciseId = null, ?int $datasetId = null, string $starterSql = '', ?int $nextExerciseOrder = null): void
     {
         $this->exerciseId = $exerciseId;
         $this->datasetId = $datasetId;
         $this->starterSql = $starterSql;
+        $this->nextExerciseOrder = $nextExerciseOrder;
     }
 
     /**

@@ -26,20 +26,32 @@ class LocalizationAndCurriculumTest extends TestCase
             ->assertStatus(400);
     }
 
-    public function test_level_1_loads_indonesian_and_level_2_falls_back_to_english(): void
+    public function test_all_46_lessons_load_complete_bilingual_translations_and_service_falls_back_when_missing(): void
     {
         $this->seed([DatasetSeeder::class, CurriculumSeeder::class]);
         $curriculum = app(CurriculumService::class);
 
-        $level1Lesson = Lesson::query()->with('translations')->where('slug', 'what-is-a-database')->firstOrFail();
-        $res1 = $curriculum->resolveLessonTranslation($level1Lesson, 'id');
-        $this->assertFalse($res1['is_fallback']);
-        $this->assertSame('id', $res1['translation']?->locale);
+        $lessons = Lesson::query()->with('translations')->orderBy('id')->get();
+        $this->assertCount(46, $lessons);
 
-        $level2Lesson = Lesson::query()->with('translations')->where('slug', 'filtering-with-where')->firstOrFail();
-        $res2 = $curriculum->resolveLessonTranslation($level2Lesson, 'id');
-        $this->assertTrue($res2['is_fallback']);
-        $this->assertSame('en', $res2['translation']?->locale);
+        foreach ($lessons as $lesson) {
+            $en = $curriculum->resolveLessonTranslation($lesson, 'en');
+            $this->assertFalse($en['is_fallback'], "Lesson {$lesson->slug} should have EN translation.");
+            $this->assertSame('en', $en['translation']?->locale);
+
+            $id = $curriculum->resolveLessonTranslation($lesson, 'id');
+            $this->assertFalse($id['is_fallback'], "Lesson {$lesson->slug} should have ID translation.");
+            $this->assertSame('id', $id['translation']?->locale);
+        }
+
+        // Verify graceful fallback to English when an Indonesian translation is unavailable
+        $sampleLesson = Lesson::query()->where('slug', 'filtering-with-where')->firstOrFail();
+        $sampleLesson->translations()->where('locale', 'id')->delete();
+        $sampleLesson->load('translations');
+
+        $fallback = $curriculum->resolveLessonTranslation($sampleLesson, 'id');
+        $this->assertTrue($fallback['is_fallback']);
+        $this->assertSame('en', $fallback['translation']?->locale);
     }
 
     public function test_markdown_renderer_strips_raw_script_tags_to_prevent_xss(): void

@@ -68,8 +68,8 @@ return [
     'cmp_4_artifact' => 'Streak 7h · +150 XP',
 
     // Section 03: Learning Path
-    'path_title' => 'Lima level, dari tabel hingga data science.',
-    'path_brief' => 'Periksa tiap level kurikulum, topik inti SQL, dan contoh kuerinya.',
+    'path_title' => 'Tujuh level, dari tabel hingga data science.',
+    'path_brief' => 'Periksa tiap level dari tujuh level kurikulum, topik inti SQL, dan contoh kuerinya.',
     'path_subtitle' => 'Melangkah bertahap dari kunci dan filter menuju join multi-tabel, agregasi, dan analitik window.',
     'level_live' => 'Tersedia',
     'level_soon' => 'Segera hadir',

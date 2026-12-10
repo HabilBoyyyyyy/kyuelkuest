@@ -95,48 +95,66 @@
 
         $levelSpecs = [
             1 => [
-                'chips' => ['SELECT', 'FROM', 'PRIMARY KEY', 'FOREIGN KEY'],
+                'chips' => ['TABLES', 'CREATE TABLE', 'PRIMARY KEY', 'FOREIGN KEY'],
                 'file' => 'level_01.sql',
                 'codeHtml' => implode('', [
-                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">1</span><span class="font-bold text-primary">SELECT</span> id, name, created_at</div>',
-                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">2</span><span class="font-bold text-primary">FROM</span> learners</div>',
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">1</span><span class="font-bold text-primary">SELECT</span> id, name, major, gpa</div>',
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">2</span><span class="font-bold text-primary">FROM</span> students</div>',
                     '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">3</span><span class="font-bold text-primary">LIMIT</span> 5;</div>',
                 ]),
             ],
             2 => [
-                'chips' => ['WHERE', 'ILIKE', 'IS NULL', 'ORDER BY'],
+                'chips' => ['SELECT AS', 'WHERE', 'ILIKE', 'ORDER BY', 'LIMIT'],
                 'file' => 'level_02.sql',
                 'codeHtml' => implode('', [
-                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">1</span><span class="font-bold text-primary">SELECT</span> order_id, total_amount</div>',
-                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">2</span><span class="font-bold text-primary">FROM</span> orders</div>',
-                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">3</span><span class="font-bold text-primary">WHERE</span> paid_at <span class="font-bold text-primary">IS NOT NULL ORDER BY</span> total_amount <span class="font-bold text-primary">DESC</span>;</div>',
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">1</span><span class="font-bold text-primary">SELECT</span> name <span class="font-bold text-primary">AS</span> item_name, price_idr</div>',
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">2</span><span class="font-bold text-primary">FROM</span> menu_items</div>',
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">3</span><span class="font-bold text-primary">WHERE</span> is_available = <span class="font-bold text-primary">TRUE ORDER BY</span> price_idr <span class="font-bold text-primary">DESC LIMIT</span> 3;</div>',
                 ]),
             ],
             3 => [
-                'chips' => ['INNER JOIN', 'LEFT JOIN', 'GROUP BY', 'HAVING'],
+                'chips' => ['COUNT / SUM', 'CASE WHEN', 'FILTER', 'GROUP BY', 'HAVING', 'ROLLUP'],
                 'file' => 'level_03.sql',
                 'codeHtml' => implode('', [
-                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">1</span><span class="font-bold text-primary">SELECT</span> c.city, <span class="text-game">SUM</span>(o.total_amount) <span class="font-bold text-primary">AS</span> revenue</div>',
-                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">2</span><span class="font-bold text-primary">FROM</span> customers c <span class="font-bold text-primary">JOIN</span> orders o <span class="font-bold text-primary">USING</span> (customer_id)</div>',
-                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">3</span><span class="font-bold text-primary">GROUP BY</span> c.city <span class="font-bold text-primary">HAVING</span> <span class="text-game">COUNT</span>(*) &gt;= 3;</div>',
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">1</span><span class="font-bold text-primary">SELECT</span> category, <span class="text-game">COUNT</span>(*) <span class="font-bold text-primary">AS</span> items, <span class="text-game">ROUND</span>(<span class="text-game">AVG</span>(price_idr), 0) <span class="font-bold text-primary">AS</span> avg_price</div>',
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">2</span><span class="font-bold text-primary">FROM</span> menu_items <span class="font-bold text-primary">WHERE</span> is_available = <span class="font-bold text-primary">TRUE</span></div>',
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">3</span><span class="font-bold text-primary">GROUP BY</span> category <span class="font-bold text-primary">HAVING</span> <span class="text-game">COUNT</span>(*) &gt;= 2;</div>',
                 ]),
             ],
             4 => [
-                'chips' => ['WITH (CTE)', 'CASE WHEN', 'COALESCE', 'Subqueries'],
+                'chips' => ['INNER / LEFT / FULL JOIN', 'SELF JOIN', 'INTERSECT', 'TRANSACTIONS'],
                 'file' => 'level_04.sql',
                 'codeHtml' => implode('', [
-                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">1</span><span class="font-bold text-primary">WITH</span> active_users <span class="font-bold text-primary">AS</span> (<span class="font-bold text-primary">SELECT</span> user_id <span class="font-bold text-primary">FROM</span> sessions)</div>',
-                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">2</span><span class="font-bold text-primary">SELECT</span> u.name, <span class="text-game">COALESCE</span>(p.xp, 0) <span class="font-bold text-primary">AS</span> xp</div>',
-                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">3</span><span class="font-bold text-primary">FROM</span> active_users a <span class="font-bold text-primary">JOIN</span> users u <span class="font-bold text-primary">ON</span> u.id = a.user_id;</div>',
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">1</span><span class="font-bold text-primary">SELECT</span> d.name <span class="font-bold text-primary">AS</span> department, <span class="text-game">COUNT</span>(doc.id) <span class="font-bold text-primary">AS</span> doctors</div>',
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">2</span><span class="font-bold text-primary">FROM</span> departments d <span class="font-bold text-primary">LEFT JOIN</span> doctors doc <span class="font-bold text-primary">ON</span> doc.department_id = d.id</div>',
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">3</span><span class="font-bold text-primary">GROUP BY</span> d.name <span class="font-bold text-primary">ORDER BY</span> doctors <span class="font-bold text-primary">ASC</span>;</div>',
                 ]),
             ],
             5 => [
-                'chips' => ['OVER (PARTITION BY)', 'RANK()', 'LAG()', 'DATE_TRUNC'],
+                'chips' => ['SUBQUERIES', 'EXISTS', 'WITH (CTE)', '1NF–3NF', 'CREATE VIEW', 'INDEX'],
                 'file' => 'level_05.sql',
                 'codeHtml' => implode('', [
-                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">1</span><span class="font-bold text-primary">SELECT</span> learner_id, <span class="text-game">DATE_TRUNC</span>(<span class="text-success">\'week\'</span>, ran_at) <span class="font-bold text-primary">AS</span> wk,</div>',
-                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">2</span>  <span class="text-game">RANK</span>() <span class="font-bold text-primary">OVER</span> (<span class="font-bold text-primary">PARTITION BY</span> level_id <span class="font-bold text-primary">ORDER BY</span> xp <span class="font-bold text-primary">DESC</span>)</div>',
-                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">3</span><span class="font-bold text-primary">FROM</span> weekly_scores;</div>',
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">1</span><span class="font-bold text-primary">WITH</span> paid_totals <span class="font-bold text-primary">AS</span> (<span class="font-bold text-primary">SELECT</span> user_id, <span class="text-game">SUM</span>(line_total_idr) <span class="font-bold text-primary">AS</span> spend <span class="font-bold text-primary">FROM</span> orders <span class="font-bold text-primary">GROUP BY</span> 1)</div>',
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">2</span><span class="font-bold text-primary">SELECT</span> u.full_name, pt.spend</div>',
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">3</span><span class="font-bold text-primary">FROM</span> paid_totals pt <span class="font-bold text-primary">JOIN</span> users u <span class="font-bold text-primary">ON</span> u.id = pt.user_id;</div>',
+                ]),
+            ],
+            6 => [
+                'chips' => ['OVER (PARTITION BY)', 'DENSE_RANK()', 'NTILE()', 'LAG()', 'ROWS BETWEEN'],
+                'file' => 'level_06.sql',
+                'codeHtml' => implode('', [
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">1</span><span class="font-bold text-primary">SELECT</span> snapshot_date, gross_volume_mio_idr,</div>',
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">2</span>  <span class="text-game">ROUND</span>(<span class="text-game">AVG</span>(gross_volume_mio_idr) <span class="font-bold text-primary">OVER</span> (<span class="font-bold text-primary">ORDER BY</span> snapshot_date <span class="font-bold text-primary">ROWS BETWEEN</span> 2 <span class="font-bold text-primary">PRECEDING AND CURRENT ROW</span>), 2) <span class="font-bold text-primary">AS</span> ma_3d</div>',
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">3</span><span class="font-bold text-primary">FROM</span> daily_kpi_snapshots;</div>',
+                ]),
+            ],
+            7 => [
+                'chips' => ['JSONB', 'GENERATE_SERIES', 'FUNNELS', 'COHORTS', 'RFM', 'PERCENTILE_CONT'],
+                'file' => 'level_07.sql',
+                'codeHtml' => implode('', [
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">1</span><span class="font-bold text-primary">SELECT</span> <span class="text-game">DATE_TRUNC</span>(<span class="text-success">\'month\'</span>, u.signup_date)::<span class="font-bold text-primary">DATE AS</span> cohort_month,</div>',
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">2</span>  <span class="text-game">COUNT</span>(<span class="font-bold text-primary">DISTINCT</span> o.user_id) <span class="font-bold text-primary">AS</span> active_buyers</div>',
+                    '<div class="whitespace-nowrap"><span class="mr-4 select-none text-text-muted">3</span><span class="font-bold text-primary">FROM</span> users u <span class="font-bold text-primary">JOIN</span> orders o <span class="font-bold text-primary">ON</span> o.user_id = u.id <span class="font-bold text-primary">GROUP BY</span> 1;</div>',
                 ]),
             ],
         ];

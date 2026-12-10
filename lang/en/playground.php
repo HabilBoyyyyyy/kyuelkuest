@@ -28,6 +28,7 @@ return [
     'badge_unlocked' => 'Badge unlocked: :badges',
     'guest_pass_note' => 'Output matches! Sign up for a free account to save your progress and earn XP.',
     'next_lesson' => 'Next Lesson',
+    'next_exercise' => 'Next Exercise',
     'preview_table' => 'Preview rows',
     'results_tabs_label' => 'Playground results and schema',
     'schema_empty' => 'No tables loaded for this dataset.',

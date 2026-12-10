@@ -95,4 +95,5 @@ return [
     'quiz_prev_q' => 'Previous',
     'quiz_answer_all_hint' => 'Select an answer for each question to submit.',
     'resize_pane_label' => 'Resize lesson and editor panels',
+    'exercise_step' => 'Task :num',
 ];
