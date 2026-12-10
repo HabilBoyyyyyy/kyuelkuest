@@ -66,50 +66,49 @@
     }"
 >
     <template x-if="!supported">
-        <flux:text>{{ __('Passkeys are not supported in this browser.') }}</flux:text>
+        <p class="text-xs text-text-muted">{{ __('settings.passkeys_unsupported') }}</p>
     </template>
 
     <template x-if="supported && !showForm">
         <div>
-            <flux:button
-                variant="primary"
-                icon="plus"
-                x-on:click="showForm = true"
-            >
-                {{ __('Add passkey') }}
-            </flux:button>
+            <button type="button"
+                    x-on:click="showForm = true"
+                    class="btn-game inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-on-primary shadow-[0_2px_0_var(--color-primary-hover)] hover:bg-primary-hover cursor-pointer">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>{{ __('settings.add_passkey') }}</span>
+            </button>
         </div>
     </template>
 
     <template x-if="supported && showForm">
-        <div class="space-y-4 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 p-4">
-            <flux:input
-                label="{{ __('Passkey name') }}"
-                x-model="name"
-                placeholder="{{ __('e.g., MacBook Pro, iPhone') }}"
-                x-on:keydown.enter.prevent="register()"
-                x-ref="passkeyNameInput"
-                x-init="$nextTick(() => $refs.passkeyNameInput?.focus())"
-            />
-            <flux:text class="!mt-1">{{ __('Give this passkey a name to help you identify it later.') }}</flux:text>
+        <div class="space-y-3 rounded-xl border border-border bg-bg p-4">
+            <label class="block space-y-1.5">
+                <span class="text-xs font-semibold text-text">{{ __('settings.passkey_name') }}</span>
+                <input type="text"
+                       x-model="name"
+                       placeholder="{{ __('settings.passkey_placeholder') }}"
+                       x-on:keydown.enter.prevent="register()"
+                       x-ref="passkeyNameInput"
+                       x-init="$nextTick(() => $refs.passkeyNameInput?.focus())"
+                       class="w-full min-h-[40px] rounded-xl border border-border bg-surface px-3 py-2 text-sm text-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25" />
+            </label>
+            <p class="text-xs text-text-muted">{{ __('settings.passkey_name_help') }}</p>
 
-            <p x-show="error" x-text="error" x-cloak class="text-sm text-red-600 dark:text-red-400"></p>
+            <p x-show="error" x-text="error" x-cloak class="text-xs font-semibold text-danger"></p>
 
-            <div class="flex gap-2">
-                <flux:button
-                    variant="primary"
-                    x-on:click="register()"
-                    x-bind:disabled="loading || !name.trim()"
-                >
-                    <span x-show="!loading">{{ __('Register passkey') }}</span>
-                    <span x-show="loading" x-cloak>{{ __('Registering...') }}</span>
-                </flux:button>
-                <flux:button
-                    variant="ghost"
-                    x-on:click="cancel()"
-                >
-                    {{ __('Cancel') }}
-                </flux:button>
+            <div class="flex items-center gap-2">
+                <button type="button"
+                        x-on:click="register()"
+                        x-bind:disabled="loading || !name.trim()"
+                        class="min-h-[38px] rounded-xl bg-primary px-4 py-1.5 text-xs font-bold text-on-primary hover:bg-primary-hover disabled:opacity-50 cursor-pointer">
+                    <span x-show="!loading">{{ __('settings.register_passkey') }}</span>
+                    <span x-show="loading" x-cloak>{{ __('settings.registering') }}</span>
+                </button>
+                <button type="button"
+                        x-on:click="cancel()"
+                        class="min-h-[38px] rounded-xl border border-border bg-surface px-4 py-1.5 text-xs font-semibold text-text-muted hover:text-text cursor-pointer">
+                    {{ __('settings.cancel') }}
+                </button>
             </div>
         </div>
     </template>

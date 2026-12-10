@@ -14,16 +14,29 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
     <script>
         (function () {
-            const saved = localStorage.getItem('kyuelkuest-theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const isDark = saved === 'dark' || (!saved && prefersDark);
-            if (isDark) {
-                document.documentElement.setAttribute('data-theme', 'dark');
+            function applyKyuelKuestTheme() {
+                const saved = localStorage.getItem('kyuelkuest-theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                const isDark = saved === 'dark' || ((!saved || saved === 'system') && prefersDark);
+                if (isDark) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                } else {
+                    document.documentElement.removeAttribute('data-theme');
+                }
+                const meta = document.getElementById('theme-color-meta');
+                if (meta) {
+                    meta.setAttribute('content', isDark ? '#0e0e10' : '#f7f7f8');
+                }
             }
-            const meta = document.getElementById('theme-color-meta');
-            if (meta) {
-                meta.setAttribute('content', isDark ? '#0e0e10' : '#f7f7f8');
-            }
+            applyKyuelKuestTheme();
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+                const saved = localStorage.getItem('kyuelkuest-theme');
+                if (!saved || saved === 'system') {
+                    applyKyuelKuestTheme();
+                    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                    window.dispatchEvent(new CustomEvent('kyuelkuest-theme-changed', { detail: { isDark, mode: 'system' } }));
+                }
+            });
         })();
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -72,7 +85,7 @@
             ],
             [
                 'route' => 'profile.edit',
-                'match' => 'profile.*',
+                'match' => ['profile.*', 'appearance.*', 'security.*'],
                 'label' => __('nav.profile'),
                 'icon' => '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
             ],

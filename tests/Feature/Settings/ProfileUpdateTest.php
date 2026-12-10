@@ -3,7 +3,9 @@
 namespace Tests\Feature\Settings;
 
 use App\Livewire\Settings\Profile;
+use App\Models\Badge;
 use App\Models\User;
+use Database\Seeders\BadgeSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -123,5 +125,56 @@ class ProfileUpdateTest extends TestCase
         $response->assertHasErrors(['password']);
 
         $this->assertNotNull($user->fresh());
+    }
+
+    public function test_profile_renders_learner_stats_badges_and_bilingual_copy(): void
+    {
+        $this->seed([BadgeSeeder::class]);
+
+        $user = User::factory()->create([
+            'xp_total' => 325,
+            'current_streak' => 5,
+            'longest_streak' => 9,
+        ]);
+        $badge = Badge::query()->firstOrFail();
+        $user->badges()->attach($badge->id, ['awarded_at' => now()]);
+
+        $this->actingAs($user);
+
+        $response = $this->get(route('profile.edit'));
+        $response->assertOk();
+        $response->assertSee('Account &amp; Settings', false);
+        $response->assertSee('325');
+        $response->assertSee('5d');
+        $response->assertSee('Earned Badges');
+        $response->assertSee($badge->name['en']);
+
+        $this->post(route('locale.switch', 'id'));
+        $idResponse = $this->get(route('profile.edit'));
+        $idResponse->assertOk();
+        $idResponse->assertSee('Akun &amp; Pengaturan', false);
+        $idResponse->assertSee('Lencana Diraih');
+    }
+
+    public function test_learning_preferences_persist_locale_and_leaderboard_opt_in(): void
+    {
+        $user = User::factory()->create([
+            'preferred_locale' => 'en',
+            'leaderboard_opt_in' => false,
+        ]);
+
+        $this->actingAs($user);
+
+        Livewire::test(Profile::class)
+            ->set('preferred_locale', 'id')
+            ->set('leaderboard_opt_in', true)
+            ->call('updateLearningPreferences')
+            ->assertHasNoErrors()
+            ->assertSet('preferencesSavedMessage', __('settings.preferences_updated', [], 'id'));
+
+        $fresh = $user->fresh();
+        $this->assertSame('id', $fresh->preferred_locale);
+        $this->assertTrue((bool) $fresh->leaderboard_opt_in);
+        $this->assertSame('id', session('locale'));
     }
 }

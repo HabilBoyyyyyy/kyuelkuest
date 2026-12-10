@@ -1,90 +1,92 @@
-<div
-    class="py-6 space-y-6 border shadow-sm rounded-xl border-zinc-200 dark:border-white/10"
-    wire:cloak
-    x-data="{ showRecoveryCodes: false }"
->
-    <div class="px-6 space-y-2">
-        <div class="flex items-center gap-2">
-            <flux:icon.lock-closed variant="outline" class="size-4"/>
-            <flux:heading size="lg" level="3">{{ __('2FA recovery codes') }}</flux:heading>
-        </div>
-        <flux:text variant="subtle">
-            {{ __('Recovery codes let you regain access if you lose your 2FA device. Store them in a secure password manager.') }}
-        </flux:text>
+<div class="rounded-xl border border-border bg-bg p-4 sm:p-5 space-y-4"
+     wire:cloak
+     x-data="{
+         showRecoveryCodes: false,
+         copiedAll: false,
+         async copyCodes(codes) {
+             if (!navigator.clipboard || !codes.length) return;
+             await navigator.clipboard.writeText(codes.join('\n'));
+             this.copiedAll = true;
+             setTimeout(() => this.copiedAll = false, 1600);
+         },
+         downloadCodes(codes) {
+             if (!codes.length) return;
+             const blob = new Blob([codes.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' });
+             const url = URL.createObjectURL(blob);
+             const a = document.createElement('a');
+             a.href = url;
+             a.download = 'kyuelkuest-recovery-codes.txt';
+             a.click();
+             URL.revokeObjectURL(url);
+         }
+     }">
+    <div class="space-y-1">
+        <h3 class="font-display text-sm font-bold text-text">{{ __('settings.recovery_title') }}</h3>
+        <p class="text-xs text-text-muted leading-relaxed">{{ __('settings.recovery_subtitle') }}</p>
     </div>
 
-    <div class="px-6">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <flux:button
+    <div class="flex flex-wrap items-center gap-2">
+        <button type="button"
                 x-show="!showRecoveryCodes"
-                icon="eye"
-                icon:variant="outline"
-                variant="primary"
                 wire:click="viewRecoveryCodes"
-                @click="showRecoveryCodes = true;"
+                x-on:click="showRecoveryCodes = true"
                 aria-expanded="false"
                 aria-controls="recovery-codes-section"
-            >
-                {{ __('View recovery codes') }}
-            </flux:button>
+                class="min-h-[38px] rounded-xl bg-primary px-4 py-1.5 text-xs font-bold text-on-primary hover:bg-primary-hover cursor-pointer">
+            {{ __('settings.view_recovery_codes') }}
+        </button>
 
-            <flux:button
+        <button type="button"
                 x-show="showRecoveryCodes"
-                icon="eye-slash"
-                icon:variant="outline"
-                variant="primary"
-                @click="showRecoveryCodes = false"
+                x-cloak
+                x-on:click="showRecoveryCodes = false"
                 aria-expanded="true"
                 aria-controls="recovery-codes-section"
-            >
-                {{ __('Hide recovery codes') }}
-            </flux:button>
+                class="min-h-[38px] rounded-xl border border-border bg-surface px-4 py-1.5 text-xs font-semibold text-text hover:border-primary cursor-pointer">
+            {{ __('settings.hide_recovery_codes') }}
+        </button>
 
-            @if (filled($recoveryCodes))
-                <flux:button
+        @if (filled($recoveryCodes))
+            <button type="button"
                     x-show="showRecoveryCodes"
-                    icon="arrow-path"
-                    variant="filled"
+                    x-cloak
                     wire:click="regenerateRecoveryCodes"
-                >
-                    {{ __('Regenerate codes') }}
-                </flux:button>
-            @endif
-        </div>
+                    class="min-h-[38px] rounded-xl border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-text hover:border-secondary cursor-pointer">
+                {{ __('settings.regenerate_codes') }}
+            </button>
 
-        <div
-            x-show="showRecoveryCodes"
-            x-transition
-            id="recovery-codes-section"
-            class="relative overflow-hidden"
-            x-bind:aria-hidden="!showRecoveryCodes"
-        >
-            <div class="mt-3 space-y-3">
-                @error('recoveryCodes')
-                    <flux:callout variant="danger" icon="x-circle" heading="{{$message}}"/>
-                @enderror
+            <button type="button"
+                    x-show="showRecoveryCodes"
+                    x-cloak
+                    x-on:click="copyCodes(@js($recoveryCodes))"
+                    class="min-h-[38px] rounded-xl border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-text hover:border-primary cursor-pointer">
+                <span x-text="copiedAll ? @js(__('settings.copied')) : @js(__('settings.copy_all'))"></span>
+            </button>
 
-                @if (filled($recoveryCodes))
-                    <div
-                        class="grid gap-1 p-4 font-mono text-sm rounded-lg bg-zinc-100 dark:bg-white/5"
-                        role="list"
-                        aria-label="{{ __('Recovery codes') }}"
-                    >
-                        @foreach($recoveryCodes as $code)
-                            <div
-                                role="listitem"
-                                class="select-text"
-                                wire:loading.class="opacity-50 animate-pulse"
-                            >
-                                {{ $code }}
-                            </div>
-                        @endforeach
-                    </div>
-                    <flux:text variant="subtle" class="text-xs">
-                        {{ __('Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate codes above.') }}
-                    </flux:text>
-                @endif
+            <button type="button"
+                    x-show="showRecoveryCodes"
+                    x-cloak
+                    x-on:click="downloadCodes(@js($recoveryCodes))"
+                    class="min-h-[38px] rounded-xl border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-text hover:border-secondary cursor-pointer">
+                {{ __('settings.download_txt') }}
+            </button>
+        @endif
+    </div>
+
+    <div x-show="showRecoveryCodes" x-cloak id="recovery-codes-section" class="space-y-3">
+        @error('recoveryCodes')
+            <div class="rounded-xl border border-danger/35 bg-danger/[0.08] p-3 text-xs font-semibold text-danger">{{ $message }}</div>
+        @enderror
+
+        @if (filled($recoveryCodes))
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 p-3.5 font-mono text-xs rounded-xl border border-border bg-surface"
+                 role="list"
+                 aria-label="{{ __('settings.recovery_title') }}">
+                @foreach ($recoveryCodes as $code)
+                    <div role="listitem" class="select-text text-text" translate="no">{{ $code }}</div>
+                @endforeach
             </div>
-        </div>
+            <p class="text-xs text-text-muted leading-relaxed">{{ __('settings.recovery_hint') }}</p>
+        @endif
     </div>
 </div>

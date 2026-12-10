@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Livewire\Settings;
 
 use App\Concerns\PasswordValidationRules;
 use Exception;
-use Flux\Flux;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Actions\ConfirmTwoFactorAuthentication;
@@ -14,12 +16,12 @@ use Laravel\Fortify\Features;
 use Laravel\Fortify\Fortify;
 use Laravel\Passkeys\Actions\DeletePasskey;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
-use Livewire\Attributes\Title;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 
-#[Title('Security settings')]
+#[Layout('layouts.kyuelkuest')]
 class Security extends Component
 {
     use PasswordValidationRules;
@@ -30,14 +32,16 @@ class Security extends Component
 
     public string $password_confirmation = '';
 
-    #[Locked]
-    public bool $canManageTwoFactor;
+    public ?string $passwordSavedMessage = null;
 
     #[Locked]
-    public bool $twoFactorEnabled;
+    public bool $canManageTwoFactor = false;
 
     #[Locked]
-    public bool $requiresConfirmation;
+    public bool $twoFactorEnabled = false;
+
+    #[Locked]
+    public bool $requiresConfirmation = false;
 
     #[Locked]
     public string $qrCodeSvg = '';
@@ -53,7 +57,7 @@ class Security extends Component
     public string $code = '';
 
     #[Locked]
-    public bool $canManagePasskeys;
+    public bool $canManagePasskeys = false;
 
     /**
      * @var array<int, array{id: int, name: string, authenticator: string|null, created_at_diff: string, last_used_at_diff: string|null}>
@@ -97,6 +101,8 @@ class Security extends Component
      */
     public function updatePassword(): void
     {
+        $this->passwordSavedMessage = null;
+
         try {
             $validated = $this->validate([
                 'current_password' => $this->currentPasswordRules(),
@@ -114,7 +120,7 @@ class Security extends Component
 
         $this->reset('current_password', 'password', 'password_confirmation');
 
-        Flux::toast(variant: 'success', text: __('Password updated.'));
+        $this->passwordSavedMessage = __('settings.password_updated');
     }
 
     /**
@@ -295,24 +301,41 @@ class Security extends Component
     {
         if ($this->twoFactorEnabled) {
             return [
-                'title' => __('Two-factor authentication enabled'),
-                'description' => __('Two-factor authentication is now enabled. Scan the QR code or enter the setup key in your authenticator app.'),
-                'buttonText' => __('Close'),
+                'title' => __('settings.two_factor_modal_enabled_title'),
+                'description' => __('settings.two_factor_modal_enabled_desc'),
+                'buttonText' => __('settings.close'),
             ];
         }
 
         if ($this->showVerificationStep) {
             return [
-                'title' => __('Verify authentication code'),
-                'description' => __('Enter the 6-digit code from your authenticator app.'),
-                'buttonText' => __('Continue'),
+                'title' => __('settings.two_factor_modal_verify_title'),
+                'description' => __('settings.two_factor_modal_verify_desc'),
+                'buttonText' => __('settings.continue'),
             ];
         }
 
         return [
-            'title' => __('Enable two-factor authentication'),
-            'description' => __('To finish enabling two-factor authentication, scan the QR code or enter the setup key in your authenticator app.'),
-            'buttonText' => __('Continue'),
+            'title' => __('settings.two_factor_modal_enable_title'),
+            'description' => __('settings.two_factor_modal_enable_desc'),
+            'buttonText' => __('settings.continue'),
         ];
+    }
+
+    public function render(): View
+    {
+        $passkeyCount = count($this->passkeys);
+        $score = min(100, 34 + ($this->twoFactorEnabled ? 33 : 0) + ($passkeyCount > 0 ? 33 : 0));
+        $shieldLevel = $score >= 90 ? 'strong' : ($score >= 60 ? 'good' : 'basic');
+        $circumference = 213.63;
+        $ringOffset = round($circumference * (1 - ($score / 100)), 2);
+
+        return view('livewire.settings.security', [
+            'passkeyCount' => $passkeyCount,
+            'shieldScore' => $score,
+            'shieldLevel' => $shieldLevel,
+            'ringCircumference' => $circumference,
+            'ringOffset' => $ringOffset,
+        ])->title(__('settings.security_title'));
     }
 }

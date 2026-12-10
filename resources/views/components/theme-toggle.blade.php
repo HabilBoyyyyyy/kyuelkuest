@@ -15,7 +15,7 @@
             localStorage.setItem('kyuelkuest-theme', next);
             const meta = document.getElementById('theme-color-meta');
             if (meta) meta.setAttribute('content', nextDark ? '#0e0e10' : '#f7f7f8');
-            window.dispatchEvent(new CustomEvent('kyuelkuest-theme-changed', { detail: { isDark: nextDark } }));
+            window.dispatchEvent(new CustomEvent('kyuelkuest-theme-changed', { detail: { isDark: nextDark, mode: next } }));
             requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')));
         }
     }"
